@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>东哥 · 养老金工具箱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       Design Tokens
+    ======================================== */
+    :root {
+      --bg-primary: #fbfbfd;
+      --bg-secondary: #f5f5f7;
+      --bg-card: #ffffff;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #86868b;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-subtle: #e8f0fe;
+      --green: #34c759;
+      --orange: #ff9500;
+      --red: #ff3b30;
+      --border: #d2d2d7;
+      --border-light: #e5e5ea;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-pill: 100px;
+      --nav-height: 52px;
+      --transition: 0.3s cubic-bezier(0.25,0.1,0.25,1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", sans-serif;
+    }
+
+    /* ========================================
+       Base
+    ======================================== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ========================================
+       Navigation
+    ======================================== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height);
+      background: rgba(251,251,253,0.8); backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.06); z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px;
+    }
+    nav .logo { font-weight: 600; font-size: 14px; letter-spacing: -0.01em; }
+    nav .logo span { color: var(--accent); }
+    nav .subtitle { font-size: 12px; color: var(--text-tertiary); }
+
+    /* ========================================
+       Hero
+    ======================================== */
+    .hero {
+      padding: 120px 24px 60px; text-align: center;
+      max-width: 720px; margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 48px; font-weight: 700; letter-spacing: -0.03em;
+      line-height: 1.1; margin-bottom: 16px;
+      background: linear-gradient(135deg, #1d1d1f 0%, #515154 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 18px; color: var(--text-secondary);
+      max-width: 560px; margin: 0 auto; line-height: 1.6;
+    }
+    .hero .count-badge {
+      display: inline-block; margin-top: 20px;
+      padding: 6px 16px; background: var(--bg-secondary);
+      border-radius: var(--radius-pill);
+      font-size: 13px; color: var(--text-tertiary); font-weight: 500;
+    }
+
+    /* ========================================
+       Search & Filter
+    ======================================== */
+    .controls {
+      max-width: 800px; margin: 0 auto; padding: 0 24px 32px;
+    }
+    .search-box {
+      position: relative; max-width: 400px; margin: 0 auto 20px;
+    }
+    .search-box input {
+      width: 100%; padding: 10px 16px 10px 40px;
+      border: 1px solid var(--border); border-radius: var(--radius-pill);
+      background: var(--bg-card); font-size: 14px; font-family: inherit;
+      color: var(--text-primary); outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,113,227,0.15);
+    }
+    .search-box input::placeholder { color: var(--text-tertiary); }
+    .search-box .icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--text-tertiary); font-size: 16px; pointer-events: none;
+    }
+
+    .filter-bar {
+      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 7px 16px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: transparent; font-size: 13px; font-weight: 500;
+      color: var(--text-secondary); cursor: pointer;
+      transition: all 0.2s ease; font-family: inherit;
+    }
+    .filter-btn:hover { background: var(--bg-secondary); }
+    .filter-btn.active {
+      background: var(--text-primary); color: white; border-color: var(--text-primary);
+    }
+
+    /* ========================================
+       Container
+    ======================================== */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+
+    /* ========================================
+       Category Section
+    ======================================== */
+    .category-section {
+      margin-bottom: 52px; scroll-margin-top: 80px;
+      transition: opacity 0.3s ease;
+    }
+    .category-section.hidden { display: none; }
+
+    .category-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .category-header h2 {
+      font-size: 22px; font-weight: 600; letter-spacing: -0.02em;
+    }
+    .category-header .cat-desc {
+      font-size: 14px; color: var(--text-tertiary);
+      margin-left: auto; display: none;
+    }
+    @media (min-width: 768px) {
+      .category-header .cat-desc { display: block; }
+    }
+
+    /* ========================================
+       Tool Cards Grid
+    ======================================== */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .tools-grid.empty {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 60px 0;
+      color: var(--text-tertiary);
+    }
+
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: all 0.25s cubic-bezier(0.22,1,0.36,1);
+      cursor: pointer; text-decoration: none;
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(12px);
+    }
+    .tool-card.visible { opacity: 1; transform: translateY(0); }
+    .tool-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+    .tool-card:hover {
+      border-color: transparent;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+    .tool-card:hover::before { transform: scaleX(1); }
+    .tool-card:active {
+      transform: translateY(0); box-shadow: var(--shadow-md);
+    }
+
+    .tool-card .name {
+      font-size: 15px; font-weight: 600;
+      margin-bottom: 6px; letter-spacing: -0.01em;
+    }
+    .tool-card .desc {
+      font-size: 13px; color: var(--text-tertiary);
+      line-height: 1.5; flex: 1;
+    }
+    .tool-card .arrow {
+      position: absolute; top: 18px; right: 18px;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--bg-secondary); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 12px; color: var(--text-tertiary);
+      transition: all 0.25s ease; opacity: 0;
+    }
+    .tool-card:hover .arrow { opacity: 1; background: var(--accent); color: white; }
+
+    /* --- Badges --- */
+    .tool-card .badge {
+      display: inline-block; font-size: 10px; font-weight: 500;
+      padding: 1px 7px; border-radius: 4px;
+      margin-left: 6px; vertical-align: middle;
+    }
+    .badge-online { background: var(--accent-subtle); color: var(--accent); }
+    .badge-local { background: #f5f5f7; color: var(--text-tertiary); }
+
+    /* ========================================
+       No Results
+    ======================================== */
+    .no-results {
+      text-align: center; padding: 80px 24px; display: none;
+    }
+    .no-results.visible { display: block; }
+    .no-results .emoji { font-size: 48px; margin-bottom: 16px; }
+    .no-results p { font-size: 16px; color: var(--text-tertiary); }
+
+    /* ========================================
+       Footer
+    ======================================== */
+    footer {
+      text-align: center; padding: 40px 24px 60px;
+      border-top: 1px solid var(--border);
+      color: var(--text-tertiary); font-size: 13px;
+    }
+
+    /* ========================================
+       Scrollbar
+    ======================================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #c7c7cc; border-radius: 3px; }
+
+    /* ========================================
+       Responsive
+    ======================================== */
+    @media (max-width: 640px) {
+      .hero { padding: 100px 20px 40px; }
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 16px; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 16px 60px; }
+      .controls { padding: 0 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo" id="siteTitle">东哥<span> · 养老金工具箱</span></div>
+  <div class="subtitle" id="siteSubtitle">规划 · 投资 · 保险</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1 id="heroTitle">养老规划工具箱</h1>
+  <p id="heroDesc">把跟养老规划相关的计算器、分析工具、参考资料全部汇聚一处，随手取用。</p>
+  <div class="count-badge" id="totalCount">共 0 个工具</div>
+</section>
+
+<!-- Search & Filter Controls -->
+<div class="controls">
+  <div class="search-box">
+    <span class="icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="搜索工具…" autocomplete="off">
+  </div>
+  <div class="filter-bar" id="filterBar"></div>
+</div>
+
+<!-- Main Content -->
+<div class="container" id="mainContent"></div>
+
+<!-- No Results -->
+<div class="no-results" id="noResults">
+  <div class="emoji">🔎</div>
+  <p id="noResultsText">没有找到匹配的工具</p>
+</div>
+
+<!-- Footer -->
+<footer><p>东哥 · 养老金工具箱 · 持续更新</p></footer>
+
+<!-- ========================================
+     Scripts
+======================================== -->
+<script src="tools-data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---- State ---- */
+  let activeFilter = 'all';
+  let searchQuery = '';
+
+  /* ---- DOM refs ---- */
+  const $ = (id) => document.getElementById(id);
+  const mainContent = $('mainContent');
+  const filterBar = $('filterBar');
+  const searchInput = $('searchInput');
+  const noResults = $('noResults');
+  const totalCount = $('totalCount');
+
+  /* ---- Site meta ---- */
+  $('siteTitle').innerHTML = TOOLS_DATA.siteTitle.replace(' · ', '<span> · </span>');
+  $('siteSubtitle').textContent = TOOLS_DATA.siteSubtitle;
+  $('heroTitle').textContent = TOOLS_DATA.heroTitle;
+  $('heroDesc').textContent = TOOLS_DATA.heroDesc;
+  totalCount.textContent = `共 ${TOOLS_DATA.onlineCount} 个在线工具`;
+
+  /* ---- Filter buttons ---- */
+  function buildFilters() {
+    const cats = TOOLS_DATA.categories;
+    let html = '<button class="filter-btn active" data-filter="all">🏠 全部</button>';
+    cats.forEach(cat => {
+      const onlineTools = cat.tools.filter(t => t.online !== false).length;
+      if (onlineTools === 0) return;
+      // Extract emoji from category name
+      const emoji = cat.name.match(/^(\p{Emoji}+)/u)?.[1] || '';
+      const label = cat.name.replace(/^\p{Emoji}+/u, '').trim();
+      html += `<button class="filter-btn" data-filter="${cat.id}">${emoji} ${label}</button>`;
+    });
+    filterBar.innerHTML = html;
+
+    // Show all categories in filter by default — but also add a "课程" filter summary
+    // Actually all categories already listed above, we're good
+  }
+
+  /* ---- Render ---- */
+  function render() {
+    const cats = TOOLS_DATA.categories;
+    let hasResults = false;
+    let html = '';
+
+    cats.forEach(cat => {
+      const filtered = cat.tools.filter(t => {
+        if (t.online === false) return false;
+        if (activeFilter !== 'all' && cat.id !== activeFilter) return false;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const matches = t.name.toLowerCase().includes(q)
+            || t.desc.toLowerCase().includes(q)
+            || cat.name.toLowerCase().includes(q);
+          if (!matches) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) return;
+      hasResults = true;
+
+      const sectionId = `section-${cat.id}`;
+      const isHidden = activeFilter !== 'all' && cat.id !== activeFilter;
+
+      html += `<div class="category-section${isHidden ? ' hidden' : ''}" id="${sectionId}" data-cat-id="${cat.id}">`;
+      html += `<div class="category-header">`;
+      html += `<h2>${cat.name}</h2>`;
+      html += `<div class="cat-desc">${cat.description}</div>`;
+      html += `</div>`;
+      html += `<div class="tools-grid">`;
+
+      filtered.forEach((tool, idx) => {
+        const badge = tool.online !== false
+          ? '<span class="badge badge-online">在线</span>'
+          : '<span class="badge badge-local">本地</span>';
+        html += `<a class="tool-card" href="${tool.path}" target="${tool.path.startsWith('file:') ? '_blank' : '_self'}" rel="noopener">`;
+        html += `  <div class="name">${tool.name}${badge}</div>`;
+        html += `  <div class="desc">${tool.desc}</div>`;
+        html += `  <div class="arrow">→</div>`;
+        html += `</a>`;
+      });
+
+      html += `</div></div>`;
+    });
+
+    mainContent.innerHTML = html;
+    noResults.classList.toggle('visible', !hasResults);
+    $('noResultsText').textContent = searchQuery
+      ? `没有找到包含"${searchQuery}"的工具`
+      : '没有找到匹配的工具';
+
+    // Animate cards in
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.tool-card').forEach((card, i) => {
+        setTimeout(() => card.classList.add('visible'), i * 40);
+      });
+    });
+  }
+
+  /* ---- Filter click ---- */
+  function onFilterClick(e) {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    render();
+  }
+
+  /* ---- Search ---- */
+  let searchTimer;
+  function onSearchInput() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      searchQuery = searchInput.value.trim();
+      render();
+    }, 200);
+  }
+
+  /* ---- Init ---- */
+  function init() {
+    buildFilters();
+    render();
+    filterBar.addEventListener('click', onFilterClick);
+    searchInput.addEventListener('input', onSearchInput);
+  }
+
+  // Wait for DOM
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+
+</body>
+</html>

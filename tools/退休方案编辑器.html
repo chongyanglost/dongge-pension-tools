@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>退休方案编辑器</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#F5F2ED;color:#1A1814;font-family:'Inter',sans-serif;font-size:13px;}
+.header{background:#1A1814;padding:22px 28px;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 38px,rgba(201,168,76,0.04) 38px,rgba(201,168,76,0.04) 39px);}
+.header-inner{position:relative;max-width:1050px;margin:0 auto;}
+.badge{display:inline-block;background:rgba(201,168,76,0.15);border:0.5px solid rgba(201,168,76,0.3);color:#E8D5A3;font-size:10px;padding:2px 10px;border-radius:20px;margin-bottom:6px;letter-spacing:1px;font-family:'DM Mono',monospace;}
+.header h1{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:600;color:#E8D5A3;letter-spacing:1px;}
+.wrap{max-width:1050px;margin:0 auto;padding:16px;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:700px){.grid-2{grid-template-columns:1fr;}}
+
+.card{background:white;border-radius:12px;border:0.5px solid rgba(0,0,0,0.07);padding:16px;}
+.card h3{font-family:'Noto Serif SC',serif;font-size:13px;font-weight:600;margin-bottom:10px;}
+
+/* Edit Table */
+.edit-grid{display:grid;grid-template-columns:1fr 100px 80px;gap:6px 10px;align-items:center;margin-bottom:4px;}
+.edit-grid .hdr{font-family:'DM Mono',monospace;font-size:9px;color:#8A847C;letter-spacing:0.5px;padding:2px 0;}
+.edit-grid .hdr:nth-child(2){text-align:right;}
+.edit-grid .hdr:nth-child(3){text-align:right;}
+.edit-item{font-size:12px;color:#1A1814;}
+.edit-input{width:100%;padding:5px 8px;border:0.5px solid rgba(0,0,0,0.12);border-radius:6px;font-size:12px;font-family:'DM Mono',monospace;text-align:right;outline:none;background:white;}
+.edit-input:focus{border-color:#C9A84C;}
+.edit-input.income{color:#1D8A5A;}
+.total-row-edit{border-top:1.5px solid #C9A84C;margin-top:4px;padding-top:6px;font-weight:600;}
+.total-row-edit .edit-item{font-weight:600;}
+
+/* Summary */
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.stat-card{background:white;border-radius:10px;border:0.5px solid rgba(0,0,0,0.07);padding:12px;text-align:center;}
+.stat-card .sl{font-size:9px;color:#8A847C;font-family:'DM Mono',monospace;}
+.stat-card .sv{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:600;color:#1A1814;}
+.stat-card.gold{background:#FBF6EB;border-color:rgba(201,168,76,0.3);}
+.stat-card.gold .sv{color:#C9A84C;}
+.stat-card.green{background:#EBF7F2;border-color:rgba(29,138,90,0.2);}
+.stat-card.green .sv{color:#1D8A5A;}
+
+/* Charts */
+.chart-card{background:white;border-radius:12px;border:0.5px solid rgba(0,0,0,0.07);padding:14px 12px 8px;}
+.chart-card h3{font-family:'Noto Serif SC',serif;font-size:12px;font-weight:600;margin-bottom:8px;}
+.chart-box{height:200px;position:relative;}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+@media(max-width:700px){.chart-row{grid-template-columns:1fr;}}
+@media(max-width:500px){.summary-grid{grid-template-columns:1fr 1fr;}}
+
+.tabs{display:flex;gap:3px;margin-bottom:10px;background:#F5F2ED;border-radius:8px;padding:3px;width:fit-content;}
+.tab-btn{padding:5px 14px;border:none;border-radius:6px;font-size:11px;cursor:pointer;background:none;color:#8A847C;transition:all 0.15s;}
+.tab-btn.active{background:white;color:#1A1814;box-shadow:0 1px 3px rgba(0,0,0,0.08);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+.slider-section{padding:12px 0;}
+.slider-wrap{display:flex;align-items:center;gap:10px;}
+.slider-wrap input[type=range]{flex:1;accent-color:#C9A84C;}
+.yr-data{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px;}
+.yr-item{text-align:center;padding:6px;background:#F5F2ED;border-radius:6px;}
+.yr-item .yl{font-size:9px;color:#8A847C;font-family:'DM Mono',monospace;}
+.yr-item .yv{font-size:14px;font-weight:600;color:#1A1814;font-family:'Noto Serif SC',serif;}
+
+.scroll-table{max-height:300px;overflow-y:auto;}
+.scroll-table table{width:100%;border-collapse:collapse;font-size:12px;}
+.scroll-table th{background:#2A5A8A;color:white;font-family:'DM Mono',monospace;font-size:9px;padding:6px 8px;text-align:right;position:sticky;top:0;}
+.scroll-table th:first-child{text-align:center;}
+.scroll-table td{padding:5px 8px;border-bottom:0.5px solid #F5F2ED;text-align:right;font-family:'DM Mono',monospace;font-size:11px;}
+.scroll-table td:first-child{text-align:center;font-weight:600;}
+.scroll-table tr:nth-child(even){background:#FAF8F4;}
+.disclaimer{text-align:center;font-size:9px;color:#8A847C;margin-top:8px;}
+
+.param-row{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;}
+.param-group{display:flex;align-items:center;gap:4px;}
+.param-group label{font-size:10px;color:#8A847C;font-family:'DM Mono',monospace;}
+.param-group input{width:50px;padding:3px 5px;border:0.5px solid rgba(0,0,0,0.12);border-radius:4px;font-size:11px;font-family:'DM Mono',monospace;text-align:center;}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="header-inner">
+<div class="badge">EDITABLE · AUTO CALC</div>
+<h1>退休方案编辑器</h1>
+</div>
+</div>
+
+<div class="wrap">
+
+<!-- Summary -->
+<div class="summary-grid" id="summaryCards">
+<div class="stat-card gold"><div class="sl">初始总资产</div><div class="sv" id="sInit">—</div></div>
+<div class="stat-card"><div class="sl">年收入</div><div class="sv" id="sIncome">—</div></div>
+<div class="stat-card green"><div class="sl">85岁总资产</div><div class="sv" id="s85">—</div></div>
+<div class="stat-card gold"><div class="sl">100岁总资产</div><div class="sv" id="s100">—</div></div>
+</div>
+
+<div class="grid-2">
+<!-- Left: Editable Assets -->
+<div class="card">
+<h3>📝 资产配置（双击编辑）</h3>
+<div class="edit-grid">
+<div class="hdr">资产项目</div><div class="hdr">本金</div><div class="hdr">年收益</div>
+</div>
+<div id="assetEditor"></div>
+<div class="edit-grid" style="margin-top:6px;border-top:1px solid #C9A84C;padding-top:6px;">
+<div class="edit-item" style="font-weight:600;">合计</div>
+<div class="edit-item" id="totalPrincipal" style="font-weight:600;text-align:right;font-family:'DM Mono',monospace;">—</div>
+<div class="edit-item" id="totalIncome" style="font-weight:600;text-align:right;font-family:'DM Mono',monospace;color:#1D8A5A;">—</div>
+</div>
+<div class="param-row">
+<div class="param-group"><label>养老+房租</label><input type="number" id="pensionInput" value="120000" onchange="recalc()" style="width:70px;"></div>
+<div class="param-group"><label>GO息宝增速</label><input type="number" id="gxbRate" value="27" onchange="recalc()" style="width:50px;">%<label style="margin-left:4px;">/5年</label></div>
+</div>
+</div>
+
+<!-- Right: Scenario Selection -->
+<div class="card">
+<h3>📈 增长方案预设</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+<button class="tab-btn active" onclick="loadScenario('default')" style="font-size:11px;padding:5px 10px;">默认方案</button>
+<button class="tab-btn" onclick="loadScenario('conservative')" style="font-size:11px;padding:5px 10px;">保守(基金6%/债券4%)</button>
+<button class="tab-btn" onclick="loadScenario('aggressive')" style="font-size:11px;padding:5px 10px;">进取(世代悦享更高)</button>
+</div>
+<div style="font-size:11px;color:#8A847C;line-height:1.6;">
+<p>💡 左侧"本金"和"年收益"可直接双击修改</p>
+<p>💡 修改后所有图表、数据自动更新</p>
+<p style="margin-top:4px;">世代悦享3按PDF数据计算，GO息宝每5年按设定增速跃升</p>
+</div>
+</div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+<button class="tab-btn active" data-tab="tabChart">📊 图表</button>
+<button class="tab-btn" data-tab="tabSlider">📅 逐年查看</button>
+<button class="tab-btn" data-tab="tabTable">📋 完整数据</button>
+</div>
+
+<div class="tab-content active" id="tabChart">
+<div class="chart-row">
+<div class="chart-card"><h3>总资产趋势</h3><div class="chart-box"><canvas id="cTotal"></canvas></div></div>
+<div class="chart-card"><h3>资产构成（每5年）</h3><div class="chart-box"><canvas id="cStack"></canvas></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-card"><h3>世代悦享3</h3><div class="chart-box"><canvas id="cSyx"></canvas></div></div>
+<div class="chart-card"><h3>GO息宝3</h3><div class="chart-box"><canvas id="cGxb"></canvas></div></div>
+</div>
+</div>
+
+<div class="tab-content" id="tabSlider">
+<div class="card">
+<h3 id="sliderTitle">65岁</h3>
+<div class="slider-wrap">
+<span style="font-size:11px;font-family:'DM Mono',monospace;">65</span>
+<input type="range" id="yearSlider" min="0" max="35" value="0" step="1">
+<span style="font-size:11px;font-family:'DM Mono',monospace;" id="sliderAge">65</span>
+</div>
+<div class="yr-data" id="sliderData"></div>
+</div>
+</div>
+
+<div class="tab-content" id="tabTable">
+<div class="card scroll-table">
+<table id="fullTable"><tr>
+<th>年龄</th><th>世代悦享3</th><th>年金价值</th><th>GO息宝</th><th>城投债</th><th>存款</th><th>总资产</th>
+</tr></table>
+</div>
+</div>
+
+<div class="disclaimer">* 数据基于太保计划书按比例计算。非保证部分实际可能高于或低于演示。不构成投资建议。</div>
+</div>
+
+<script>
+// ===== Default Assets =====
+const DEFAULT = [
+  {name:'太保世代悦享3', principal:500000, income:0, type:'syx'},
+  {name:'太保鑫相伴年金', principal:600000, income:15000, type:'annuity'},
+  {name:'Blue GO息宝3', principal:200000, income:0, type:'gxb'},
+  {name:'城投债(7%)', principal:200000, income:14000, type:'fixed'},
+  {name:'存款/理财(3%)', principal:500000, income:15000, type:'fixed'},
+];
+
+let assets = JSON.parse(JSON.stringify(DEFAULT));
+let charts = {};
+let data36 = [];
+
+// Utility
+function fmt(v){return (v/10000).toFixed(1)+'万'}
+
+// Render asset editor
+function renderEditor(){
+  const el = document.getElementById('assetEditor');
+  el.innerHTML = '';
+  assets.forEach((a,i)=>{
+    const row = document.createElement('div');
+    row.className = 'edit-grid';
+    row.style.marginTop = i>0 ? '4px':'0';
+    row.innerHTML = `
+      <div class="edit-item">${a.name}</div>
+      <div><input class="edit-input" type="number" value="${a.principal}" data-idx="${i}" data-field="principal" onchange="updateAsset(${i},'principal',this.value)"></div>
+      <div><input class="edit-input income" type="number" value="${a.income}" data-idx="${i}" data-field="income" onchange="updateAsset(${i},'income',this.value)"></div>
+    `;
+    el.appendChild(row);
+  });
+}
+
+function updateAsset(idx, field, val){
+  assets[idx][field] = parseFloat(val) || 0;
+  recalc();
+}
+
+// Calculate year data
+function calcData(){
+  const pension = parseFloat(document.getElementById('pensionInput').value) || 120000;
+  const gxbRate = (parseFloat(document.getElementById('gxbRate').value) || 27) / 100;
+
+  // Find assets
+  const syxAsset = assets.find(a=>a.type==='syx')||{principal:500000};
+  const annuityAsset = assets.find(a=>a.type==='annuity')||{principal:600000,income:15000};
+  const gxbAsset = assets.find(a=>a.type==='gxb')||{principal:200000};
+  const fixedAssets = assets.filter(a=>a.type==='fixed');
+
+  const fixedP = fixedAssets.reduce((s,a)=>s+a.principal,0);
+  const fixedI = fixedAssets.reduce((s,a)=>s+a.income,0);
+  const totalI = annuityAsset.income + fixedI + pension;
+
+  // 世代悦享增长
+  const pdf={1:0,2:0,3:2500,4:12500,5:32531,6:50000,7:53610,8:57678,9:61547,10:65918,
+    11:70655,12:75576,13:81300,14:87955,15:94743,16:101931,17:110352,18:119917,19:130799,20:143810,
+    21:155000,22:166000,23:177000,24:188000,25:200173,26:216000,27:232000,28:248000,29:264000,30:292738,
+    55:2652855,60:3634640,65:4979769,70:6822712};
+  const yr=sorted=Object.keys(pdf).map(Number).sort((a,b)=>a-b);
+  for(let i=0;i<yr.length-1;i++){
+    const y1=yr[i],y2=yr[i+1];
+    if(y2-y1>1){
+      for(let y=y1+1;y<y2;y++){
+        const t=(y-y1)/(y2-y1);
+        pdf[y]=Math.round(pdf[y1]+t*(pdf[y2]-pdf[y1]));
+      }
+    }
+  }
+
+  const base = syxAsset.principal / 50000;
+
+  // 年金增长
+  const nx = annuityAsset.principal;
+  const nxVals = [nx];
+  for(let y=1;y<=35;y++){
+    const r = y<=5?0.02 : y<=10?0.028 : 0.032;
+    nxVals.push(Math.round(nxVals[y-1]*(1+r)));
+  }
+
+  // GO息宝
+  const gxbBase = gxbAsset.principal;
+  const gxbVals = [];
+  for(let c=0;c<8;c++){
+    for(let m=0;m<5;m++){
+      gxbVals.push(Math.round(gxbBase * Math.pow(1+gxbRate, c)));
+    }
+  }
+
+  data36 = [];
+  for(let i=0;i<36;i++){
+    const age = 65+i;
+    const sy = Math.round((pdf[i+1]||(pdf[i]||0)) * base);
+    const nv = nxVals[i]||nx;
+    const gv = gxbVals[i]||gxbBase;
+    const tot = sy + nv + gv + fixedP;
+    data36.push({a:age,s:sy,n:nv,g:gv,f:fixedP,i:totalI,t:tot});
+  }
+
+  return data36;
+}
+
+// Update everything
+function recalc(){
+  calcData();
+
+  // Summary
+  document.getElementById('sInit').textContent = fmt(data36[0].t);
+  document.getElementById('sIncome').textContent = fmt(data36[0].i);
+  document.getElementById('s85').textContent = fmt(data36[20].t);
+  document.getElementById('s100').textContent = fmt(data36[35].t);
+
+  // Totals
+  const tp = assets.reduce((s,a)=>s+a.principal,0);
+  const ti = assets.reduce((s,a)=>s+a.income,0) + (parseFloat(document.getElementById('pensionInput').value)||0);
+  document.getElementById('totalPrincipal').textContent = fmt(tp);
+  document.getElementById('totalIncome').textContent = fmt(ti);
+
+  updateCharts();
+  updateSlider();
+  updateTable();
+}
+
+// Charts
+function updateCharts(){
+  const labels = data36.map(d=>d.a+'岁');
+  const totals = data36.map(d=>d.t);
+  const labels5 = data36.filter((_,i)=>i%5===0||i===35).map(d=>d.a+'岁');
+  const s5 = data36.filter((_,i)=>i%5===0||i===35).map(d=>d.s);
+  const n5 = data36.filter((_,i)=>i%5===0||i===35).map(d=>d.n);
+  const g5 = data36.filter((_,i)=>i%5===0||i===35).map(d=>d.g);
+  const f5 = data36.filter((_,i)=>i%5===0||i===35).map(d=>d.f);
+
+  const opts = (title)=> ({
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{display:!title},tooltip:{
+        backgroundColor:'rgba(26,24,20,0.95)',titleColor:'#C9A84C',bodyColor:'#fff',
+        bodyFont:{family:'DM Mono',size:10},padding:8,
+        callbacks:{label:ctx=>' '+(ctx.dataset.label||'')+': '+(ctx.parsed.y/10000).toFixed(1)+'万'}
+      }
+    },
+    scales:{y:{ticks:{font:{size:8,family:'DM Mono'},color:'#8A847C',callback:v=>v/10000+'万'},grid:{color:'#F5F2ED'}},
+           x:{ticks:{font:{size:8},color:'#8A847C',maxTicksLimit:12},grid:{display:false}}}
+  });
+
+  if(charts.total) charts.total.destroy();
+  charts.total = new Chart(document.getElementById('cTotal'),{type:'line',data:{labels,datasets:[{label:'总资产',data:totals,borderColor:'#1D8A5A',backgroundColor:'rgba(29,138,90,0.08)',fill:true,borderWidth:2,tension:0.4,pointRadius:1}]},options:opts(true)});
+
+  if(charts.stack) charts.stack.destroy();
+  charts.stack = new Chart(document.getElementById('cStack'),{type:'bar',data:{labels:labels5,datasets:[
+    {label:'世代悦享',data:s5,backgroundColor:'#C9A84C',borderRadius:2},
+    {label:'年金',data:n5,backgroundColor:'#2A5A8A',borderRadius:2},
+    {label:'GO息宝',data:g5,backgroundColor:'#D46B20',borderRadius:2},
+    {label:'城投+存款',data:f5,backgroundColor:'#1D8A5A',borderRadius:2},
+  ]},options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{font:{size:8},boxWidth:8}},
+    tooltip:{backgroundColor:'rgba(26,24,20,0.95)',bodyFont:{size:10}}},
+    scales:{x:{stacked:true,ticks:{font:{size:8}}},y:{stacked:true,ticks:{font:{size:8},callback:v=>v/10000+'万'},grid:{color:'#F5F2ED'}}}}});
+
+  if(charts.syx) charts.syx.destroy();
+  charts.syx = new Chart(document.getElementById('cSyx'),{type:'line',data:{labels,datasets:[{label:'世代悦享3',data:data36.map(d=>d.s),borderColor:'#C9A84C',backgroundColor:'rgba(201,168,76,0.1)',fill:true,borderWidth:2,tension:0.4,pointRadius:0}]},options:opts()});
+
+  if(charts.gxb) charts.gxb.destroy();
+  charts.gxb = new Chart(document.getElementById('cGxb'),{type:'line',data:{labels,datasets:[{label:'GO息宝3',data:data36.map(d=>d.g),borderColor:'#D46B20',backgroundColor:'rgba(212,107,32,0.1)',fill:true,borderWidth:2,stepped:'before',pointRadius:0}]},options:opts()});
+}
+
+// Slider
+function updateSlider(){
+  const v = parseInt(document.getElementById('yearSlider').value);
+  const d = data36[v]||data36[0];
+  document.getElementById('sliderAge').textContent = d.a+'岁';
+  document.getElementById('sliderTitle').textContent = d.a+'岁 · 总资产'+fmt(d.t)+' · 年收入'+fmt(d.i);
+  document.getElementById('sliderData').innerHTML = `
+    <div class="yr-item"><div class="yl">世代悦享3</div><div class="yv">${fmt(d.s)}</div></div>
+    <div class="yr-item"><div class="yl">年金价值</div><div class="yv">${fmt(d.n)}</div></div>
+    <div class="yr-item"><div class="yl">GO息宝3</div><div class="yv">${fmt(d.g)}</div></div>
+    <div class="yr-item"><div class="yl">城投+存款</div><div class="yv">${fmt(d.f)}</div></div>
+    <div class="yr-item" style="background:#FBF6EB;"><div class="yl">总资产</div><div class="yv" style="color:#C9A84C;">${fmt(d.t)}</div></div>
+    <div class="yr-item"><div class="yl">年收入</div><div class="yv">${fmt(d.i)}</div></div>
+  `;
+}
+
+document.getElementById('yearSlider').addEventListener('input', updateSlider);
+
+// Table
+function updateTable(){
+  const tbl = document.getElementById('fullTable');
+  tbl.innerHTML = '<tr><th>年龄</th><th>世代悦享3</th><th>年金价值</th><th>GO息宝</th><th>城投+存款</th><th>总资产</th></tr>';
+  data36.forEach(d=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${d.a}</td>
+      <td>${fmt(d.s)}</td><td>${fmt(d.n)}</td>
+      <td>${fmt(d.g)}</td><td>${fmt(d.f)}</td>
+      <td style="font-weight:600;">${fmt(d.t)}</td>`;
+    tbl.appendChild(tr);
+  });
+}
+
+// Tab switching
+document.querySelectorAll('.tab-btn[data-tab]').forEach(b=>{
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+    document.getElementById(this.dataset.tab).classList.add('active');
+  });
+});
+
+// Scenarios
+function loadScenario(name){
+  if(name==='default'){
+    assets = JSON.parse(JSON.stringify(DEFAULT));
+    document.getElementById('pensionInput').value = 120000;
+    document.getElementById('gxbRate').value = 27;
+  }else if(name==='conservative'){
+    assets = JSON.parse(JSON.stringify(DEFAULT));
+    assets[0].principal = 400000; // lower
+    document.getElementById('pensionInput').value = 110000;
+    document.getElementById('gxbRate').value = 22;
+  }else if(name==='aggressive'){
+    assets = JSON.parse(JSON.stringify(DEFAULT));
+    assets[2].principal = 250000;
+    document.getElementById('pensionInput').value = 130000;
+    document.getElementById('gxbRate').value = 30;
+  }
+  renderEditor();
+  recalc();
+}
+
+// Init
+renderEditor();
+recalc();
+</script>
+</body>
+</html>

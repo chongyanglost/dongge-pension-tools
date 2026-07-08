@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>传承规划检查清单 - 东哥养老金工具箱</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<nav class="tool-nav">
+  <a class="logo" href="../index.html">东哥<span>工具箱</span></a>
+  <a class="back" href="../index.html">← 返回</a>
+</nav>
+<div class="tool-container">
+  <div class="page-title">传承规划检查清单</div>
+  <p class="page-sub">D11 · 越早规划越简单，别让遗产变成麻烦</p>
+  <div class="card">
+    <div class="progress">
+      <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+      <div class="progress-text"><span id="checkedCount">0</span>/<span id="totalCount">0</span></div>
+    </div>
+    <div id="list"></div>
+  </div>
+  <div class="card" id="summaryCard" style="display:none;text-align:center;">
+    <div style="font-size:40px;margin-bottom:8px;">✅</div>
+    <div style="font-size:17px;font-weight:600;">传承规划已就绪</div>
+    <p style="font-size:14px;color:#6e6e73;margin-top:6px;">资产去向清晰，家人不会为钱发愁。</p>
+    <button class="btn btn-outline" onclick="resetAll()">重新检查</button>
+  </div>
+</div>
+<script>
+const sections = [
+  { name:'保单检查', items:[
+    { title:'所有保单受益人已指定为具体姓名', desc:'不要写"法定继承人"——法定意味着要走继承程序。' },
+    { title:'受益人的顺位和比例已设置', desc:'可以设第一顺位（配偶60%、孩子40%）、第二顺位（父母）。' },
+    { title:'定期检查受益人是否过时', desc:'结婚/离婚/生子后，受益人可能已经不是你想给的人了。' },
+  ]},
+  { name:'资产梳理', items:[
+    { title:'清楚知道所有资产在哪里', desc:'银行账户、股票基金、房产、保单、数字资产——列一份清单。' },
+    { title:'重要资产已告知至少一位家人', desc:'自己知道不够——家人不知道就等于没有。' },
+    { title:'资产清单已留好密码指引', desc:'不用给密码，但要告诉家人"密码本在哪里"。' },
+  ]},
+  { name:'法律文件', items:[
+    { title:'已经立了有效遗嘱', desc:'自书遗嘱也可以（亲笔写+签名+日期），公证遗嘱效力最高。' },
+    { title:'遗嘱指定了遗产执行人', desc:'指定一个人负责执行遗产分配，避免家人之间扯皮。' },
+    { title:'考虑过债务隔离', desc:'保单指定受益人可以隔离债务——遗产先还债，但保险金不用。' },
+  ]},
+  { name:'房产与信托', items:[
+    { title:'房产继承已有安排', desc:'房产继承要办过户，所有继承人到场。' },
+    { title:'考虑过保险金信托', desc:'资产较多时（500万+），保险金信托可以更精准地控制资产流向。' },
+  ]},
+];
+const list = document.getElementById('list');
+let total = 0;
+sections.forEach(sec => {
+  const st = document.createElement('div');
+  st.style.cssText = 'font-size:13px;font-weight:700;color:#86868b;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;margin-top:16px;';
+  if(total===0) st.style.marginTop='0';
+  st.textContent = sec.name;
+  list.appendChild(st);
+  sec.items.forEach(item => {
+    total++;
+    const div = document.createElement('div'); div.className = 'check-item';
+    div.innerHTML = `<div class="box">✓</div><div class="info"><div class="title">${item.title}</div><div class="desc">${item.desc}</div></div>`;
+    div.addEventListener('click',()=>{div.classList.toggle('done');updateProgress();});
+    list.appendChild(div);
+  });
+});
+document.getElementById('totalCount').textContent = total;
+function updateProgress(){
+  const c = document.querySelectorAll('.check-item.done').length;
+  document.getElementById('checkedCount').textContent = c;
+  document.getElementById('progressFill').style.width = (c/total*100)+'%';
+  document.getElementById('summaryCard').style.display = c>=total?'block':'none';
+}
+function resetAll(){ document.querySelectorAll('.check-item.done').forEach(i=>i.classList.remove('done')); updateProgress(); }
+updateProgress();
+</script>
+</body>
+</html>

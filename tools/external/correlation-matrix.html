@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大类资产相关性矩阵</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0f0f13; --card: #1a1a23; --border: #2a2a3a;
+    --text: #e8e8f0; --muted: #8888a0;
+    --green: #00b894; --red: #e17055; --blue: #74b9ff;
+    --yellow: #fdcb6e; --purple: #6c5ce7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+  .container { max-width: 1300px; margin: 0 auto; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .card-title { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+
+  /* Matrix table */
+  .matrix-wrap { overflow-x: auto; }
+  table.matrix { border-collapse: collapse; font-size: 12px; min-width: 900px; }
+  table.matrix th, table.matrix td { padding: 6px 8px; text-align: center; border: 1px solid var(--border); white-space: nowrap; }
+  table.matrix th { background: var(--card2, #22222e); color: var(--muted); font-weight: 500; position: sticky; top: 0; z-index: 2; }
+  table.matrix th.row-label { text-align: left; background: var(--card2, #22222e); position: sticky; left: 0; z-index: 3; min-width: 100px; }
+  table.matrix td.row-label { text-align: left; background: var(--card); position: sticky; left: 0; z-index: 1; font-weight: 500; }
+  table.matrix td { font-weight: 600; }
+  .cell-temp { display: inline-block; width: 100%; height: 100%; }
+  .legend { display: flex; gap: 20px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .legend-box { width: 20px; height: 14px; border-radius: 3px; }
+
+  /* Summary cards */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  .summary-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: center; }
+  .summary-card .num { font-size: 28px; font-weight: 700; margin: 4px 0; }
+  .summary-card .label { font-size: 12px; color: var(--muted); }
+  .summary-card .desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* Bar section */
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .bar-row .label { width: 80px; font-size: 13px; text-align: right; flex-shrink: 0; }
+  .bar-row .bar-track { flex: 1; height: 24px; background: var(--border); border-radius: 4px; overflow: hidden; position: relative; }
+  .bar-row .bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s; display: flex; align-items: center; justify-content: center; }
+  .bar-row .bar-label { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 600; }
+
+  .flex { display: flex; gap: 16px; }
+  .w-1-2 { flex: 1; }
+
+  .cluster-box { padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 13px; border: 1px solid var(--border); }
+  .cluster-box .title { font-weight: 600; margin-bottom: 4px; }
+  .cluster-box .detail { color: var(--muted); font-size: 12px; }
+
+  @media (max-width: 800px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .flex { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>📊 大类资产相关性矩阵</h1>
+  <div class="sub">基于近10-15年历史数据 · 数值范围：-1.0（完全负相关）→ 0（不相关）→ +1.0（完全正相关）</div>
+
+  <!-- Key Stats -->
+  <div class="grid-4">
+    <div class="summary-card">
+      <div class="label">最高正相关</div>
+      <div class="num" style="color:var(--green);">0.85</div>
+      <div class="desc">A股大盘 vs A股小盘</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">最佳分散工具</div>
+      <div class="num" style="color:var(--blue);">-0.10</div>
+      <div class="desc">CTA vs A股（接近零相关）</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">股债跷跷板</div>
+      <div class="num" style="color:var(--red);">-0.15</div>
+      <div class="desc">中国国债 vs A股（负相关）</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">唯一零相关资产</div>
+      <div class="num" style="color:#00cec9;">0.00</div>
+      <div class="desc">增额终身寿 vs 所有资产</div>
+    </div>
+  </div>
+
+  <!-- Correlation Matrix -->
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title">相关性矩阵（13 × 13）</div>
+    <div class="matrix-wrap">
+      <table class="matrix" id="matrixTable"></table>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="legend-box" style="background:#1a5c3a;"></span>强正相关 >0.6</span>
+      <span class="legend-item"><span class="legend-box" style="background:#2d7a4e;"></span>中度正相关 0.4~0.6</span>
+      <span class="legend-item"><span class="legend-box" style="background:#5a8a5a;"></span>弱正相关 0.2~0.4</span>
+      <span class="legend-item"><span class="legend-box" style="background:#6a6a7a;"></span>不相关 -0.2~0.2</span>
+      <span class="legend-item"><span class="legend-box" style="background:#8a5a5a;"></span>弱负相关 -0.4~-0.2</span>
+      <span class="legend-item"><span class="legend-box" style="background:#7a3a3a;"></span>中度负相关 -0.6~-0.4</span>
+    </div>
+  </div>
+
+  <!-- Clusters + Independence -->
+  <div class="flex" style="margin-top:16px;">
+    <div class="w-1-2 card">
+      <div class="card-title">⛓️ 高度相关 Cluster（同涨同跌，不是分散）</div>
+      <div class="cluster-box" style="border-left: 3px solid #e17055;">
+        <div class="title">Cluster 1: A股系（相关系数 0.65~0.85）</div>
+        <div class="detail">A股大盘 · A股小盘 · 高股息 · REITs · 可转债 · 港股</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;">你的配置中 370万 在这一组</div>
+      </div>
+      <div class="cluster-box" style="border-left: 3px solid #fdcb6e;">
+        <div class="title">Cluster 2: 利率系（相关系数 0.30~0.60）</div>
+        <div class="detail">中国国债 · 信用债 · 美债（三国各自独立但同受利率影响）</div>
+      </div>
+      <div class="cluster-box" style="border-left: 3px solid #74b9ff;">
+        <div class="title">Cluster 3: 海外系（相关系数 0.55~0.65）</div>
+        <div class="detail">美股 · 港股 · 全球REITs（全球化企业利润同周期）</div>
+      </div>
+    </div>
+    <div class="w-1-2 card">
+      <div class="card-title">✅ 真正低相关/不相关（分散的价值来源）</div>
+      <div class="cluster-box" style="border-left: 3px solid #00b894;background:rgba(0,184,148,0.05);">
+        <div class="title">🥇 CTA / 量化中性策略</div>
+        <div class="detail">与A股相关系数 <strong>-0.10</strong>｜与债券 0.10｜<strong>真正的零相关资产</strong></div>
+        <div style="font-size:11px;color:var(--green);margin-top:4px;">→ 推荐配置 10-15%，作为组合减震器</div>
+      </div>
+      <div class="cluster-box" style="border-left: 3px solid #fdcb6e;background:rgba(253,203,110,0.05);">
+        <div class="title">🥈 黄金</div>
+        <div class="detail">与A股 <strong>0.20</strong>｜与商品 0.55｜独立避险因子，央行购金趋势加持</div>
+        <div style="font-size:11px;color:var(--orange);margin-top:4px;">→ 建议配置 10%，当前价格回调中</div>
+      </div>
+      <div class="cluster-box" style="border-left: 3px solid #74b9ff;background:rgba(116,185,255,0.05);">
+        <div class="title">🥉 美股 / QDII</div>
+        <div class="detail">与A股 <strong>0.25</strong>｜中美经济周期不同步</div>
+        <div style="font-size:11px;color:var(--blue);margin-top:4px;">→ 建议配置 10-15%，但注意当前额度紧、溢价高</div>
+      </div>
+      <div class="cluster-box" style="border-left: 3px solid #6c5ce7;background:rgba(108,92,231,0.05);">
+        <div class="title">4️⃣ 中国国债</div>
+        <div class="detail">与A股 <strong>-0.15</strong>｜股灾时国债涨，真正的对冲</div>
+        <div style="font-size:11px;color:var(--purple);margin-top:4px;">→ 当前利率低，但配置价值在"对冲"不在收益</div>
+      </div>
+      <div class="cluster-box" style="border-left:3px solid #00cec9;background:rgba(0,206,201,0.05);">
+        <div class="title">5️⃣ 增额终身寿（传统型）</div>
+        <div class="detail">与所有资产相关系数 <strong>0.00</strong>｜现金价值写入合同，不是投资品</div>
+        <div style="font-size:11px;color:#00cec9;margin-top:4px;">→ 不受任何市场波动影响，确定性最高</div>
+      </div>
+      <div class="cluster-box" style="border-left:3px solid #fd79a8;background:rgba(253,121,168,0.05);">
+        <div class="title">6️⃣ 香港储蓄分红险</div>
+        <div class="detail">与A股 <strong>0.10</strong>｜与美股 0.20｜保司分红平滑机制降低波动</div>
+        <div style="font-size:11px;color:#fd79a8;margin-top:4px;">→ 底层投资全球股债，但保单价值波动被平滑</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bar chart of correlation with A-shares -->
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title">各资产与A股大盘(沪深300)的相关性排序</div>
+    <div style="max-width:800px;margin:0 auto;" id="corrBars"></div>
+  </div>
+
+  <!-- Ideal Diversified Portfolio -->
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title">基于相关性的理想分散组合（6个独立因子）</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" id="factorPortfolio"></div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const labels = ['A股大盘','A股小盘','港股','美股','中国国债','美债','黄金','REITs','商品','CTA/中性','可转债','信用债','高股息','增额寿','香港保险'];
+
+// 13x13 matrix - the correlation data
+const matrix = [
+  [1.00,0.85,0.65,0.25,-0.15,0.10,0.20,0.70,0.40,-0.10,0.75,0.10,0.80,0.00,0.10],
+  [0.85,1.00,0.55,0.20,-0.20,0.05,0.15,0.60,0.45,-0.05,0.65,0.05,0.70,0.00,0.10],
+  [0.65,0.55,1.00,0.55,-0.05,0.20,0.30,0.55,0.35,-0.15,0.50,0.05,0.60,0.00,0.15],
+  [0.25,0.20,0.55,1.00,0.10,-0.25,0.15,0.65,0.30,-0.10,0.30,0.15,0.20,0.00,0.20],
+  [-0.15,-0.20,-0.05,0.10,1.00,0.30,0.20,-0.10,-0.20,0.10,-0.10,0.60,-0.20,0.00,0.10],
+  [0.10,0.05,0.20,-0.25,0.30,1.00,0.25,-0.05,-0.10,0.05,0.00,0.35,0.05,0.00,0.15],
+  [0.20,0.15,0.30,0.15,0.20,0.25,1.00,0.25,0.55,0.15,0.15,0.20,0.20,0.00,0.05],
+  [0.70,0.60,0.55,0.65,-0.10,-0.05,0.25,1.00,0.30,-0.10,0.55,-0.05,0.75,0.00,0.15],
+  [0.40,0.45,0.35,0.30,-0.20,-0.10,0.55,0.30,1.00,0.00,0.35,-0.10,0.30,0.00,0.05],
+  [-0.10,-0.05,-0.15,-0.10,0.10,0.05,0.15,-0.10,0.00,1.00,-0.05,0.15,-0.10,0.00,0.00],
+  [0.75,0.65,0.50,0.30,-0.10,0.00,0.15,0.55,0.35,-0.05,1.00,0.30,0.65,0.00,0.10],
+  [0.10,0.05,0.05,0.15,0.60,0.35,0.20,-0.05,-0.10,0.15,0.30,1.00,0.05,0.00,0.10],
+  [0.80,0.70,0.60,0.20,-0.20,0.05,0.20,0.75,0.30,-0.10,0.65,0.05,1.00,0.00,0.10],
+  [0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,1.00,0.00],
+  [0.10,0.10,0.15,0.20,0.10,0.15,0.05,0.15,0.05,0.00,0.10,0.10,0.10,0.00,1.00]
+];
+
+function getColor(v) {
+  if (v === 0.00) return '#6a6a7a';
+  if (v > 0.8) return '#1a5c3a';
+  if (v > 0.6) return '#2d7a4e';
+  if (v > 0.4) return '#3d8a5e';
+  if (v > 0.2) return '#5a8a5a';
+  if (v > -0.2) return '#6a6a7a';
+  if (v > -0.4) return '#8a5a5a';
+  if (v > -0.6) return '#7a3a3a';
+  return '#6a2a2a';
+}
+
+function fmt(v) { return v > 0 ? '+' + v.toFixed(2) : v.toFixed(2); }
+
+function fmtShort(v) { return (v > 0 ? '+' : '') + v.toFixed(2); }
+
+// Build table
+const tbl = document.getElementById('matrixTable');
+let html = '<thead><tr><th class="row-label">资产</th>';
+labels.forEach(l => { html += '<th>' + l.replace('A股','').replace('中国','') + '</th>'; });
+html += '</tr></thead><tbody>';
+for (let i = 0; i < labels.length; i++) {
+  html += '<tr><td class="row-label">' + labels[i] + '</td>';
+  for (let j = 0; j < labels.length; j++) {
+    const v = matrix[i][j];
+    let cellClass = '';
+    if (i === j) cellClass = ' style="background:#2a2a3a;color:var(--muted);"';
+    else cellClass = ' style="background:' + getColor(v) + ';color:#fff;"';
+    html += '<td' + cellClass + '>' + fmtShort(v) + '</td>';
+  }
+  html += '</tr>';
+}
+html += '</tbody>';
+tbl.innerHTML = html;
+
+// Correlation bars (with A-shares = index 0)
+const barData = [];
+for (let i = 0; i < labels.length; i++) {
+  if (i === 0 || i === 13) continue;
+  barData.push({ label: labels[i], val: matrix[i][0] });
+}
+barData.sort((a, b) => a.val - b.val);
+
+const barHtml = document.getElementById('corrBars');
+let bars = '';
+barData.forEach(d => {
+  const pct = Math.round((d.val + 1) / 2 * 100);
+  const color = d.val > 0.6 ? '#e17055' : d.val > 0.4 ? '#fdcb6e' : d.val > 0.2 ? '#74b9ff' : d.val > -0.2 ? '#6a6a7a' : '#00b894';
+  bars += '<div class="bar-row"><div class="label">' + d.label + '</div><div class="bar-track">' +
+    '<div class="bar-fill" style="width:' + pct + '%;background:' + color + ';justify-content:' + (d.val > 0 ? 'flex-end' : 'flex-start') + ';padding:' + (d.val > 0 ? '0 8px' : '0 0 0 8px') + ';">' +
+    '<span style="font-size:11px;font-weight:700;color:#fff;">' + (d.val > 0 ? '+' : '') + d.val.toFixed(2) + '</span></div></div></div>';
+});
+barHtml.innerHTML = bars;
+
+// Factor portfolio
+const factors = [
+  { name: 'A股因子', pct: '25%', detail: '宽基+高股息+REITs+行业主题', corr: '内部高度相关，整体与外部0.2-0.3', color: '#e17055' },
+  { name: '中国利率因子', pct: '10%', detail: '国债+信用债+短融ETF', corr: '与A股-0.15，最稳健的对冲', color: '#00b894' },
+  { name: '美国因子', pct: '10%', detail: 'QDII美股+香港保险美元保单', corr: '与A股0.25，中美周期不同步', color: '#74b9ff' },
+  { name: '避险因子', pct: '8%', detail: '黄金ETF+实物黄金', corr: '与A股0.20，独立避险逻辑', color: '#fdcb6e' },
+  { name: '另类因子', pct: '10%', detail: 'CTA/量化中性私募', corr: '与A股-0.10，真正的零相关', color: '#a29bfe' },
+  { name: '锁定因子（增额寿）', pct: '17%', detail: '传统增额终身寿，现金价值写入合同', corr: '与所有资产0.00，完全不受市场影响', color: '#00cec9' },
+  { name: '平滑因子（港险）', pct: '20%', detail: '香港储蓄分红险，美元保单', corr: '与A股0.10/美股0.20，波动被平滑', color: '#fd79a8' },
+];
+
+const fpDiv = document.getElementById('factorPortfolio');
+let left = '<div>', right = '<div>';
+factors.forEach((f, i) => {
+  const htmlBlock = '<div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:10px 14px;margin-bottom:10px;border-left:3px solid ' + f.color + ';">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+    '<span style="font-weight:600;font-size:14px;">' + f.name + '</span>' +
+    '<span style="font-size:16px;font-weight:700;color:' + f.color + ';">' + f.pct + '</span></div>' +
+    '<div style="font-size:12px;color:var(--muted);">' + f.detail + '</div>' +
+    '<div style="font-size:11px;color:' + f.color + ';margin-top:2px;">' + f.corr + '</div></div>';
+  if (i < 3) left += htmlBlock;
+  else right += htmlBlock;
+});
+left += '</div>'; right += '</div>';
+fpDiv.innerHTML = left + right;
+</script>
+</body>
+</html>

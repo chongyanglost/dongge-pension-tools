@@ -1,0 +1,6 @@
+name = "dongge-tools"
+compatibility_date = "2024-07-01"
+
+[pages]
+build_command = ""
+build_output_dir = "."

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>答案书 — 找到你真正想做的事</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FAF7F2;--sf:#FFF;--p:#C8855C;--pd:#A96D48;--pl:#F0DED0;
+  --s:#2D3E4F;--sl:#E8EEF2;--a:#E26D4C;--ah:#C95B3A;--t:#1A1A2E;--t2:#6B7280;
+  --ti:#FFF;--b:#E5DDD6;--ok:#5B8C6F;
+  --rs:8px;--rm:16px;--rl:24px;--rx:32px;
+  --ss:0 1px 3px rgba(45,62,79,0.06);--sm:0 4px 20px rgba(45,62,79,0.08);--slg:0 12px 48px rgba(45,62,79,0.12);
+  --fd:"Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;
+  --fb:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --x:8px;--s:16px;--m:24px;--l:40px;--xl:64px;
+  --t:.35s cubic-bezier(0.22,1,0.36,1)
+}
+body{font-family:var(--fb);background:var(--bg);color:var(--t);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fd);font-weight:700;line-height:1.3}
+.eb{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--p);font-weight:600;margin-bottom:var(--s)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;border-radius:50px;font-size:1rem;font-weight:600;cursor:pointer;transition:var(--t);border:none;font-family:var(--fb)}
+.btn-p{background:var(--a);color:var(--ti);box-shadow:0 4px 14px rgba(226,109,76,0.35)}
+.btn-p:hover{background:var(--ah);transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--s);border:2px solid var(--b)}
+.btn-o:hover{border-color:var(--p);color:var(--p)}
+.sc{display:none;min-height:100vh;width:100%;animation:fi .5s ease}
+.sc.active{display:flex;flex-direction:column;align-items:center}
+@keyframes fi{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.c{width:100%;max-width:720px;margin:0 auto;padding:var(--l) var(--s)}
+.tc{text-align:center}
+
+/* Hero */
+#s0{background:linear-gradient(160deg,#FDF6EF,#F5ECE4);justify-content:center;text-align:center;padding:var(--xl) var(--s)}
+.hb{display:inline-block;background:rgba(200,133,92,0.12);color:var(--pd);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:500;margin-bottom:var(--s)}
+.ht{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:var(--s);color:var(--s)}
+.hs{font-size:clamp(1.2rem,3.5vw,1.8rem);font-weight:400;color:var(--pd);margin-bottom:var(--s);font-family:var(--fd)}
+.hd{font-size:1.05rem;color:var(--t2);max-width:520px;margin:0 auto var(--l);line-height:1.8}
+.hcg{display:flex;gap:var(--s);justify-content:center;flex-wrap:wrap}
+.ho{display:inline-flex;align-items:center;gap:8px;margin-top:var(--s);background:var(--sf);padding:12px 24px;border-radius:50px;box-shadow:var(--ss);font-size:.9rem;color:var(--ok);font-weight:500}
+.ste{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--m);margin:var(--l) 0}
+@media(max-width:600px){.ste{grid-template-columns:1fr}}
+.sc2{background:var(--sf);padding:var(--m);border-radius:var(--rm);box-shadow:var(--ss);text-align:left;transition:var(--t)}
+.sc2:hover{box-shadow:var(--sm);transform:translateY(-4px)}
+.sn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;font-weight:700;font-size:1.1rem;margin-bottom:var(--s)}
+.sc2 h3{font-size:1.1rem;margin-bottom:var(--x)}
+.sc2 p{font-size:.9rem;color:var(--t2);line-height:1.7}
+.sar{display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--b)}
+@media(max-width:600px){.sar{transform:rotate(90deg)}}
+.pb2{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:var(--s)}
+.pb2.v{background:#EDE7F6;color:#5E35B1}
+.pb2.s{background:#E3F2FD;color:#1565C0}
+.pb2.p{background:#FFF3E0;color:#E65100}
+.ros{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);margin:var(--l) 0;max-width:560px;width:100%}
+@media(max-width:500px){.ros{grid-template-columns:1fr}}
+.rc{background:var(--sf);border:2px solid var(--b);border-radius:var(--rl);padding:var(--l) var(--s);cursor:pointer;transition:var(--t);text-align:center}
+.rc:hover{border-color:var(--p);box-shadow:var(--sm);transform:translateY(-4px)}
+.ri2{font-size:2.8rem;margin-bottom:var(--s)}
+.rc h3{font-size:1.2rem;margin-bottom:var(--x)}
+.rc p{font-size:.85rem;color:var(--t2)}
+.rt{display:inline-block;margin-top:var(--s);padding:3px 10px;border-radius:50px;background:var(--pl);color:var(--pd);font-size:.75rem;font-weight:600}
+
+/* Questions */
+#s-q{justify-content:flex-start;padding:var(--l) var(--s)}
+.qh{width:100%;max-width:640px;margin-bottom:var(--m)}
+.qg{display:flex;align-items:center;gap:var(--s);margin-bottom:var(--x)}
+.pbar{flex:1;height:4px;background:var(--b);border-radius:2px;overflow:hidden}
+.pf{height:100%;background:var(--p);border-radius:2px;transition:width var(--t)}
+.plbl{font-size:.78rem;color:var(--t2);font-weight:500;white-space:nowrap}
+.ri3{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:var(--s)}
+.ri3.p{background:var(--sl);color:var(--s)}
+.ri3.c{background:var(--pl);color:var(--pd)}
+.qc2{background:var(--sf);border-radius:var(--rl);padding:var(--l);box-shadow:var(--sm);max-width:640px;width:100%}
+.qnum{font-size:.8rem;color:var(--p);font-weight:600;margin-bottom:var(--s)}
+.qt2{font-size:1.15rem;font-weight:600;line-height:1.6;margin-bottom:var(--m);font-family:var(--fd)}
+.qh2{font-size:.8rem;color:var(--t2);margin-bottom:var(--m);line-height:1.6;padding:var(--s) var(--m);background:var(--bg);border-radius:var(--rs)}
+.qin2{width:100%;min-height:80px;padding:var(--s);border:2px solid var(--b);border-radius:var(--rs);font-size:1rem;font-family:var(--fb);resize:vertical;transition:var(--t);line-height:1.6}
+.qin2:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 4px rgba(200,133,92,0.1)}
+.qna{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s)}
+.wc3{font-size:.8rem;color:var(--t2);margin-top:4px;text-align:right}
+
+/* Switch */
+#s-sw{justify-content:center;padding:var(--xl) var(--s);text-align:center}
+.swc{background:var(--sf);border-radius:var(--rl);padding:var(--xl)  var(--m);box-shadow:var(--slg);max-width:500px;width:100%}
+.swi{font-size:3rem;margin-bottom:var(--m);animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.swc h2{font-size:1.5rem;margin-bottom:var(--s)}
+.swc p{color:var(--t2);margin-bottom:var(--l);line-height:1.7}
+.swn{font-size:.85rem;color:var(--t2);margin-top:var(--s);padding:var(--s);background:var(--bg);border-radius:var(--rs)}
+
+/* Report */
+#s-cmp{justify-content:flex-start;padding:var(--l) var(--s)}
+.rh{text-align:center;margin-bottom:var(--m);max-width:640px;width:100%}
+.rh .ci3{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;font-size:1.5rem;margin-bottom:var(--s);animation:pop .5s ease}
+.rh h2{font-size:clamp(1.3rem,3.5vw,1.8rem);color:var(--s);margin-bottom:var(--x)}
+.rh p{color:var(--t2);font-size:.9rem}
+.ds{margin-bottom:var(--m);max-width:640px;width:100%}
+.ds h3{font-size:1rem;color:var(--s);margin-bottom:var(--s);display:flex;align-items:center;gap:8px}
+.cg3{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);margin-bottom:var(--m);max-width:640px;width:100%}
+@media(max-width:500px){.cg3{grid-template-columns:1fr}}
+.cc3{background:var(--sf);border-radius:var(--rm);padding:var(--m);box-shadow:var(--ss)}
+.cc3 h4{font-size:.9rem;margin-bottom:var(--s)}
+.cl2{display:flex;flex-direction:column;gap:5px}
+.cv3{display:flex;flex-direction:column;padding:7px 10px;border-radius:var(--rs);font-size:.82rem}
+.cv-p{background:var(--sl);color:var(--s)}
+.cv-c{background:var(--pl);color:var(--pd)}
+.cv3 .cn{font-weight:700;font-size:.85rem}
+.cv3 .cq{font-size:.76rem;opacity:.8;margin-top:2px;font-style:italic}
+.ic2{background:linear-gradient(135deg,var(--s),#1A2A3A);color:var(--ti);border-radius:var(--rl);padding:var(--l);margin-bottom:var(--m);max-width:640px;width:100%}
+.ic2 h4{font-size:1rem;margin-bottom:var(--s);opacity:.9}
+.ix{display:flex;gap:var(--s);padding:var(--s) 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+.ix:last-child{border-bottom:none}
+.ixi{font-size:1.3rem;flex-shrink:0}
+.ixt{font-size:.9rem;line-height:1.6}
+.qsec2{max-width:640px;width:100%;margin-bottom:var(--m)}
+.qsec2 h3{font-size:.95rem;color:var(--s);margin-bottom:var(--s)}
+
+/* Pricing */
+#s-p{justify-content:center;padding:var(--xl) var(--s);text-align:center;background:linear-gradient(160deg,var(--s),#1A2A3A);color:var(--ti)}
+.pc2{background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:var(--rx);padding:var(--xl)  var(--l);max-width:480px;width:100%}
+.pc2 h2{font-size:clamp(1.5rem,4vw,2rem);margin-bottom:var(--s)}
+.pc2 .sub{opacity:.8;margin-bottom:var(--l);font-size:.95rem}
+.pb3{margin-bottom:var(--l)}
+.po{font-size:1rem;opacity:.5;text-decoration:line-through}
+.pc3{font-size:clamp(2.2rem,5vw,3rem);font-weight:700;font-family:var(--fd)}
+.pn{font-size:.85rem;opacity:.6;margin-top:var(--x)}
+.fl{list-style:none;text-align:left;margin-bottom:var(--l)}
+.fl li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:.9rem;display:flex;align-items:center;gap:10px}
+.fl li:last-child{border-bottom:none}
+.fl .ck{color:#7EC8A3;font-weight:700}
+.fl .hl{color:#F0DED0;font-weight:600}
+.bc{background:var(--a);color:var(--ti);padding:16px 48px;font-size:1.1rem;border-radius:50px;border:none;font-weight:700;cursor:pointer;transition:var(--t);font-family:var(--fb);box-shadow:0 4px 20px rgba(226,109,76,0.4);width:100%}
+.bc:hover{background:var(--ah);transform:translateY(-2px)}
+.gt2{margin-top:var(--s);font-size:.8rem;opacity:.5}
+
+/* Share screen */
+#s-share{justify-content:center;padding:var(--xl) var(--s);text-align:center}
+.shc{background:var(--sf);border-radius:var(--rl);padding:var(--xl) var(--l);box-shadow:var(--slg);max-width:500px;width:100%}
+.shc .shi{font-size:2.5rem;margin-bottom:var(--m);animation:pop .5s ease}
+.shc h2{font-size:1.3rem;margin-bottom:var(--s);color:var(--s)}
+.shc p{color:var(--t2);margin-bottom:var(--m);line-height:1.7}
+.room-code{font-size:1.6rem;font-weight:700;font-family:var(--fd);letter-spacing:6px;color:var(--p);padding:var(--s) var(--m);background:var(--bg);border-radius:var(--rm);margin:var(--s) 0 var(--m);display:inline-block;border:2px dashed var(--pl)}
+.copy-btn{background:var(--s);color:var(--ti);padding:12px 28px;border-radius:50px;border:none;font-size:.95rem;font-weight:600;cursor:pointer;transition:var(--t);font-family:var(--fb);margin-bottom:var(--m)}
+.copy-btn:hover{background:#1A2A3A;transform:translateY(-2px)}
+.copy-feedback{font-size:.82rem;color:var(--ok);margin-top:var(--x);opacity:0;transition:opacity .3s}
+.copy-feedback.show{opacity:1}
+.share-hint{font-size:.8rem;color:var(--t2);background:var(--bg);padding:var(--s);border-radius:var(--rs);margin-bottom:var(--m)}
+
+/* Report tabs */
+.tabs{display:flex;gap:4px;margin-bottom:var(--m);max-width:640px;width:100%;background:var(--bg);padding:4px;border-radius:var(--rm)}
+.tab{padding:10px 20px;border-radius:12px;border:none;font-size:.85rem;font-weight:600;cursor:pointer;transition:var(--t);background:transparent;color:var(--t2);font-family:var(--fb);flex:1}
+.tab.active{background:var(--sf);color:var(--s);box-shadow:var(--ss)}
+.tab:hover:not(.active){color:var(--p)}
+.report-panel{display:none;width:100%}
+.report-panel.active{display:block}
+</style>
+</head>
+<body>
+
+<!-- S0: Hero -->
+<section id="s0" class="sc active">
+  <div class="c tc" style="max-width:700px;">
+    <div class="hb">✨ 源自《如何找到想做的事》三步方法论</div>
+    <h1 class="ht">你和孩子，<br>多久没有好好聊聊了？</h1>
+    <p class="hs">一次对话，找到彼此真正想做的事</p>
+    <p class="hd">跟着书上的三步方法——<strong>价值观×才能×热情</strong>——<br>
+    你和孩子各答30道题，系统逐词分析，生成专属对比报告。</p>
+    <div class="hcg">
+      <button class="btn btn-p" onclick="g('s1')">🎯 免费体验</button>
+      <button class="btn btn-o" onclick="g('s-p')">看看价格</button>
+    </div>
+    <div class="ho">🎁 家长买一份，孩子那份 <strong>免费送</strong></div>
+  </div>
+</section>
+
+<!-- S1: How -->
+<section id="s1" class="sc">
+  <div class="c tc">
+    <div class="eb">三步法</div>
+    <h2 style="font-size:clamp(1.4rem,3.5vw,2rem);margin-bottom:var(--x);">来自《如何找到想做的事》</h2>
+    <p style="color:var(--t2);margin-bottom:var(--l);font-size:.95rem;">
+      你和孩子各自走完这三步（每步10题），系统逐词分析，生成对比报告
+    </p>
+    <div class="ste">
+      <div class="sc2">
+        <div class="sn" style="background:#EDE7F6;color:#5E35B1;">1</div>
+        <h3>重要的事（价值观）</h3>
+        <p>你的人生目的是什么？你希望以什么状态生活？这是所有选择的根本。</p>
+      </div>
+      <div class="sar">→</div>
+      <div class="sc2">
+        <div class="sn" style="background:#E3F2FD;color:#1565C0;">2</div>
+        <h3>擅长的事（才能）</h3>
+        <p>你无意识中自然能做好的事是什么？你独特的思考和行为习惯是什么？</p>
+      </div>
+      <div class="sar">→</div>
+      <div class="sc2">
+        <div class="sn" style="background:#FFF3E0;color:#E65100;">3</div>
+        <h3>喜欢的事（热情）</h3>
+        <p>你对什么领域充满好奇？做什么事会让你忘记时间、沉浸其中？</p>
+      </div>
+    </div>
+    <p style="color:var(--t2);margin-bottom:var(--l);font-size:.85rem;"><strong>三者交汇 = 真正想做的事</strong></p>
+    <button class="btn btn-p" onclick="g('s-role')">开始体验 →</button>
+  </div>
+</section>
+
+<!-- S-role: Pick role -->
+<section id="s-role" class="sc">
+  <div class="c tc">
+    <div class="eb">开始</div>
+    <h2 style="font-size:clamp(1.3rem,3.5vw,1.8rem);margin-bottom:8px;">你是……？</h2>
+    <p style="color:var(--t2);margin-bottom:var(--m);">每步10题，共30题。答完一个角色后会自动切换到另一个。</p>
+    <div class="ros">
+      <div class="rc" onclick="start('parent')">
+        <div class="ri2">👩</div>
+        <h3>我是家长</h3>
+        <p>我先开始，然后让孩子也来答</p>
+        <span class="rt">买一送一</span>
+      </div>
+      <div class="rc" onclick="start('child')">
+        <div class="ri2">🧑</div>
+        <h3>我是孩子</h3>
+        <p>我先开始，然后让家长也来答</p>
+        <span class="rt">免费参与</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S-q: Questions -->
+<section id="s-q" class="sc">
+  <div class="qh">
+    <div class="qg">
+      <span class="plbl" id="qlbl">第 1 题</span>
+      <div class="pbar"><div class="pf" id="qfill" style="width:0;"></div></div>
+    </div>
+    <div id="qphase" class="pb2 v">🔍 第一步：重要的事（价值观）1/10</div>
+    <div id="qrole2" class="ri3 p">👩 家长视角</div>
+  </div>
+  <div class="qc2">
+    <div class="qnum" id="qnum">问题 1</div>
+    <div class="qt2" id="qtxt"></div>
+    <div class="qh2" id="qhint"></div>
+    <textarea class="qin2" id="qin" placeholder="写下你的第一反应就好…" oninput="wc2()"></textarea>
+    <div class="wc3"><span id="wcn2">0</span> 字</div>
+    <div class="qna">
+      <button class="btn btn-o" id="qprev" onclick="qPrev()" style="visibility:hidden;">← 上一题</button>
+      <span style="font-size:.8rem;color:var(--t2);">随意写，没有对错</span>
+      <button class="btn btn-p" id="qnext" onclick="qNext()">继续 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- S-sw: Share Screen -->
+<section id="s-sw" class="sc">
+  <div class="shc">
+    <div class="shi">🎉</div>
+    <h2 id="swt">家长的30题答完了！</h2>
+    <p id="swd">现在只需要让孩子完成同样的30题，就能生成对比报告。</p>
+    <div style="margin:var(--m) 0;">
+      <div style="font-size:.85rem;color:var(--t2);margin-bottom:var(--s);font-weight:500;">📋 分享房间号给孩子</div>
+      <div class="room-code" id="roomCodeDisplay">------</div>
+      <button class="copy-btn" onclick="copyShareLink()">📋 复制链接给孩子</button>
+      <div class="copy-feedback" id="copyFeedback">✅ 链接已复制！发送给孩子即可</div>
+    </div>
+    <div class="share-hint">
+      📱 孩子打开链接后，直接进入答题模式，无需注册。<br>
+      答完后报告会自动合并。
+    </div>
+    <button class="btn btn-o" onclick="swOther()" style="margin-top:var(--s);">← 换一种方式：我代孩子答</button>
+  </div>
+</section>
+
+<!-- S-cmp: Reports (3 tabs) -->
+<section id="s-cmp" class="sc">
+  <div class="rh">
+    <div class="ci3">✓</div>
+    <h2>你们的专属答案书</h2>
+    <p>完整版含专属报告 + 对比洞察</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(0)">👩 家长报告</button>
+    <button class="tab" onclick="switchTab(1)">🧑 孩子报告</button>
+    <button class="tab" onclick="switchTab(2)">🔄 双人对比</button>
+  </div>
+
+  <!-- Tab 0: Parent personal report -->
+  <div class="report-panel active" id="panel0">
+    <div class="ds"><h3>🔍 价值观关键词</h3><div class="cl2" id="rpv"></div></div>
+    <div class="ds"><h3>⚡ 才能关键词</h3><div class="cl2" id="rps"></div></div>
+    <div class="ds"><h3>❤️ 热情关键词</h3><div class="cl2" id="rpp"></div></div>
+  </div>
+
+  <!-- Tab 1: Child personal report -->
+  <div class="report-panel" id="panel1">
+    <div class="ds"><h3>🔍 价值观关键词</h3><div class="cl2" id="rcv"></div></div>
+    <div class="ds"><h3>⚡ 才能关键词</h3><div class="cl2" id="rcs"></div></div>
+    <div class="ds"><h3>❤️ 热情关键词</h3><div class="cl2" id="rcp"></div></div>
+  </div>
+
+  <!-- Tab 2: Comparison -->
+  <div class="report-panel" id="panel2">
+    <div class="ds"><h3>🔍 价值观对比</h3>
+      <div class="cg3">
+        <div class="cc3"><h4>👩 家长</h4><div class="cl2" id="cpv"></div></div>
+        <div class="cc3"><h4>🧑 孩子</h4><div class="cl2" id="ccv"></div></div>
+      </div>
+    </div>
+    <div class="ds"><h3>⚡ 才能对比</h3>
+      <div class="cg3">
+        <div class="cc3"><h4>👩 家长</h4><div class="cl2" id="cps"></div></div>
+        <div class="cc3"><h4>🧑 孩子</h4><div class="cl2" id="ccs"></div></div>
+      </div>
+    </div>
+    <div class="ds"><h3>❤️ 热情对比</h3>
+      <div class="cg3">
+        <div class="cc3"><h4>👩 家长</h4><div class="cl2" id="cpp"></div></div>
+        <div class="cc3"><h4>🧑 孩子</h4><div class="cl2" id="ccp"></div></div>
+      </div>
+    </div>
+    <div class="ic2" id="rinsights"></div>
+    <div class="qsec"><h3>📝 双方回答对照</h3><div id="callq"></div></div>
+  </div>
+
+  <div style="text-align:center;max-width:640px;width:100%;margin-bottom:var(--l);">
+    <button class="btn btn-p" onclick="g('s-p')">查看完整版定价 →</button>
+  </div>
+</section>
+
+<!-- S-p: Pricing -->
+<section id="s-p" class="sc">
+  <div class="pc2">
+    <div class="eb" style="color:rgba(255,255,255,0.5);">限时内测价</div>
+    <h2>你买一份，送孩子一份</h2>
+    <p class="sub">一次购买，全家使用。永久可回看。</p>
+    <div class="pb3">
+      <div class="po">¥298</div>
+      <div class="pc3">¥169</div>
+      <div class="pn">折合每人不到 ¥85 · 早鸟价限前500人</div>
+    </div>
+    <ul class="fl">
+      <li><span class="ck">✓</span> 完整三步问卷：价值观10题 → 才能10题 → 热情10题</li>
+      <li><span class="ck">✓</span> 家长版 + 孩子版（语气适配不同角色）</li>
+      <li><span class="ck">✓</span> <span class="hl">逐词提取 + 三维度双人对比报告</span></li>
+      <li><span class="ck">✓</span> 家庭对话指南（PDF）</li>
+      <li><span class="ck">✓</span> 永久回看 · 支持年度复测</li>
+    </ul>
+    <button class="bc" onclick="alert('🎉 感谢信任！上线后第一时间通知你。')">立即预约内测</button>
+    <div class="gt2">7天内不满意可退款</div>
+    <p style="margin-top:var(--l);font-size:.8rem;opacity:.4;">已有 264 位家长预约内测</p>
+  </div>
+</section>
+
+<script>
+function g(id){document.querySelectorAll('.sc').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+
+const S={role:null,phase:0,qi:0,ans:[[],[],[]],done:[],all:{parent:[],child:[]}};
+const PHASES=[
+  {id:'values',label:'重要的事（价值观）',emoji:'🔍',badge:'v'},
+  {id:'strengths',label:'擅长的事（才能）',emoji:'⚡',badge:'s'},
+  {id:'passions',label:'喜欢的事（热情）',emoji:'❤️',badge:'p'}
+];
+
+/* ===== 10 Questions per Phase × 2 roles ===== */
+const QQ = {
+  parent: {
+    values: [
+      {text:'你尊敬的人是谁？你喜欢他们哪些地方？',hint:'书上说：你尊敬的人身上的特质，反映的就是你内心看重的价值观。'},
+      {text:'小时候什么经历对你影响最大？它让你学到了什么？',hint:'带着强烈感情留在记忆里的经历，通常隐藏着你的核心价值观。'},
+      {text:'你觉得现在的社会有什么不足？你想改变什么？',hint:'书上说：对现状的不满，反映了你心中有一个更理想的画面。'},
+      {text:'问一下自己：如果身边人评价你"你这人最看重什么"，他们会怎么说？',hint:'你平时没注意到的自己，身边人反而看得更清楚。'},
+      {text:'你希望自己被别人怎么记住？',hint:'你死后，你希望别人怎么回忆你？从中可以看出你的价值观。'},
+      {text:'在你的人生中，什么是你最不能原谅的？',hint:'不能原谅的事情背后，往往藏着你最珍视的东西。'},
+      {text:'你什么时候感到最幸福？',hint:'回忆那个具体的瞬间——是什么让它如此幸福？'},
+      {text:'如果完全不用考虑任何限制，你最想过什么样的生活？',hint:'从"应该"的束缚中跳出来。你的第一反应是什么？'},
+      {text:'你做过最重要的决定是什么？当时最看重什么？',hint:'重大的选择中，你的判断标准就是你价值观的体现。'},
+      {text:'你希望孩子从你身上学到的最重要的一点是什么？',hint:'你想传递什么价值观给下一代？这就是你内心深处最认可的东西。'}
+    ],
+    strengths: [
+      {text:'你做什么事情的时候会完全忘记时间？',hint:'书上说：能让你沉浸其中的事，往往和你擅长的事有关。'},
+      {text:'什么事是你从小就一直做得不错的？',hint:'回想小学、中学时期——有什么事情你不需要特别努力就能做得还可以？'},
+      {text:'迄今为止，你收到过最让你印象深刻的"谢谢"是什么？',hint:'书上说：被人感谢的时刻，往往是你发挥长处的时候。'},
+      {text:'你感到棘手、不想做的事情是什么？反过来看，这说明你擅长什么？',hint:'比如"讨厌琐碎的事"→可能你擅长抓大局。'},
+      {text:'你喜欢自己的哪些地方？',hint:'你喜欢自己的特质，很多时候和你的擅长的事有关。'},
+      {text:'身边人经常夸你的一个特点是什么？',hint:'你觉得很普通的事，别人可能觉得你很厉害。'},
+      {text:'你做什么事情的时候不觉得累、甚至越做越有精神？',hint:'书上说：做擅长的事不会消耗能量，反而会补充能量。'},
+      {text:'你觉得自己比大多数人做得快或做得好的事情是什么？',hint:'不用谦虚，想想有没有什么事你做起来比别人轻松。'},
+      {text:'迄今为止，你觉得最充实的一段经历是什么？你在其中扮演了什么角色？',hint:'从这段经历中，你能发现自己自然而然在做什么。'},
+      {text:'在什么情况下你会觉得"这就是真正的我"？',hint:'那一刻你在做什么？那可能就是你在发挥自己的本色。'}
+    ],
+    passions: [
+      {text:'如果完全不用考虑钱和现实，你最想花时间做什么？',hint:'书上说：把"能不能"的判断暂时放下，看你的第一反应。'},
+      {text:'你做什么事情时会感到纯粹的幸福？',hint:'不是那种"有成就感"的，而是做这件事本身就很开心。'},
+      {text:'你平时最常搜索或浏览的是什么内容？',hint:'你主动花时间去看的东西，就是你的兴趣所在。'},
+      {text:'有什么领域或事物曾让你产生"它拯救了我"的感觉？',hint:'书上说：被拯救的经历中，蕴含着非常强烈的热情能量。'},
+      {text:'你小时候梦想过做什么？吸引你的是什么？',hint:'小时候的梦想可能很幼稚，但背后的原因往往很真实。'},
+      {text:'你对什么事情会产生"为什么？""怎么会这样？"的疑问？',hint:'书上说：忍不住想追问的事，就是你有热情的领域。'},
+      {text:'你最近因为什么而感到兴奋过？',hint:'哪怕是很小的事——一段视频、一篇文章、一个新想法。'},
+      {text:'如果有一周完全自由的时间，不用管任何责任，你想怎么度过？',hint:'你会选择把时间花在什么事情上？'},
+      {text:'从小到大，有什么主题或类型的事情一直在吸引你？',hint:'不同的阶段可能具体内容变了，但核心的东西可能一直没变。'},
+      {text:'你想对什么工作或什么人表达感谢？',hint:'这个方向可能就是你内心想从事或靠近的领域。'}
+    ]
+  },
+  child: {
+    values: [
+      {text:'你尊敬的人是谁？你喜欢他们哪些地方？',hint:'书上说：你尊敬的人身上的特质，反映的就是你内心看重的价值观。'},
+      {text:'小时候什么经历对你影响最大？它让你学到了什么？',hint:'带着强烈感情留在记忆里的事，通常藏着你的核心价值观。'},
+      {text:'你觉得现在的社会有什么不足？你想改变什么？',hint:'书上说：对现状不满，说明你心里有一个更理想的画面。'},
+      {text:'你觉得在你朋友眼中，你是个什么样的人？',hint:'朋友们最了解你的哪一面？从他们的眼光中你可能会发现自己在乎什么。'},
+      {text:'你希望别人怎么回忆你？',hint:'如果你毕业了/离开了，你希望别人提起你时怎么说？'},
+      {text:'什么事情是你最不能接受的？',hint:'你最受不了什么？背后往往藏着你最看重的东西。'},
+      {text:'你什么时候感到最幸福？',hint:'回忆那个瞬间——是什么让它如此幸福？'},
+      {text:'如果完全不用考虑别人怎么想，你最想过什么样的生活？',hint:'抛开"应该"——你的第一反应是什么？'},
+      {text:'你做过最重要的一个决定是什么？当时最看重什么？',hint:'重要的选择中，判断的标准就是你的价值观。'},
+      {text:'你觉得爸妈应该从你身上学到的一样东西是什么？',hint:'你身上有什么是他们没看到的？这就是你重视的东西。'}
+    ],
+    strengths: [
+      {text:'你做什么事情的时候会完全忘记时间？',hint:'书上说：能让你沉浸其中的事，往往和你擅长的事有关。'},
+      {text:'什么事是你从小就一直做得不错的？',hint:'回想小时候——有什么事情你不需要特别努力就能做得还可以？'},
+      {text:'你有没有因为什么事被人真诚地说过"谢谢"？',hint:'书上说：被人感谢的时刻，往往是你发挥长处的时候。'},
+      {text:'你感到棘手、不想做的事情是什么？反过来看，这说明你擅长什么？',hint:'比如"讨厌背东西"→可能你擅长理解而不是记忆。'},
+      {text:'你喜欢自己的哪些地方？',hint:'你喜欢自己的特质，很多时候和你擅长的事有关。'},
+      {text:'你的好朋友/同学经常夸你什么？',hint:'你觉得很普通的事，别人可能觉得你很厉害。'},
+      {text:'你做什么事情的时候不觉得累、甚至越做越有精神？',hint:'做擅长的事不会消耗能量，反而会补充能量。'},
+      {text:'你觉得自己比身边大多数人做得好的事情是什么？',hint:'不用谦虚——有没有什么事你做起来比别人轻松？'},
+      {text:'迄今为止你觉得最开心、最充实的经历是什么？你在其中做了什么？',hint:'从这段经历中，你能发现自己自然而然在做什么。'},
+      {text:'在什么情况下你会觉得"这就是我"？',hint:'那一刻你在做什么？那可能就是你在发挥自己的本色。'}
+    ],
+    passions: [
+      {text:'如果完全不用考虑钱、成绩、前途，你最想花时间做什么？',hint:'把"有没有用"的判断放下。你的第一反应是什么？'},
+      {text:'你做什么事情时会感到纯粹的开心？',hint:'不是那种"有成就感"的，而是做这件事本身就很开心。'},
+      {text:'你上网/刷手机的时候，最常看什么内容？',hint:'你主动花时间去看的东西，就是你的兴趣所在。'},
+      {text:'有没有什么书、电影、游戏或别的什么东西，让你觉得"遇到它太好了"？',hint:'书上说：被拯救的经历中，蕴含着非常强烈的热情能量。'},
+      {text:'你小时候梦想过长大后做什么？吸引你的是什么？',hint:'小时候的梦想可能很幼稚，但背后的原因往往很真实。'},
+      {text:'你对什么事情会产生"为什么？""怎么会这样？"的疑问？',hint:'书上说：忍不住想追问的事，就是你有热情的领域。'},
+      {text:'你最近因为什么而感到兴奋过？',hint:'哪怕是很小的事——一个视频、一个消息、一个新想法。'},
+      {text:'如果有一周完全自由的假期，不用写作业/上班，你想怎么度过？',hint:'你会选择把时间花在什么事情上？'},
+      {text:'从小到大，有什么主题或类型的东西一直在吸引你？',hint:'可能具体内容变了，但核心的东西可能一直没变。'},
+      {text:'你对哪一类的工作/职业感到好奇？（不需要是"适合你的"）',hint:'你对什么领域的人在做的事感到好奇？那就是热情的信号。'}
+    ]
+  }
+};
+
+/* ===== Value Map ===== */
+const VM=[
+  {k:['稳定','安全','安稳','保障','确定','不变','踏实','保险','靠谱','平安'],v:'安全感',e:'🛡️',d:'重视稳定和可预测'},
+  {k:['自由','自在','随心','随性','不受约束','无拘无束','自己说了算','自主','独立'],v:'自由',e:'🕊️',d:'渴望独立选择和自我主导'},
+  {k:['创造','设计','做东西','画画','手工','创作','搭建','发明','创新','写','编','做','制造'],v:'创造力',e:'🎨',d:'喜欢从无到有的过程'},
+  {k:['帮助','支持','照顾','陪伴','贡献','付出','利他','服务','安慰','鼓励','关心'],v:'关怀',e:'🤝',d:'在意他人的感受和需要'},
+  {k:['快乐','开心','幸福','笑','愉悦','高兴','享受','满足','美好','欢乐'],v:'快乐',e:'😊',d:'追求愉悦和积极体验'},
+  {k:['成长','进步','学习','提升','突破','精进','努力','钻研','向上','进化'],v:'成长',e:'🌱',d:'持续进化和自我提升'},
+  {k:['独立','自立','靠自己','独当一面','担当','成熟','自主','自理'],v:'独立',e:'💪',d:'希望成为有能力的人'},
+  {k:['家庭','家人','陪伴','亲情','父母','孩子','团圆','在一起','温馨','家'],v:'家庭',e:'🏠',d:'家庭关系是最重要的基础'},
+  {k:['健康','身体','平安','无病','锻炼','养生','长寿','运动'],v:'健康',e:'🍃',d:'身心健康是第一位的'},
+  {k:['认可','认同','肯定','鼓励','表扬','欣赏','尊重','看见','理解'],v:'被认可',e:'🌟',d:'在意他人的看见和肯定'},
+  {k:['成就','成果','成绩','成功','赢','出色','优秀','卓越','第一','顶尖'],v:'成就',e:'🏆',d:'追求卓越和可量化的成果'},
+  {k:['探索','好奇','新鲜','新事物','未知','冒险','尝试','体验','闯','探险'],v:'好奇心',e:'🔍',d:'对未知世界充满探索欲'},
+  {k:['真实','诚实','真诚','坦率','做自己','不伪装','透明','真心'],v:'真诚',e:'💎',d:'看重真实和不虚伪的关系'},
+  {k:['美','艺术','审美','好看','设计','优雅','精致','时尚','漂亮'],v:'审美',e:'🌸',d:'对美和品质有追求'},
+  {k:['秩序','规则','条理','计划','安排','井井有条','整洁','清晰','规整'],v:'秩序感',e:'📐',d:'喜欢有条理和可预测'},
+  {k:['挑战','冒险','突破','极限','不可能','难','困难','征服','战胜'],v:'冒险',e:'⛰️',d:'在挑战中获得生命力'},
+  {k:['和谐','和睦','和平','平静','宁静','温柔','宽容','包容','温和'],v:'和谐',e:'☮️',d:'追求平和与融洽的关系'},
+  {k:['知识','智慧','思考','理解','读书','道理','逻辑','分析','哲学'],v:'求知',e:'📚',d:'对知识和深度理解有渴望'},
+  {k:['自然','环保','绿色','动物','植物','户外','山水','田园','环境'],v:'自然',e:'🌿',d:'与自然连接是能量的来源'},
+  {k:['有趣','好玩','有意思','幽默','轻松','愉快','搞笑','有趣'],v:'趣味',e:'🎈',d:'生活需要幽默和轻松感'},
+  {k:['钱','赚','财富','经济','富有','富足','物质','富裕'],v:'财富',e:'💰',d:'经济自由是重要的追求'},
+  {k:['影响','改变','推动','贡献','意义','价值','使命','留下','传承'],v:'影响力',e:'🌊',d:'希望给世界留下点什么'},
+  {k:['能力','本领','实力','才华','天赋','本事','水平','潜力'],v:'能力感',e:'⚡',d:'希望自己是有能力的'},
+  {k:['信任','信赖','可靠','可信','相信'],v:'信任',e:'🤝',d:'信任关系是第一位的'},
+  {k:['朋友','友情','伙伴','同学','社交','人群','交流','聊天','友谊'],v:'社交',e:'👥',d:'人际关系是重要的能量来源'},
+  {k:['公平','公正','正义','平等','合理'],v:'公平',e:'⚖️',d:'对公平正义有强烈的感受'},
+  {k:['梦想','理想','愿望','目标','方向','追求'],v:'理想主义',e:'✨',d:'对未来有美好的憧憬'},
+];
+
+/* ===== Analysis ===== */
+function analyze(answers){
+  const txt=answers.join(' '),vals=[],used=new Set,kws=[],seen=new Set;
+  for(const e of VM) for(const kw of e.k){
+    if(txt.includes(kw)&&!used.has(e.v)){
+      for(const a of answers) if(a.includes(kw)){
+        vals.push({v:e.v,e:e.e,d:e.d,kw,qt:a.length>50?a.slice(0,50)+'…':a});
+        used.add(e.v);break;
+      }
+    }
+    if(txt.includes(kw)&&!seen.has(kw)){kws.push(kw);seen.add(kw)}
+  }
+  return {values:vals.slice(0,6),keywords:kws.slice(0,20)};
+}
+
+function genInsights(pData,cData){
+  const allP=pData.parent.values.concat(pData.parentStrengths.values).concat(pData.parentPassions.values);
+  const allC=pData.child.values.concat(pData.childStrengths.values).concat(pData.childPassions.values);
+  const common=allP.filter(p=>allC.some(c=>c.v===p.v)).filter((v,i,a)=>a.findIndex(x=>x.v===v.v)===i);
+  const pOnly=allP.filter(p=>!allC.some(c=>c.v===p.v)).filter((v,i,a)=>a.findIndex(x=>x.v===v.v)===i);
+  const cOnly=allC.filter(c=>!allP.some(p=>p.v===c.v)).filter((v,i,a)=>a.findIndex(x=>x.v===v.v)===i);
+  const ix=[];
+  if(common.length>0) ix.push({i:'✅',t:`你们共同的关键词：「<strong>${common.slice(0,5).map(v=>v.v+' '+v.e).join('、')}</strong>」。这是你们的默契所在——从这里开始对话会顺畅很多。`});
+  else ix.push({i:'💡',t:'你们的关键词没有太多重叠——这很正常，说明你们需要一次对话来发现彼此的坐标系。'});
+  if(pOnly.length>0) ix.push({i:'🔄',t:`你的回答中出现了但孩子没有的关键词：「<strong>${pOnly.slice(0,4).map(v=>v.v).join('、')}</strong>」。不是他不在乎，是他可能还没用这些词思考过自己。`});
+  if(cOnly.length>0) ix.push({i:'💬',t:`孩子独特的关键词：「<strong>${cOnly.slice(0,4).map(v=>v.v).join('、')}</strong>」。这可能就是他最想被看见、还不知怎么跟你说的地方。`});
+  ix.push({i:'🎯',t:'建议从共同点开始聊，慢慢打开差异部分。试着说"你刚才说的……能多跟我讲讲吗？"——这比"我觉得你应该……"有效得多。'});
+  return ix;
+}
+
+/* ===== Question Flow ===== */
+function start(role){S.role=role;S.phase=0;S.qi=0;S.ans=[[],[],[]];upPhase();rQ();g('s-q')}
+
+function upPhase(){
+  const p=PHASES[S.phase];
+  const el=document.getElementById('qphase');
+  el.className='pb2 '+p.badge;
+  const qs=QQ[S.role][p.id];
+  el.innerHTML=`${p.emoji} 第${['一','二','三'][S.phase]}步：${p.label} ${S.qi+1}/${qs.length}`;
+  const ri=document.getElementById('qrole2');
+  ri.className='ri3 '+(S.role==='parent'?'p':'c');
+  ri.innerHTML=S.role==='parent'?'👩 家长视角':'🧑 孩子视角';
+}
+
+function rQ(){
+  const p=PHASES[S.phase];const qs=QQ[S.role][p.id];const q=qs[S.qi];
+  document.getElementById('qnum').textContent='问题 '+(S.qi+1);
+  document.getElementById('qtxt').textContent=q.text;
+  document.getElementById('qhint').textContent=q.hint;
+  document.getElementById('qin').value=S.ans[S.phase][S.qi]||'';
+  document.getElementById('qin').focus();wc2();
+
+  const tpl=QQ[S.role].values.length+QQ[S.role].strengths.length+QQ[S.role].passions.length;
+  let done=0;
+  for(let i=0;i<S.phase;i++) done+=QQ[S.role][PHASES[i].id].length;
+  done+=S.qi+1;
+  const pct=(done/tpl)*100;
+  document.getElementById('qfill').style.width=pct+'%';
+  document.getElementById('qlbl').textContent='第 '+(S.qi+1)+'/'+qs.length+' 题 · '+(S.phase+1)+'/3 步 · 共'+tpl+'题';
+
+  document.getElementById('qprev').style.visibility=(S.phase===0&&S.qi===0)?'hidden':'visible';
+  const nb=document.getElementById('qnext');
+  nb.textContent=(S.phase===2&&S.qi===qs.length-1)?'🎉 提交':'继续 →';
+}
+
+function qNext(){
+  S.ans[S.phase][S.qi]=document.getElementById('qin').value;
+  const p=PHASES[S.phase];const qs=QQ[S.role][p.id];
+  if(S.qi<qs.length-1){S.qi++;upPhase();rQ();}
+  else if(S.phase<2){S.phase++;S.qi=0;upPhase();rQ();}
+  else {S.done.push(S.role);S.all[S.role]=S.ans.flat();showSw();}
+}
+
+function qPrev(){
+  S.ans[S.phase][S.qi]=document.getElementById('qin').value;
+  if(S.qi>0){S.qi--;upPhase();rQ();}
+  else if(S.phase>0){S.phase--;const p=PHASES[S.phase];S.qi=QQ[S.role][p.id].length-1;upPhase();rQ();}
+}
+
+function wc2(){document.getElementById('wcn2').textContent=document.getElementById('qin').value.replace(/\s/g,'').length}
+
+/* ===== Room Code & Share ===== */
+let roomCode=null;
+
+function genRoomCode(){return Math.random().toString(36).substring(2,8).toUpperCase()}
+
+function saveToLocal(role,answers,code){
+  try{localStorage.setItem('ans_'+role+'_'+code,JSON.stringify(answers))}catch(e){}
+}
+
+function loadFromLocal(role,code){
+  try{const d=localStorage.getItem('ans_'+role+'_'+code);return d?JSON.parse(d):null}catch(e){return null}
+}
+
+function copyShareLink(){
+  const link=window.location.href.split('#')[0]+'#room='+roomCode;
+  navigator.clipboard.writeText(link).then(()=>{
+    document.getElementById('copyFeedback').classList.add('show');
+    setTimeout(()=>document.getElementById('copyFeedback').classList.remove('show'),3000);
+  }).catch(()=>{
+    // Fallback: select and copy
+    document.getElementById('copyFeedback').textContent='📋 请手动复制链接：'+link;
+    document.getElementById('copyFeedback').classList.add('show');
+  });
+}
+
+/* ===== Tab Switching ===== */
+let currentTab=0;
+function switchTab(idx){
+  currentTab=idx;
+  document.querySelectorAll('.tab').forEach((t,i)=>t.className='tab'+(i===idx?' active':''));
+  document.querySelectorAll('.report-panel').forEach((p,i)=>p.className='report-panel'+(i===idx?' active':''));
+}
+
+/* ===== On page load: check for room code ===== */
+(function initFromHash(){
+  const m=location.hash.match(/room=(\w+)/);
+  if(m){
+    roomCode=m[1];
+    document.getElementById('roomCodeDisplay').textContent=roomCode;
+    const parentData=loadFromLocal('parent',roomCode);
+    if(parentData){
+      // Parent already answered → start child mode
+      S.all.parent=parentData;
+      S.done.push('parent');
+      // Show the share screen but for child mode
+      document.getElementById('swt').textContent='家长已完成！轮到你了！';
+      document.getElementById('swd').textContent='家长已经答完30题。现在请你（孩子）也回答同样的30道题，完成后自动生成对比报告。';
+      document.querySelector('.share-hint').innerHTML='✅ 家长数据已加载。答完30题后报告自动生成。';
+      // Hide the copy button and room code on child's view
+      document.querySelector('.copy-btn').style.display='none';
+      document.querySelector('.room-code').style.display='none';
+      // Change "我代孩子答" to "开始答题"
+      const altBtn=document.querySelector('.btn-o');
+      if(altBtn){altBtn.textContent='👋 开始答题（孩子视角）';altBtn.onclick=()=>start('child');altBtn.className='btn btn-p';}
+    }
+  }
+})();
+
+function showSw(){
+  if(S.done.length===1){
+    const dr=S.done[0],ot=dr==='parent'?'child':'parent';
+    const dl=dr==='parent'?'家长':'孩子',ol=dr==='parent'?'孩子':'家长';
+
+    // Generate room code and save to localStorage
+    if(!roomCode) roomCode=genRoomCode();
+    document.getElementById('roomCodeDisplay').textContent=roomCode;
+    saveToLocal(dr,S.all[dr],roomCode);
+
+    if(dr==='parent'){
+      // Parent done → show share screen
+      document.getElementById('swt').textContent='家长的30题答完了！';
+      document.getElementById('swd').textContent='现在只需要让孩子完成同样的30题，就能生成对比报告。';
+      document.querySelector('.copy-btn').style.display='inline-flex';
+      document.querySelector('.room-code').style.display='inline-block';
+      document.querySelector('.share-hint').innerHTML='📱 孩子打开链接后，直接进入答题模式，无需注册。<br>答完后报告会自动合并。';
+    } else {
+      // Child done too (unlikely here, but just in case)
+      document.getElementById('swt').textContent=dl+'的30题答完了！';
+      document.getElementById('swd').textContent='所有人都答完了！正在生成对比报告……';
+      document.querySelector('.copy-btn').style.display='none';
+      document.querySelector('.room-code').style.display='none';
+    }
+    g('s-sw');
+  } else {
+    showReport();
+  }
+}
+
+function swOther(){
+  const other=S.done[0]==='parent'?'child':'parent';
+  // If parent already done via localStorage, load it
+  if(other==='child' && roomCode){
+    const d=loadFromLocal('parent',roomCode);
+    if(d){S.all.parent=d;S.done.push('parent')}
+  }
+  start(other);
+}
+
+function showReport(){
+  const L=QQ.parent.values.length;
+  const pA={values:S.all.parent.slice(0,L),strengths:S.all.parent.slice(L,L*2),passions:S.all.parent.slice(L*2,L*3)};
+  const cA={values:S.all.child.slice(0,L),strengths:S.all.child.slice(L,L*2),passions:S.all.child.slice(L*2,L*3)};
+  const pV=analyze(pA.values),pS=analyze(pA.strengths),pP=analyze(pA.passions);
+  const cV=analyze(cA.values),cS=analyze(cA.strengths),cP=analyze(cA.passions);
+
+  function r(el,data,cls){
+    document.getElementById(el).innerHTML=data.values.length>0
+      ?data.values.map(v=>`<div class="cv3 ${cls}"><span class="cn">${v.e} ${v.v}</span><span class="cq">「${v.qt}」</span></div>`).join('')
+      :'<span style="color:var(--t2);font-style:italic;font-size:.82rem;">未提取到关键词</span>';
+  }
+
+  // Tab 0: Parent personal
+  r('rpv',pV,'cv-p');r('rps',pS,'cv-p');r('rpp',pP,'cv-p');
+
+  // Tab 1: Child personal
+  r('rcv',cV,'cv-c');r('rcs',cS,'cv-c');r('rcp',cP,'cv-c');
+
+  // Tab 2: Comparison
+  r('cpv',pV,'cv-p');r('cps',pS,'cv-p');r('cpp',pP,'cv-p');
+  r('ccv',cV,'cv-c');r('ccs',cS,'cv-c');r('ccp',cP,'cv-c');
+
+  // Insights
+  const ix=genInsights({parent:pV,parentStrengths:pS,parentPassions:pP,child:cV,childStrengths:cS,childPassions:cP});
+  document.getElementById('rinsights').innerHTML=`<h4>💡 综合对比洞察</h4>${ix.map(x=>`<div class="ix"><span class="ixi">${x.i}</span><div class="ixt">${x.t}</div></div>`).join('')}`;
+
+  // Answer comparison
+  let qhtml='',phaseNames=['🔍 价值观','⚡ 才能','❤️ 热情'];
+  for(let ph=0;ph<3;ph++){
+    qhtml+=`<div style="margin-bottom:var(--s);font-size:.8rem;font-weight:600;color:var(--p);margin-top:${ph>0?'var(--s)':'0'};">${phaseNames[ph]}</div>`;
+    for(let i=0;i<L;i++){
+      const idx=ph*L+i;
+      const p=S.all.parent[idx]||'',c=S.all.child[idx]||'';
+      if(!p&&!c) continue;
+      qhtml+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+        <div style="background:var(--sf);border-radius:var(--rs);padding:8px;border-left:3px solid var(--s);">
+          <div style="font-size:.7rem;font-weight:600;color:var(--s);margin-bottom:2px;">👩 家长</div>
+          <div style="font-size:.8rem;">${p||'<span style="color:var(--t2);font-style:italic;">未填</span>'}</div>
+        </div>
+        <div style="background:var(--sf);border-radius:var(--rs);padding:8px;border-left:3px solid var(--p);">
+          <div style="font-size:.7rem;font-weight:600;color:var(--pd);margin-bottom:2px;">🧑 孩子</div>
+          <div style="font-size:.8rem;">${c||'<span style="color:var(--t2);font-style:italic;">未填</span>'}</div>
+        </div>
+      </div>`;
+    }
+  }
+  document.getElementById('callq').innerHTML=qhtml;
+  switchTab(2); // Show comparison tab by default
+  g('s-cmp');
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&!e.shiftKey){const a=document.querySelector('.sc.active');if(a&&a.id==='s-q'){e.preventDefault();qNext()}}
+});
+</script>
+</body>
+</html>

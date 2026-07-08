@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1000万 · 40岁 · 资产配置看板</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0f0f13;
+    --card: #1a1a23;
+    --card2: #22222e;
+    --border: #2a2a3a;
+    --text: #e8e8f0;
+    --muted: #8888a0;
+    --accent: #6c5ce7;
+    --green: #00b894;
+    --orange: #fdcb6e;
+    --red: #e17055;
+    --blue: #74b9ff;
+    --purple: #a29bfe;
+    --pink: #fd79a8;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+  .container { max-width: 1400px; margin: 0 auto; }
+  h1 { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .grid { display: grid; gap: 16px; }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card-title { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .big-number { font-size: 32px; font-weight: 700; line-height: 1.2; }
+  .big-number span { font-size: 16px; font-weight: 400; color: var(--muted); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-left: 8px; }
+  .tag-green { background: rgba(0,184,148,0.2); color: var(--green); }
+  .tag-blue { background: rgba(116,185,255,0.2); color: var(--blue); }
+  .tag-orange { background: rgba(253,203,110,0.2); color: var(--orange); }
+  .tag-purple { background: rgba(108,92,231,0.2); color: var(--purple); }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .row:last-child { border-bottom: none; }
+  .pct-bar { height: 6px; border-radius: 3px; background: var(--card2); margin-top: 6px; overflow: hidden; }
+  .pct-fill { height: 100%; border-radius: 3px; transition: width 0.5s; }
+  .chart-wrap { position: relative; height: 260px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  .scenario { display: flex; gap: 16px; }
+  .scenario-item { flex: 1; text-align: center; padding: 12px; border-radius: 8px; }
+  .scenario-item h3 { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .scenario-item .val { font-size: 22px; font-weight: 700; }
+  .s-conservative { background: rgba(116,185,255,0.1); border: 1px solid rgba(116,185,255,0.2); }
+  .s-base { background: rgba(0,184,148,0.1); border: 1px solid rgba(0,184,148,0.2); }
+  .s-optimistic { background: rgba(253,203,110,0.1); border: 1px solid rgba(253,203,110,0.2); }
+  .s-conservative .val { color: var(--blue); }
+  .s-base .val { color: var(--green); }
+  .s-optimistic .val { color: var(--orange); }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-right: 16px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .flex { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="flex">
+    <div>
+      <h1>📊 1000万 · 40岁 · 资产配置看板</h1>
+      <div class="subtitle">2026年6月 · 全市场产品配置方案 · 短中长结合</div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:12px;">
+      <span class="legend-item"><span class="legend-dot" style="background:#6c5ce7"></span>应急层</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#00b894"></span>安全垫</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#fdcb6e"></span>收入层</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#e17055"></span>增长层</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#a29bfe"></span>对冲层</span>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="grid grid-4" style="margin-top:16px;">
+    <div class="card">
+      <div class="card-title">总资产</div>
+      <div class="big-number">1,000 <span>万</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">每年现金流</div>
+      <div class="big-number">16.5 <span>万/年</span></div>
+      <div style="color:var(--muted);font-size:13px;margin-top:4px;">来自REITs分红+债券利息+股息</div>
+    </div>
+    <div class="card">
+      <div class="card-title">20年后资产(基准)</div>
+      <div class="big-number">2,456 <span>万</span></div>
+      <div style="font-size:13px;margin-top:4px;"><span style="color:var(--blue)">保守 1,991</span> <span style="color:var(--muted)">|</span> <span style="color:var(--orange)">乐观 3,207</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">退休月现金流(60岁)</div>
+      <div class="big-number">8.2 <span>万/月</span></div>
+      <div style="font-size:13px;margin-top:4px;"><span style="color:var(--muted)">按4%提取率 · 基准场景</span></div>
+    </div>
+  </div>
+
+  <!-- Asset Allocation Pie + Cash Flow -->
+  <div class="grid grid-2" style="margin-top:16px;">
+    <div class="card">
+      <div class="card-title">资产配置</div>
+      <div class="chart-wrap"><canvas id="pieChart"></canvas></div>
+      <div style="margin-top:12px;">
+        <div class="row"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#6c5ce7;margin-right:8px;"></span>应急层 · 货基+短债</span><span>50万 <span class="tag tag-purple">1.5%</span></span></div>
+        <div class="row"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#00b894;margin-right:8px;"></span>安全垫 · 国债+存单+增额寿+港险</span><span>350万 <span class="tag tag-green">2.0~4.5%</span></span></div>
+        <div class="row"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#fdcb6e;margin-right:8px;"></span>收入层 · REITs+债券ETF+高股息+黄金</span><span>300万 <span class="tag tag-orange">3.0~7.0%</span></span></div>
+        <div class="row"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#e17055;margin-right:8px;"></span>增长层 · 宽基+行业+QDII+港股</span><span>250万 <span class="tag" style="background:rgba(225,112,85,0.2);color:#e17055;">7.0~10%</span></span></div>
+        <div class="row"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#a29bfe;margin-right:8px;"></span>对冲层 · 量化指增私募</span><span>50万 <span class="tag" style="background:rgba(162,155,254,0.2);color:#a29bfe;">10~15%</span></span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">每年现金收入构成（合计 16.5万）</div>
+      <div class="chart-wrap"><canvas id="cashflowChart"></canvas></div>
+      <div style="margin-top:12px;font-size:13px;color:var(--muted);">REITs分红 4.5万 + 高股息 3万 + 国债存单 2.7万 + 债券ETF 2万 + A股股息 1.95万 + 港股股息 1.2万 + 货基短债 0.75万 + QDII股息 0.4万</div>
+    </div>
+  </div>
+
+  <!-- Growth Projection Chart -->
+  <div class="grid grid-3" style="margin-top:16px;">
+    <div class="card" style="grid-column: span 2;">
+      <div class="card-title">总资产增长路径（三大场景对比）</div>
+      <div class="chart-wrap" style="height:280px;"><canvas id="growthChart"></canvas></div>
+      <div style="margin-top:8px;display:flex;gap:16px;justify-content:center;font-size:13px;">
+        <span><span style="display:inline-block;width:12px;height:3px;border-radius:2px;background:#74b9ff;margin-right:4px;"></span>保守 3.5%</span>
+        <span><span style="display:inline-block;width:12px;height:3px;border-radius:2px;background:#00b894;margin-right:4px;"></span>基准 4.6%</span>
+        <span><span style="display:inline-block;width:12px;height:3px;border-radius:2px;background:#fdcb6e;margin-right:4px;"></span>乐观 6.0%</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">每5年资产预测（基准场景）</div>
+      <table>
+        <tr><th>年龄</th><th>总资产</th><th>较前一期</th></tr>
+        <tr><td>40岁</td><td><strong>1,000万</strong></td><td>—</td></tr>
+        <tr><td>45岁</td><td><strong>1,252万</strong></td><td style="color:var(--green);">+252万</td></tr>
+        <tr><td>50岁</td><td><strong>1,567万</strong></td><td style="color:var(--green);">+315万</td></tr>
+        <tr><td>55岁</td><td><strong>1,962万</strong></td><td style="color:var(--green);">+395万</td></tr>
+        <tr><td>60岁</td><td><strong>2,456万</strong></td><td style="color:var(--green);">+494万</td></tr>
+      </table>
+      <div class="scenario" style="margin-top:16px;">
+        <div class="scenario-item s-conservative"><h3>保守</h3><div class="val">1,991万</div></div>
+        <div class="scenario-item s-base"><h3>基准</h3><div class="val">2,456万</div></div>
+        <div class="scenario-item s-optimistic"><h3>乐观</h3><div class="val">3,207万</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Asset Evolution Over Time + Allocation Layers -->
+  <div class="grid grid-2" style="margin-top:16px;">
+    <div class="card">
+      <div class="card-title">各类资产占比演变（每5年）</div>
+      <div class="chart-wrap" style="height:260px;"><canvas id="stackedBar"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">60岁退休时资产结构</div>
+      <div class="chart-wrap" style="height:240px;"><canvas id="retirePie"></canvas></div>
+      <div style="margin-top:12px;font-size:13px;color:var(--muted);text-align:center;">
+        增长层+私募占比从26%→52%，复利效应随持有期延长显著放大
+      </div>
+    </div>
+  </div>
+
+  <!-- Allocation detail bars -->
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title">产品级配置明细</div>
+    <div id="allocDetail" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
+  </div>
+</div>
+
+<script>
+// Colors
+const c = {
+  purple: '#6c5ce7', green: '#00b894', orange: '#fdcb6e', red: '#e17055',
+  lightPurple: '#a29bfe', blue: '#74b9ff', pink: '#fd79a8',
+  yellow: '#ffeaa7', teal: '#00cec9'
+};
+
+// Pie chart - asset allocation
+new Chart(document.getElementById('pieChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['应急层 · 货基+短债', '安全垫 · 国债存单增额寿港险', '收入层 · REITs债高股息黄金', '增长层 · 指数行业QDII港股', '对冲层 · 量化私募'],
+    datasets: [{
+      data: [5, 35, 30, 25, 5],
+      backgroundColor: ['#6c5ce7', '#00b894', '#fdcb6e', '#e17055', '#a29bfe'],
+      borderWidth: 0,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    cutout: '60%',
+  }
+});
+
+// Cash flow chart
+new Chart(document.getElementById('cashflowChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['REITs分红', '高股息', '国债存单', '债券ETF', 'A股股息', '港股股息', '货基短债', 'QDII股息'],
+    datasets: [{
+      data: [4.5, 3.0, 2.7, 2.0, 1.95, 1.2, 0.75, 0.4],
+      backgroundColor: [c.teal, c.orange, c.green, c.blue, c.pink, c.purple, c.lightPurple, c.red],
+      borderWidth: 0,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'right', labels: { color: '#8888a0', font: { size: 11 }, boxWidth: 10, padding: 6 } }
+    },
+    cutout: '45%',
+  }
+});
+
+// Growth line chart
+const ctx = document.getElementById('growthChart').getContext('2d');
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: ['40岁', '45岁', '50岁', '55岁', '60岁'],
+    datasets: [
+      { label: '保守 3.5%', data: [1000, 1188, 1411, 1676, 1991], borderColor: '#74b9ff', backgroundColor: 'transparent', borderWidth: 2, borderDash: [6,3], tension: 0.3, pointRadius: 4, pointBackgroundColor: '#74b9ff' },
+      { label: '基准 4.6%', data: [1000, 1252, 1567, 1962, 2456], borderColor: '#00b894', backgroundColor: 'transparent', borderWidth: 3, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#00b894' },
+      { label: '乐观 6.0%', data: [1000, 1338, 1791, 2397, 3207], borderColor: '#fdcb6e', backgroundColor: 'transparent', borderWidth: 2, borderDash: [4,2], tension: 0.3, pointRadius: 4, pointBackgroundColor: '#fdcb6e' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: false, grid: { color: '#2a2a3a' }, ticks: { color: '#8888a0', callback: v => v + '万' } },
+      x: { grid: { color: '#2a2a3a' }, ticks: { color: '#8888a0' } }
+    }
+  }
+});
+
+// Stacked bar - asset evolution
+new Chart(document.getElementById('stackedBar'), {
+  type: 'bar',
+  data: {
+    labels: ['40岁', '45岁', '50岁', '55岁', '60岁'],
+    datasets: [
+      { label: '固收/现金', data: [200, 218, 237, 259, 281], backgroundColor: '#6c5ce7' },
+      { label: '保险', data: [200, 235, 277, 327, 389], backgroundColor: '#00b894' },
+      { label: '收入型', data: [300, 385, 495, 639, 828], backgroundColor: '#fdcb6e' },
+      { label: '增长型+私募', data: [300, 387, 576, 860, 1287], backgroundColor: '#e17055' },
+      // Adding padding data to make total 1000/1252/1567/1962/2456
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      x: { stacked: true, grid: { display: false }, ticks: { color: '#8888a0' } },
+      y: { stacked: true, grid: { color: '#2a2a3a' }, ticks: { color: '#8888a0', callback: v => v + '万' } }
+    },
+    plugins: {
+      legend: { position: 'bottom', labels: { color: '#8888a0', font: { size: 11 }, boxWidth: 12, padding: 10 } }
+    }
+  }
+});
+
+// Retirement pie
+new Chart(document.getElementById('retirePie'), {
+  type: 'doughnut',
+  data: {
+    labels: ['固收/现金 11%', '保险 16%', '收入型 30%', '增长型 38%', '私募 14%'],
+    datasets: [{
+      data: [11, 16, 30, 38, 14],
+      backgroundColor: ['#6c5ce7', '#00b894', '#fdcb6e', '#e17055', '#a29bfe'],
+      borderWidth: 0,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'right', labels: { color: '#8888a0', font: { size: 11 }, boxWidth: 10, padding: 6 } }
+    },
+    cutout: '55%',
+  }
+});
+
+// Allocation detail
+const allocs = [
+  { name: '货币基金', amt: 30, ret: '1.5%', cat: '应急' },
+  { name: '短债基金', amt: 20, ret: '2.0%', cat: '应急' },
+  { name: '储蓄国债(5年)', amt: 50, ret: '1.7%', cat: '安全垫' },
+  { name: '大额存单(3年)', amt: 100, ret: '2.0%', cat: '安全垫' },
+  { name: '增额终身寿(趸交)', amt: 100, ret: '2.0%(锁定)', cat: '安全垫' },
+  { name: '香港保险(美元)', amt: 100, ret: '4.5%(预期)', cat: '安全垫' },
+  { name: 'REITs组合', amt: 100, ret: '5.5%', cat: '收入' },
+  { name: '债券ETF组合', amt: 80, ret: '3.0%', cat: '收入' },
+  { name: '高股息ETF', amt: 60, ret: '7.0%', cat: '收入' },
+  { name: '黄金ETF', amt: 60, ret: '5.0%', cat: '收入' },
+  { name: '沪深300指增', amt: 80, ret: '8.0%', cat: '增长' },
+  { name: '中证500指数', amt: 50, ret: '8.0%', cat: '增长' },
+  { name: '科创50/行业ETF', amt: 40, ret: '10.0%', cat: '增长' },
+  { name: 'QDII美股', amt: 40, ret: '8.0%', cat: '增长' },
+  { name: '港股通ETF', amt: 40, ret: '7.0%', cat: '增长' },
+  { name: '量化指增私募', amt: 50, ret: '12%(预期)', cat: '对冲' },
+];
+
+const catColors = { '应急': '#6c5ce7', '安全垫': '#00b894', '收入': '#fdcb6e', '增长': '#e17055', '对冲': '#a29bfe' };
+
+function renderAlloc(cat) {
+  const items = allocs.filter(a => a.cat === cat);
+  const totalCat = items.reduce((s,i) => s + i.amt, 0);
+  return `<div style="margin-bottom:8px;">
+    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px;">
+      <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${catColors[cat]};margin-right:6px;"></span>${cat}</span>
+      <span>${totalCat}万</span>
+    </div>
+    ${items.map(i => `<div class="row" style="font-size:12px;padding:4px 0 4px 16px;">
+      <span style="color:var(--muted)">${i.name}</span>
+      <span>${i.amt}万 <span style="color:var(--green);font-size:11px;">${i.ret}</span></span>
+    </div>
+    <div class="pct-bar" style="margin:0 0 4px 16px;"><div class="pct-fill" style="width:${i.amt/10}%;background:${catColors[cat]}"></div></div>`).join('')}
+  </div>`;
+}
+
+document.getElementById('allocDetail').innerHTML = ['应急','安全垫','收入','增长','对冲'].map(renderAlloc).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>应急基金计算器 - 东哥养老金工具箱</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<nav class="tool-nav">
+  <a class="logo" href="../index.html">东哥<span>工具箱</span></a>
+  <a class="back" href="../index.html">← 返回</a>
+</nav>
+<div class="tool-container narrow">
+  <div class="page-title">应急基金计算器</div>
+  <p class="page-sub">D2 · 算出你的"防弹衣"需要多厚</p>
+  <div class="card">
+    <div class="row">
+      <div>
+        <label>月均必要开支（元）</label>
+        <input type="number" id="monthlyExpense" value="8000">
+      </div>
+      <div>
+        <label>现有活期存款（元）</label>
+        <input type="number" id="existingSavings" value="0">
+      </div>
+    </div>
+    <div class="row mt">
+      <div>
+        <label>你的情况</label>
+        <select id="situation">
+          <option value="single">单身</option>
+          <option value="couple" selected>已婚·双职工</option>
+          <option value="singleParent">单职工·养一家</option>
+          <option value="freelance">自由职业</option>
+        </select>
+      </div>
+      <div>
+        <label>有稳定副业收入？</label>
+        <select id="hasSideIncome">
+          <option value="no">没有</option>
+          <option value="yes" selected>有，覆盖月开支30%+</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calc()">计算应急基金</button>
+  </div>
+  <div class="card" id="resultCard" style="display:none;">
+    <div class="result-box">
+      <div class="result-label">建议应急基金目标</div>
+      <div class="result-num" id="targetAmount">0</div>
+      <div class="result-label">≈ <span id="targetMonths">6</span> 个月必要开支</div>
+    </div>
+    <div class="result-grid">
+      <div class="result-item"><div class="v" id="rExisting">0</div><div class="l">现有存款</div></div>
+      <div class="result-item"><div class="v" id="rGap" style="color:#e34;">0</div><div class="l">还差</div></div>
+      <div class="result-item"><div class="v" id="rMonthly">0</div><div class="l">建议每月存入</div></div>
+      <div class="result-item"><div class="v" id="rTime">0</div><div class="l">预计达成</div></div>
+    </div>
+  </div>
+</div>
+<script>
+function calc() {
+  const expense = parseFloat(document.getElementById('monthlyExpense').value) || 0;
+  const existing = parseFloat(document.getElementById('existingSavings').value) || 0;
+  const sit = document.getElementById('situation').value;
+  const side = document.getElementById('hasSideIncome').value;
+  let months = 6;
+  if (sit === 'single') months = 4;
+  else if (sit === 'couple') months = 6;
+  else if (sit === 'singleParent') months = 9;
+  else if (sit === 'freelance') months = 12;
+  if (side === 'yes') months = Math.max(3, months - 2);
+  const target = expense * months;
+  const gap = Math.max(0, target - existing);
+  const monthlySave = gap > 0 ? Math.max(500, Math.round(gap / 12)) : 0;
+  const time = monthlySave > 0 ? Math.ceil(gap / monthlySave) : 0;
+  document.getElementById('targetAmount').textContent = target.toLocaleString();
+  document.getElementById('targetMonths').textContent = months;
+  document.getElementById('rExisting').textContent = existing.toLocaleString();
+  document.getElementById('rGap').textContent = gap.toLocaleString();
+  document.getElementById('rMonthly').textContent = monthlySave.toLocaleString();
+  document.getElementById('rTime').textContent = gap <= 0 ? '已达标 ✓' : time + ' 个月';
+  document.getElementById('resultCard').style.display = 'block';
+  document.getElementById('resultCard').scrollIntoView({ behavior:'smooth', block:'center' });
+}
+calc();
+</script>
+</body>
+</html>

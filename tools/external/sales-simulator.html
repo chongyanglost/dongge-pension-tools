@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>保险销售模拟训练系统</title>
+<style>
+  /* ===== CSS Variables ===== */
+  :root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --surface: #f0f4f8;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-light: #dbeafe;
+    --correct: #059669;
+    --correct-bg: #d1fae5;
+    --wrong: #dc2626;
+    --wrong-bg: #fee2e2;
+    --info: #6366f1;
+    --info-bg: #e0e7ff;
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --border: #e2e8f0;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: 0.2s ease;
+  }
+
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ===== Header ===== */
+  header {
+    background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+    color: white;
+    padding: 32px 20px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+  header p {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    margin-top: 6px;
+    position: relative;
+  }
+
+  /* ===== Stats Bar ===== */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 14px 20px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+  .stat-item .num {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 1rem;
+  }
+  .stat-item .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badge-easy { background: #d1fae5; color: #065f46; }
+  .badge-medium { background: #fef3c7; color: #92400e; }
+  .badge-hard { background: #fee2e2; color: #991b1b; }
+
+  /* ===== Main ===== */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+
+  /* ===== Card ===== */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 24px;
+    margin-bottom: 20px;
+    animation: fadeSlideUp 0.35s ease;
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .card-header .scene-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+  }
+  .card-header .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .tag-young { background: #dbeafe; color: #1e40af; }
+  .tag-married { background: #fce7f3; color: #9d174d; }
+  .tag-mid { background: #fef3c7; color: #92400e; }
+  .tag-wealth { background: #ede9fe; color: #5b21b6; }
+  .tag-common { background: #f1f5f9; color: #475569; }
+
+  .card .context {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--primary);
+  }
+
+  .customer-line {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text);
+    padding: 16px 18px;
+    background: #f8fafc;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    position: relative;
+    line-height: 1.8;
+  }
+  .customer-line::before {
+    content: '客户说：';
+    font-weight: 700;
+    color: var(--primary);
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  /* ===== Options ===== */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    cursor: pointer;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text);
+    transition: all var(--transition);
+    font-family: inherit;
+  }
+  .option:hover:not(.disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .option .opt-label {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--primary);
+    margin-right: 6px;
+  }
+  .option.correct {
+    border-color: var(--correct);
+    background: var(--correct-bg);
+  }
+  .option.wrong {
+    border-color: var(--wrong);
+    background: var(--wrong-bg);
+  }
+  .option.reveal {
+    border-color: var(--info);
+    background: var(--info-bg);
+    opacity: 0.7;
+  }
+  .option.disabled { cursor: default; opacity: 0.85; }
+  .disabled:hover { border-color: var(--border); background: var(--card); }
+
+  /* ===== Feedback ===== */
+  .feedback {
+    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+    margin-top: 16px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    animation: fadeSlideUp 0.3s ease;
+  }
+  .feedback.correct { background: var(--correct-bg); border-left: 4px solid var(--correct); }
+  .feedback.wrong { background: var(--wrong-bg); border-left: 4px solid var(--wrong); }
+  .feedback .fb-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .feedback.correct .fb-title { color: var(--correct); }
+  .feedback.wrong .fb-title { color: var(--wrong); }
+  .feedback .key-point {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: rgba(99,102,241,0.1);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--info);
+    font-weight: 500;
+  }
+  .feedback .key-point::before {
+    content: '💡 核心要点：';
+    font-weight: 700;
+  }
+
+  /* ===== Next Button ===== */
+  .btn-next {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition);
+    font-family: inherit;
+  }
+  .btn-next:hover { background: var(--primary-hover); }
+  .btn-next:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+  }
+
+  /* ===== Results ===== */
+  .results {
+    text-align: center;
+    animation: fadeSlideUp 0.5s ease;
+  }
+  .results .big-score {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+  .results .score-label {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .results .grade { font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; }
+  .results .grade.excellent { color: var(--correct); }
+  .results .grade.good { color: var(--primary); }
+  .results .grade.average { color: #d97706; }
+  .results .grade.poor { color: var(--wrong); }
+  .results .details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .results .detail-card {
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    padding: 16px 12px;
+  }
+  .results .detail-card .num { font-size: 1.5rem; font-weight: 700; display: block; }
+  .results .detail-card .lbl { font-size: 0.8rem; color: var(--text-secondary); }
+
+  .btn-restart {
+    display: inline-block;
+    padding: 12px 36px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition);
+    font-family: inherit;
+    margin-top: 8px;
+  }
+  .btn-restart:hover { background: var(--primary-hover); }
+
+  .result-breakdown {
+    margin-top: 24px;
+    text-align: left;
+  }
+  .result-breakdown h3 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+  }
+  .result-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+  }
+  .result-item .ri-num { font-weight: 700; color: var(--text-muted); min-width: 24px; }
+  .result-item .ri-status { font-size: 1rem; }
+  .result-item .ri-title { flex: 1; color: var(--text-secondary); }
+
+  /* ===== Progress Bar ===== */
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar .fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #3b82f6);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* ===== Knowledge Point ===== */
+  .know-point {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fffbeb;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    display: none;
+  }
+  .know-point.show { display: block; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 500px) {
+    header h1 { font-size: 1.35rem; }
+    .card { padding: 20px 16px; }
+    .stats-bar { gap: 12px; font-size: 0.8rem; }
+    .stat-item .num { font-size: 0.9rem; }
+    .results .big-score { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏆 保险销售模拟训练系统</h1>
+  <p>在真实场景中练习，每一关都在提升你的成交能力</p>
+</header>
+
+<div class="stats-bar" id="statsBar">
+  <div class="stat-item">🔢 已完成：<span class="num" id="doneCount">0</span>/<span id="totalCount">0</span></div>
+  <div class="stat-item">✅ 正确：<span class="num" id="correctCount">0</span></div>
+  <div class="stat-item">📊 正确率：<span class="num" id="accuracyDisplay">--</span></div>
+  <div class="stat-item">🔥 连胜：<span class="num" id="streak">0</span></div>
+</div>
+
+<div class="container" id="app"></div>
+
+<script>
+// ================================================================
+// DATA: 全部模拟场景 (20+ 个实战场景)
+// ================================================================
+
+const SCENES = [
+  // ---- 1. 小年轻 ----
+  {
+    id: 1,
+    title: '第一印象：开场定位',
+    customerType: '小年轻',
+    difficulty: '简单',
+    context: '你通过朋友介绍认识了一个25岁的互联网程序员小林。他月薪12k，单身，目前没有买过任何商业保险。这是你们第一次见面喝咖啡。',
+    customerLine: '你好你好，听XX说你做保险的？我之前没了解过这个，感觉我暂时还用不上吧。',
+    options: [
+      { text: '"小林你好，我是做家庭财务风险规划的。很多人觉得保险是年纪大了才需要，但其实你看——25岁买和35岁买，同样的保障每年能便宜将近一半。要不我先了解一下你的情况？"', isCorrect: true },
+      { text: '"兄弟，这个我必须跟你讲一下。你有想过没有，万一你生病了怎么办？你一个人在北京，家里人也照顾不到你。"', isCorrect: false },
+      { text: '"没关系，可以慢慢了解。我先给你看看我们公司这个月最火的一个产品计划书——"', isCorrect: false },
+    ],
+    feedbackCorrect: '漂亮！你做到了三件关键的事：第一，重新定位了自己的身份（家庭财务风险规划），不是"卖保险的"；第二，用"便宜一半"这个年轻人最在意的话术引起兴趣；第三，主动说要先了解情况，而不是直接推销。',
+    feedbackWrong: [
+      '这个回答的问题在于：一上来就制造焦虑，而且用了"必须"这种命令式语气。年轻人最反感被说教。你还没有建立信任，就直接跳到了风险教育，太急了。',
+      '大忌中的大忌！第一次见面就甩计划书，客户的第一反应就是看价格然后说"太贵了"。你还没有了解他的情况，出的方案没有任何针对性，等于白做。',
+    ],
+    keyPoint: '开局三件事：身份定位→利他理由→降低防御。对年轻人重点用"趁早买便宜"来破冰，不要上来就制造焦虑。'
+  },
+  {
+    id: 2,
+    title: '价格异议：太贵了',
+    customerType: '小年轻',
+    difficulty: '中等',
+    context: '你跟小林聊了第二次，给他推荐了一份基础方案（百万医疗+消费型重疾，一年约2800元）。他看完方案后说了这句话——',
+    customerLine: '2800一年？我一个月才挣1万出头，去掉房租吃饭就没剩多少了。太贵了。',
+    options: [
+      { text: '"我理解，2800确实是一笔支出。不过你看啊——一个月也就230多块，相当于一天7块钱，一杯奶茶的钱。而且最关键的是：你25岁买和35岁买，每年差将近一半保费。你现在买等于在省钱。"', isCorrect: true },
+      { text: '"其实已经是最便宜的了，你出去吃几顿饭就没了。这个保障很全面了，你考虑一下？"', isCorrect: false },
+      { text: '"那这样吧，我帮你问问公司有没有优惠活动，或者我看看能不能申请减免。"', isCorrect: false },
+    ],
+    feedbackCorrect: '高手！你做了三个正确动作：第一，先认同"我理解"消除对抗；第二，把年费拆成每天的成本，让数字看起来很小；第三，重新锚定到"趁早买等于省钱"这个年轻人最受用的点。没有降价、没有贬低客户的感受。',
+    feedbackWrong: [
+      '这个回应的问题是：你否定了客户觉得贵的感受（"其实已经是最便宜的了"），然后用"几顿饭"来比较，等于在贬低客户的消费选择。客户会觉得你站着说话不腰疼。',
+      '这是最错误的做法！客户说贵就降价/申请优惠——你以后怎么办？所有客户都会跟你砍价。而且你把自己放在了"求人"的位置上，失去了专业顾问的姿态。',
+    ],
+    keyPoint: '客户说"太贵了"时，不要急着降价。先认同感受，再帮客户算账（拆到每天），然后回到他认可的价值上重新锚定。'
+  },
+  {
+    id: 3,
+    title: '异议处理：以后再说',
+    customerType: '小年轻',
+    difficulty: '中等',
+    context: '第三次跟进，小林说你推荐的产品他了解了，但还在犹豫。你约他再聊聊。',
+    customerLine: '我知道你说的有道理，但我现在还年轻，身体挺好的，以后再说吧。',
+    options: [
+      { text: '"我完全理解，因为我自己25岁的时候也是这么想的。直到我一个同事26岁查出来甲状腺癌——他之前也觉得自己身体没问题。结果手术后去买重疾，直接被除外了，甲状腺不保。他现在后悔当初没趁体检报告干净的时候买。"', isCorrect: true },
+      { text: '"小林，你这种想法很危险你知道吗？现在不买，等你身体出问题就买不了了！到时候后悔都来不及！"', isCorrect: false },
+      { text: '"好的没问题，那你什么时候方便了我再联系你。"', isCorrect: false },
+    ],
+    feedbackCorrect: '用同龄人的真实案例来制造紧迫感是最有效的。你没用大道理压他，而是讲了一个他能产生共鸣的故事。注意关键信息：26岁、甲状腺癌、被除外、后悔——每一个词都在帮他看到"不买的代价"。',
+    feedbackWrong: [
+      '你说教的语气（"很危险你知道吗"）会让年轻人直接关上门。他内心反应是"你谁啊，教我做事"。即使你说的是对的，方式错了结果就是零。',
+      '直接放弃跟进？那之前两次的努力全白费了。"以后再说"大部分时候不是真的拒绝，而是他没有足够的紧迫感。你要帮他看到"不买的成本"，而不是就这么走了。',
+    ],
+    keyPoint: '对年轻人的"以后再说"，用同龄人的案例制造共鸣和紧迫感，不要用说教的方式。'
+  },
+
+  // ---- 2. 新婚夫妻 ----
+  {
+    id: 4,
+    title: '切入痛点：家庭支柱',
+    customerType: '新婚夫妻',
+    difficulty: '困难',
+    context: '你通过转介绍认识了小王夫妇。小王30岁，互联网公司产品经理，月收入25k；太太28岁，人事经理，月收入15k。刚结婚半年，房贷每月1.2万。这是第二次见面。',
+    customerLine: '我们现在两个人挣钱，房贷也还着走，感觉还行吧。保险的话，我们公司有团险。',
+    options: [
+      { text: '"小王，你现在的确是家里的主要收入来源。我问你一个问题——假设，我说假设啊——你不能工作两年，你觉得你太太一个人扛得住房贷、日常开销和她的生活吗？"', isCorrect: true },
+      { text: '"团险只是基础保障，万一你离职了或者公司不买了就没了。你得有自己的保险才靠谱。"', isCorrect: false },
+      { text: '"那挺好的，有团险至少有个基础保障。不过我建议还是要有自己的商业保险作为补充。你看这是我们的一个综合方案——"', isCorrect: false },
+    ],
+    feedbackCorrect: '经典沙盘推演！你没有批评团险（这会引起防御），而是用一个具体的"假设场景"让客户自己思考后果。"房贷谁来还"这个问题几乎是所有房贷一族的命门。他嘴上说"还行"，但心里会被这个问题击中。',
+    feedbackWrong: [
+      '这个回答有两个问题：一是在没有建立足够信任的时候直接否定团险（贬低了他的现状）；二是没有让他自己感受到风险，而是你在告诉他"应该要买"。客户永远更喜欢自己得出的结论。',
+      '太平淡了，几句话说到了方案上。你没有给他任何理由去改变现状。"虽然是补充"这个说法对客户来说等于"不是必须的"。没有紧迫感，他转个身就忘了。',
+    ],
+    keyPoint: '对新婚家庭，核心切入点是"家庭责任"。用沙盘推演（假设你不能工作了怎么办）代替说教。问题要具体——房贷/日常开销/对方的生活——越具体越有冲击力。'
+  },
+  {
+    id: 5,
+    title: '夫妻同见：太太的顾虑',
+    customerType: '新婚夫妻',
+    difficulty: '困难',
+    context: '你把小王和他的太太约在一起聊方案。你推荐了定期寿险+重疾险方案，年缴费约1.8万。你在讲方案时，太太一直没怎么说话。你讲完后，太太开口了。',
+    customerLine: '你说的方案是挺好的，但一年1万8，我们还在还房贷，我觉得有点压力。而且你不是说先买医疗险就行吗？',
+    options: [
+      { text: '"嫂子你这个问题问得很好。我的思路是这样的：医疗险是基础，但那个解决的是医院的费用。但如果真的出了大事，不能上班了，房贷谁来还？寿险和重疾就是解决这个问题的。你俩现在的房贷是每月1.2万，这才是你们最大的风险。"', isCorrect: true },
+      { text: '"其实1万8不算多，平均一个月才1500，少出去吃几顿饭就有了。而且这个方案性价比很高了。"', isCorrect: false },
+      { text: '"嫂子，你老公是家里主要经济来源，他的保障比什么都重要。这个钱省不得的。"', isCorrect: false },
+    ],
+    feedbackCorrect: '太棒了！你做到了新婚夫妻场景最关键的事——认真对待太太的疑问。你给了她一个具体的场景（房贷谁来还），让她理解了为什么需要更全面的方案，而不是打太极或敷衍她。你把她当成同等重要的决策者来尊重。',
+    feedbackWrong: [
+      '你犯了一个致命的错误：你否定了她的感受（"其实不算多"），还用了"少出去吃几顿"这种话——她心里会想"你一个外人知道我什么开销？"你让她觉得你是在强推而不是在帮她规划。',
+      '这个回应等于在制造夫妻矛盾。"你老公的保障比什么都重要"——潜台词是什么？她的不重要？她会觉得你只关心怎么把单谈下来，不是真心为他们考虑。而且你忽略了她的决策权。记住：在新婚家庭里，太太往往才是真正的决策者。',
+    ],
+    keyPoint: '新婚夫妻必须两个人一起见！太太的疑问要耐心回答，尊重她的决策角色。用具体的风险场景（房贷）来解释为什么需要全面方案，不要打马虎眼或贬低对方的顾虑。'
+  },
+
+  {
+    id: 6,
+    title: '促成时机：购买信号',
+    customerType: '新婚夫妻',
+    difficulty: '简单',
+    context: '你已经跟小王夫妇见了三次，方案他们也认可了。第四次见面，你正在解释产品的具体保障内容。',
+    customerLine: '那——如果我现在买的话，流程怎么走？需要体检吗？',
+    options: [
+      { text: '"好问题！如果你今天想定下来的话，流程很简单——我先帮你填一份健康告知，然后在线提交就行。是否需要体检要看具体情况。要不我们先开始填资料？"', isCorrect: true },
+      { text: '"好的好的我来给你详细讲一下流程。首先你需要准备身份证和银行卡，然后我们要填一个投保单，里面有几个注意事项我跟你说一下——第一呢……第二呢……（接下来讲了十分钟）"', isCorrect: false },
+      { text: '"现在买的话挺好的！不过在这之前，我再给你说一下这个产品的附加险选项，你可以看看要不要加上——"', isCorrect: false },
+    ],
+    feedbackCorrect: '完美的成交节奏！客户给了最强烈的购买信号（"如果现在买"是典型的假设拥有型提问），你立刻识别并直接拉流程。没有继续讲下去，没有画蛇添足。确认他要买，直接问："先填资料？"——干净利落！',
+    feedbackWrong: [
+      '这是最常见的死法——客户给了信号，你还继续讲。他问流程的时候购买冲动是巅峰，你讲十分钟他也记不住，而且等他听完那个冲动已经过去了。这时候要做的不是解释，是拉流程。',
+      '又是画蛇添足！客户已经准备买了，你还想加附加险？你不仅可能把单子聊没了，而且在这个阶段推加项会让客户觉得你贪心。先成交，后面再提加保。',
+    ],
+    keyPoint: '客户问"如果现在买流程怎么走"是最强烈的购买信号。立刻认可、确认意愿、直接拉流程。不要继续讲条款，不要推附加险——先成交，后面再升级。'
+  },
+
+  // ---- 3. 中年支柱 ----
+  {
+    id: 7,
+    title: '深度需求挖掘：沙盘推演',
+    customerType: '中年支柱',
+    difficulty: '困难',
+    context: '客户张总，38岁，自己做了一家中型贸易公司，年收入约80-120万。太太全职带两个孩子（一个8岁一个5岁）。房贷还剩150万左右。父母在老家，身体不太好。这是第二次见面。',
+    customerLine: '我之前买过一些保险了，重疾、医疗都有。你说的这些我都了解过。',
+    options: [
+      { text: '"张总你已经有了基础保障，这挺好的。我换个角度——我们来做一个推演。假设——只是假设——你三年没办法工作，你的公司还能正常运转吗？你现在的存款能撑多久全家人的生活？两个孩子的国际学校学费谁来付？你父母的赡养费怎么解决？"', isCorrect: true },
+      { text: '"那挺好的，已经有基础了。不过我看了一下，你这些保额可能不太够。你看我给你做的方案——"', isCorrect: false },
+      { text: '"有保险的意识非常好张总。不过你买的这些产品可能不是最优的配置，我建议你做一些调整。"', isCorrect: false },
+    ],
+    feedbackCorrect: '这才是中年客户最需要的东西——你不是在卖产品，你是在帮他做"假如出事了整个家庭怎么运转"的沙盘推演。你没有否定他现有的保单（保持了他的自尊），而是用几个具体的问题让他自己意识到缺口：公司、存款、孩子学费、父母赡养——每一个都是他真正在意的东西。',
+    feedbackWrong: [
+      '你直接否定了他的现状（保额不够），忽略了他说"这些我都了解过"背后的潜台词——他是想告诉你他是有判断力的，不是小白兔。你跳过了让他自己发现问题的过程，直接给方案，他会觉得你在推销。',
+      '你一上来就说他现在买的不行——这等于在否定他过去所有的决策。他内心反应是"你谁啊，我买了好几年了你一句话就否定了？"先认可他已有的，再用推演让他自己看到不足。',
+    ],
+    keyPoint: '中年客户已经有判断力，不要否定他的现有配置。用沙盘推演帮他看到"看似安全下的真实缺口"。问题要具体到他生活中真正在意的事——孩子、房贷、父母。'
+  },
+
+  {
+    id: 8,
+    title: '情感钩子：家人',
+    customerType: '中年支柱',
+    difficulty: '困难',
+    context: '你给张总分析了家庭财务状况，做了沙盘推演。他沉默了一会儿，表情有些凝重。你能感觉到他内心已经有了波动。',
+    customerLine: '你说的这些我其实有时候晚上也想过。但是——你知道，做生意的，现金流有时候没那么宽裕。',
+    options: [
+      { text: '"张总，我明白你的顾虑，现金流对于做企业的人来说确实是第一位的。我也不是建议你现在就把所有事情一口气做完。我们来分步走——先把最核心的定寿和重疾保额做足，这部分占你年收入的十分之一都不到。万一有什么事，你太太和孩子的生活不会受影响。你努力打拼不就是为了她们吗？"', isCorrect: true },
+      { text: '"张总，你看你一年收入百来万，这点保费算什么？而且早买早保障，越等越贵。"', isCorrect: false },
+      { text: '"那这样吧张总，我先出一个基础的方案给你看看，你觉得合适再说？"', isCorrect: false },
+    ],
+    feedbackCorrect: '高手！你做了三个关键动作：第一，共情他的现金流压力（表示你理解做生意的难处）；第二，给了台阶——"分步走"；第三，用他最在意的东西收尾——"你太太和孩子"。那句"你努力打拼不就是为了她们吗"直接击穿他的心理防线。',
+    feedbackWrong: [
+      '你犯了一个大忌——藐视他的压力。"一年百来万这点保费算什么"——这对企业主来说是一种侮辱。你不知道他公司什么时候会遇到资金周转问题，你说这种话会让他觉得你太年轻太天真了。',
+      '方案还没完全谈透就直接退到"出基础方案"——你被他带走了节奏。他说"现金流不宽裕"其实是在找台阶，你要做的是帮他跨过这个台阶，而不是顺着他的思路撤退。',
+    ],
+    keyPoint: '中年客户谈的不是钱，是责任。当他拿钱当借口时，你要帮他锚定在"你最在乎的人"上。"分步骤"可以减轻他的决策压力，不要让他在"买"和"不买"之间做选择，而是"现在买一部分"还是"后面再加"。'
+  },
+
+  {
+    id: 9,
+    title: '异议处理：我回去跟老婆商量',
+    customerType: '中年支柱',
+    difficulty: '中等',
+    context: '张总对方案很满意，但到了最后一步他犹豫了。',
+    customerLine: '这个方案我看了一下，是挺好的。不过我回去跟老婆商量一下吧，毕竟是大事。',
+    options: [
+      { text: '"应该的，大事确实要商量。不过张总——嫂子之前了解过保险吗？如果不了解的话，我担心你回去跟她解释不一定解释得清楚，反而容易产生误会。要不我们一起约个时间，三个人一起聊？我来帮你说清楚，你也不用费劲解释。"', isCorrect: true },
+      { text: '"好的张总，那您回去商量。这个产品月底有个优惠活动，如果您决定了尽快跟我说。"', isCorrect: false },
+      { text: '"张总，其实我感觉自己完全可以决定的。嫂子那边你跟她说是为了家庭保障，她肯定会支持的。"', isCorrect: false },
+    ],
+    feedbackCorrect: '满分答案！你没有阻止他商量（那是错的），但你帮他看到了一个真实的问题——他解释不清楚。提议三人一起聊，是一个双赢的方案：你帮他说清楚（提高成交率），他也省了解释的麻烦。而且"三个人一起聊"表明了你的开放和自信——你有底气面对他的太太。',
+    feedbackWrong: [
+      '你犯了一个常见的错误——虽然你说"好的"显得很尊重，但你基本放弃了控制权。他回去后会有无数理由推迟：老婆忙、忘了、压力大……而且如果他解释不清楚，最后结论可能就是"先不买了"。"月底优惠"只是给他一个不紧迫的提醒，不够。',
+      '你低估了"商量"这件事。很多丈夫回去跟老婆一说，太太第一反应就是"你是不是被忽悠了"或者"太贵了"。你的一句"她肯定会支持"让客户觉得你太理想化，反而降低了他的信任。',
+    ],
+    keyPoint: '"我回去跟老婆商量"往往说明他搞不定老婆，或者他信心不足。不要阻止他商量，而是提议你一起来解释。这样既尊重了他的决策流程，又提高了成交概率。'
+  },
+
+  {
+    id: 10,
+    title: '健康告知：诚信底线',
+    customerType: '中年支柱',
+    difficulty: '中等',
+    context: '张总决定买了，你开始做健康告知。他说自己去年体检有甲状腺结节、血压偏高，但医生说"没事，注意一下就行"。',
+    customerLine: '医生说没事，这个应该不用告知吧？反正也不影响什么。',
+    options: [
+      { text: '"张总，我能理解你的想法。不过保险公司和医生的判断标准不一样——医生看的是你现在有没有病，保险公司看的是你未来的风险概率。凡是有体检异常记录的，我们都如实告知。如果保险公司核保过了，以后理赔没有任何问题；如果没告知，将来拒赔的风险就大了。我宁可今天因为这个单子做不了，也不能让你以后理赔出问题。"', isCorrect: true },
+      { text: '"嗯，医生说没事的话那应该问题不大。不过还是如实告知吧，我来帮你处理。"', isCorrect: false },
+      { text: '"对，医生都说没事了那就没问题。我们跳过这个，填后面的。"', isCorrect: false },
+    ],
+    feedbackCorrect: '这才是真正为客户负责的销售！你清楚地解释了医生和保险公司判断标准的区别（这是大多数人不懂的），然后立场非常明确——"我宁可今天不做，也不能让你以后赔不了"。这句话会让他从心底信任你。你守住了底线，反而赢得了最大的信任。',
+    feedbackWrong: [
+      '你的态度太模糊了。"应该问题不大"这个说法会让客户觉得你在打擦边球。如果他后来被拒赔了，他会说"你不是说问题不大吗？"而且你后面说"还是如实告知"的转折太生硬，他可能还是不理解为什么需要告知。',
+      '你这是在自己身上埋雷！将来如果因为甲状腺结节被拒赔，客户会说"当初你不是说不用告知吗？"你不仅会失去这个客户，还可能被投诉、被追责。健康告知是红线中的红线，永远不要为了成交而隐瞒。',
+    ],
+    keyPoint: '健康告知是决定你在这个行业能活多久的关键。宁可丢单，不要拒赔。医生和保险公司的标准不同——一定要让客户理解这个区别。说"我宁可今天不做"会让客户更信任你。'
+  },
+
+  // ---- 4. 财富传承 ----
+  {
+    id: 11,
+    title: '身份定位：从销售到架构师',
+    customerType: '财富传承',
+    difficulty: '困难',
+    context: '你通过一个老客户介绍认识了刘总。刘总55岁，经营一家制造业公司，资产约5000万，有两个子女。他儿子已经开始接手公司部分业务。这是第一次见面。老客户跟他说你是做保险的。',
+    customerLine: '你好，听XX说你是做保险的？我目前保障已经买得比较全了，可能暂时不需要什么。',
+    options: [
+      { text: '"刘总你好，我主要做的是家庭资产保全和财富传承架构。保障类的产品你现在确实不太需要了，我今天来也是想跟你聊一个你可能已经开始考虑的问题——你名下这些资产，将来怎么交到你两个孩子手上，最划算、最没有纠纷？"', isCorrect: true },
+      { text: '"刘总，保障买全了是好事。不过保险不只是保障，还有资产隔离和传承的功能。我给你介绍一下我们公司的年金产品——"', isCorrect: false },
+      { text: '"好的没关系刘总，这是我的名片，以后有需要可以联系我。"', isCorrect: false },
+    ],
+    feedbackCorrect: '直接在格局上碾压！你没有纠缠"要不要买保险"，而是提到了"财富传承"——这是一个企业主55岁时最关心但可能还没找到好解决方案的问题。你不是在卖产品，你是在帮他解决一个真实的痛点。这局你赢了。',
+    feedbackWrong: [
+      '你犯了大忌——他在说"不需要"的时候，你还在往保险产品上靠。刘总这个级别的人，你要么给他讲法税架构，要么就别聊。你一上来就推年金，他内心只会有两个字——"肤浅"。',
+      '你就这么走了？老客户花了人情帮你介绍一个千万级客户，你一张名片就走了？顶级客户的第一次见面，不是成不成交的问题，是你要不要让他对你有兴趣的问题。一句"将来怎么交到你孩子手上"就能打开他的耳朵。',
+    ],
+    keyPoint: '面对财富传承级客户，你的定位必须是"资产保全架构师"。不要用卖保险的语气跟他说话，要用法税顾问的视角。第一次见面的目标不是成交，是让他觉得你这个人有料。'
+  },
+
+  {
+    id: 12,
+    title: '法律工具差异：建立专业壁垒',
+    customerType: '财富传承',
+    difficulty: '困难',
+    context: '刘总对你说的传承规划有了兴趣，约了第二次见面。他说他之前立过遗嘱，觉得已经安排好了。',
+    customerLine: '我之前立过遗嘱的，找律师写的，应该没什么问题吧？',
+    options: [
+      { text: '"刘总，立遗嘱是好事，而且找律师写说明你已经很有意识了。不过有一点可能你想过——遗嘱需要走继承权公证流程，你百年之后，所有继承人必须全部到场签字同意才能过户。如果到时候两个孩子里有一个人不同意，或者身在国外回不来，这个流程可能拖很久。但如果你用保险+信托的架构，身故金直接打到指定受益人账户，不需要公证、不需要别人同意、不需要公开。两个工具不是互相替代，是互补的。"', isCorrect: true },
+      { text: '"遗嘱其实有很多问题的，比如公证流程很麻烦，而且可能会有纠纷。保险就没有这些问题——"', isCorrect: false },
+      { text: '"立了遗嘱也可以考虑用保险来补充一下，两者不冲突。"', isCorrect: false },
+    ],
+    feedbackCorrect: '教科书式的回答！第一，你认可了他已经做的安排（"立遗嘱是好事"），没有否定他的判断；第二，你用一个非常具体的场景（继承权公证）展示了你的专业度——他听的懂、觉得有道理；第三，你用的是"互补"不是"替代"——不否定他的律师，还展示了你和律师是同一个战线的。',
+    feedbackWrong: [
+      '你直接否定了遗嘱！做企业的人跟律师关系通常很紧密，你说"遗嘱有很多问题"等于在说他和他律师的安排不靠谱。他要么觉得你不尊重他的团队，要么觉得你太激进。不要攻击竞争对手，不要说"这个不行那个不行"。',
+      '这话太轻飘飘了，没有任何信息量。他跟你聊传承，你跟他说"可以补充"——补充什么？为什么需要补充？你觉得这样能让他花几百万买你的方案吗？你跟他说废话，他下次就不会再见你了。',
+    ],
+    keyPoint: '面对高端客户，你的价值在于法税专业度。要能讲清楚"为什么保险+信托比纯遗嘱更好"，用具体的法律场景展示专业壁垒，而不是空洞地说"保险好"。'
+  },
+
+  {
+    id: 13,
+    title: '债务隔离：企业主的核心焦虑',
+    customerType: '财富传承',
+    difficulty: '困难',
+    context: '刘总对你的资产传承方案很感兴趣。第三次见面，你聊到了企业主的资产隔离。',
+    customerLine: '你说的债务隔离具体是什么意思？我的公司和个人资产应该是分开的吧？',
+    options: [
+      { text: '"刘总，理论上公司是有限责任，家企分开。但在实际操作中，很多企业主因为以下三个原因导致家企不分：一是个人为公司贷款做担保，二是公司账户和个人账户混用，三是对外签合同以个人名义签字。一旦公司出事，家里的房子、给太太买的理财、给小孩存的学费都会被追偿。而人寿保险在特定架构下——比如受益人是子女且不附带强制执行条件——有一定的债务隔离功能。这个需要根据你的具体情况来设计，确保架构合规有效。"', isCorrect: true },
+      { text: '"简单来说就是如果你公司出了事，你买的保险不会被拿去抵债。这个在破产法里是有规定的。"', isCorrect: false },
+      { text: '"这个有点复杂，我建议我们约个律师一起聊。我先给你看看我们的保险方案——"', isCorrect: false },
+    ],
+    feedbackCorrect: '你展示出了超出保险本身的专业度。你讲了三个具体的企业主经常犯的错——担保、混用、个人签字——这说明你真的懂企业主。然后你提到了"在特定架构下"的债务隔离功能，既展示了保险的价值，又保持了对法律的专业谨慎。没有夸大，没有误导。',
+    feedbackWrong: [
+      '你说的太笼统了（"不会被拿去抵债"），这其实是不准确的。债务隔离功能有非常严格的条件限制，你这样说可能误导客户。而且"破产法有规定"这种说法很模糊——他如果真的去查发现条件很多，他会觉得你在忽悠。',
+      '你在关键时刻退缩了！他问你具体问题，你却说"有点复杂"，然后想推方案。他会觉得你根本不懂，只是想卖产品。不懂不可怕，现场请教团队再答复都可以，但敷衍过去他下次就不会再见你。',
+    ],
+    keyPoint: '谈债务隔离，不能只说"保险能避债"这种不负责任的话。要讲清楚条件、限制和架构设计。如果自己不确定，可以说"我约个律师朋友一起跟您聊"，不要不懂装懂。'
+  },
+
+  // ---- 5. 通用场景 ----
+  {
+    id: 14,
+    title: '语言陷阱："但是"',
+    customerType: '通用',
+    difficulty: '简单',
+    context: '客户说了一个观点，你觉得不太准确，需要回应。',
+    customerLine: '我觉得保险都是骗人的，买了也赔不到。我朋友就是这样。',
+    options: [
+      { text: '"您有这个感受我能理解。很多人都有类似的经历。同时我想跟您说一个数据——我们公司去年的理赔率是98.7%，拒赔的案例主要集中在未如实告知和不在保障范围内。如果您方便的话，可以跟我说说你朋友的经历，我帮您分析一下问题出在哪？"', isCorrect: true },
+      { text: '"你说的有道理，但是——你朋友那个情况可能比较特殊，不是所有保险都这样。我们公司的产品就不一样——"', isCorrect: false },
+      { text: '"你被误导了。保险怎么可能是骗人的呢？你朋友那个肯定是买的不是正规产品。"', isCorrect: false },
+    ],
+    feedbackCorrect: '完美示范了"先认同，再用事实说话"！你没有说"但是"——用的是"同时"。你认同了他的感受（这是最重要的），然后用具体数据改变他的认知，最后主动提出帮他分析朋友的问题——这等于在说"你看，我跟那些不靠谱的人不一样。"',
+    feedbackWrong: [
+      '你说"但是"的那一刻，前面的话就等于放屁了。客户听到的不是你认同他，而是你要反驳他了。而且你说完"有道理"立刻"但是"，他心里想的是"你装什么装，就是想辩解"。任何"但是"前面的话都可以直接删掉。',
+      '你在挑战他的认知。"你被误导了"——没有人喜欢被人说错了。尤其是他朋友的真实经历给他种下了信念，你一句话就想推翻？你越是直接否定，他越坚持原来的看法。',
+    ],
+    keyPoint: '绝不说"但是"——用"同时""另外""除此之外"。先认同感受（共情），再给信息（事实、数据），最后展示你的独特价值。人对了，产品才对。'
+  },
+
+  {
+    id: 15,
+    title: '语言陷阱："你懂我意思吗"',
+    customerType: '通用',
+    difficulty: '简单',
+    context: '你正在给客户解释一个条款，想确认他理解了。',
+    customerLine: '嗯。',
+    options: [
+      { text: '"……这块我说明白了吗？"', isCorrect: true },
+      { text: '"……你懂我意思了吗？"', isCorrect: false },
+      { text: '"……这块你能理解吧？"', isCorrect: false },
+    ],
+    feedbackCorrect: '一字之差，天壤之别。"我说明白了吗"——你在质疑自己，客户会觉得你谦逊、为他着想。他大概率会回答"明白了"。',
+    feedbackWrong: [
+      '"你懂我意思了吗"——潜台词是什么？"你刚才没听懂是吧？你不够聪明是吧？"客户心里会想"你他妈的教我做事？"他会本能地说"懂了"然后内心关上交流的门。',
+      '"你能理解吧？"——这也带有施压感。"能理解吧"隐含了"你应该能理解"的期待，客户会感到被审视。永远只质疑自己，不要质疑客户。',
+    ],
+    keyPoint: '永远问"我说明白了吗"，而不是"你懂了吗"。前者质疑自己，后者质疑客户。'
+  },
+
+  {
+    id: 16,
+    title: '主动说缺点：反直觉的信任',
+    customerType: '通用',
+    difficulty: '中等',
+    context: '客户对方案表示满意，但你还没有主动提产品的缺点。你想做最后一次信任加固。',
+    customerLine: '好的，这个方案我挺满意的，要不就定这个吧？',
+    options: [
+      { text: '"太好了张哥。不过在你做决定之前，我先把这个产品不太好的地方跟你说清楚——它前几年的现金价值很低，如果你短期内要用钱退保，会有比较大的损失。另外缴费周期只有10年和20年两个选择，灵活性不如一些竞品。你能接受这两点，我们再往下走。"', isCorrect: true },
+      { text: '"好的张哥，那我来帮你走流程。"', isCorrect: false },
+      { text: '"张哥，你要不要再看看这个产品的附加险？虽然要加点钱，但保障更全面——"', isCorrect: false },
+    ],
+    feedbackCorrect: '高手之所以是高手，就是他在别人只想着"快点成交"的时候，主动说缺点。你在成交前主动暴露产品的短处，会让客户对你的信任度直接翻倍。他会觉得"这人不光想卖东西给我，是真的为我考虑"。这是一个长线打法——他以后会给你转介绍。',
+    feedbackWrong: [
+      '你错失了一个建立终极信任的机会。他以后如果有朋友问"那个卖保险的怎么样"——他只会说"还行，买了他的产品"。但如果你主动说了缺点，他会说"那个人很靠谱，他把他产品不好的地方都跟我说了"。主动暴露缺点带来的信任红利是巨大的。',
+      '又在画蛇添足！都已经准备成交了你还推附加险，客户会觉得你贪心。先成交，后面再提加保。而且你没说产品的缺点，未来如果他自己发现现金价值低的问题，他会觉得你隐瞒了。',
+    ],
+    keyPoint: '成交前主动说一两个产品的缺点。短期看可能冒险，长期看这是建立极致信任的最好方式。客户以后会把你推荐给所有人。'
+  },
+
+  {
+    id: 17,
+    title: '竞争应对：客户说有人在比价',
+    customerType: '通用',
+    difficulty: '困难',
+    context: '客户张哥告诉你，他还有另一个代理人在联系他，已经出了一份方案。',
+    customerLine: '我还有一个朋友在做保险，他也给我出了个方案。我对比了一下，他的好像便宜一些。',
+    options: [
+      { text: '"张哥，货比三家是对的，我支持你认真对比。不同公司的产品确实各有优势，我没法说我的就是最好的。但我可以保证一点——你在我这买，我亲自帮你服务、帮你理赔、随叫随到。买保险买的不是条款，买的是出事的时候有人帮你。你觉得我这个承诺值不值这个差价？"', isCorrect: true },
+      { text: '"他的便宜肯定有猫腻，要么是保障不全，要么是小公司理赔不靠谱。我建议你还是买我们公司的——"', isCritical: true, text: '攻击竞品是最低级的做法。客户会觉得你没格局。而且如果他那个朋友真的是大公司的，你去查一下发现他说的不对——你的信用就破产了。永远不要攻击同行。', isCorrect: false },
+      { text: '"这样吧张哥，你把他的方案给我看看，我来帮你分析一下哪里不一样。"', isCorrect: false },
+    ],
+    feedbackCorrect: '完美！你没有攻击对手（格局立刻显示出来了），而是把焦点拉回到你自己的核心价值——服务。最后那句"值不值这个差价"把选择权交给他自己来判断，而不是你帮他做决定。你去分析别人的方案，等于在给别人做免费咨询。',
+    feedbackWrong: [
+      '你犯了两个大忌：第一，攻击竞争对手会让客户觉得你心胸狭窄；第二，你说别人"有猫腻""小公司"——万一客户回去一查发现那是上市的保险集团子公司，你怎么收场？你在他心里就变成了一个为了成交不择手段的人。',
+      '你把自己变成了一个比价工具！他拿着别人的方案来找你，你说我帮你分析——然后你花了时间精力，他说"好的谢谢，那我买他的了"。不要主动去分析竞品方案，而是把你的独特价值摆在台面上让他自己选。',
+    ],
+    keyPoint: '面对竞争，永远不攻击同行。把焦点拉回你的服务价值。"我不能说我的最好，但我能保证你出事了我帮你搞定。"用服务差异化，不用产品比价。'
+  },
+
+  {
+    id: 18,
+    title: '识别假客户：白嫖方案',
+    customerType: '通用',
+    difficulty: '中等',
+    context: '一个微信上刚加好友的人，你还不了解他的情况。他发了第一条消息——',
+    customerLine: '你好，我想了解一下重疾险。你能不能先出一个方案给我看看？30岁男性，50万保额。',
+    options: [
+      { text: '"好的没问题。不过出方案之前我需要先了解一下你的基本情况，不然随便出一个方案是不负责任的。方便的话给我半小时电话，我了解下你的职业、家庭状况、已有保障和预算，这样我出的方案才是真正适合你的。你看今天下午还是晚上方便？"', isCorrect: true },
+      { text: '"好的，我马上帮你出一个方案，明天发给你。"', isCorrect: false },
+      { text: '"你之前买过保险吗？你这个年龄买重疾很划算，我给你推荐几个产品——"', isCorrect: false },
+    ],
+    feedbackCorrect: '自我保护做得很好！你没有直接出方案（那大概率是白嫖党的套路），而是先要求做需求分析。真正想买的客户会配合你了解情况，白嫖党看到你要电话聊就会消失。你省了无效劳动的时间。',
+    feedbackWrong: [
+      '你这是在做慈善——白白送方案。如果他是个比价党，你的方案会被拿去跟别人对比，然后你连他长什么样都不知道。保护好自己的劳动成果，需求分析前置是反白嫖的第一道防线。',
+      '你跳过了需求分析，直接聊产品。客户要的是"帮我解决问题"而不是"给我推荐产品"。不先了解他的情况，你推荐的产品很可能不对症。既浪费了你的时间，也拉低了你的专业形象。',
+    ],
+    keyPoint: '反白嫖第一原则：不出方案先做需求分析。"出方案前我需要先了解你的情况，不然随便出的方案是不负责任的。"真正想买的客户会配合，白嫖党会消失。'
+  },
+
+  {
+    id: 19,
+    title: '汉隆剃刀：客户沉默了',
+    customerType: '通用',
+    difficulty: '中等',
+    context: '你问了一个深度问题后，客户陷入了沉默。3秒钟过去了，5秒钟过去了……',
+    customerLine: '……（沉默）',
+    options: [
+      { text: '保持沉默，安静地等待客户思考完，给他足够的时间组织语言。', isCorrect: true },
+      { text: '"张哥？我刚才的问题是不是不太好回答？要不我换一个角度说？"', isCorrect: false },
+      { text: '"这样吧张哥，我先说说我的看法。其实我是这么想的——"', isCorrect: false },
+    ],
+    feedbackCorrect: '沉默是黄金！你问了一个触及内心的问题后，客户需要时间思考、消化、组织语言。你给他时间，他会在心里认真对待这个问题。等他说出来的话，才是真正打动人心的。',
+    feedbackWrong: [
+      '你打破了沉默，但代价是什么？你打断了他的思考过程，让他从"认真想问题"的状态退回到了"应付你的提问"。本来他可能说出一个真实的顾虑或者一个深层的需求——但你没有给他机会。',
+      '你这是最怕冷场的人经常犯的错。客户还没回答，你自己就开始说话。那你问那个问题干嘛？自问自答？问一个深度问题后，一定要给对方留出思考的时间。如果冷场让你不自在——忍着。',
+    ],
+    keyPoint: '问完深度问题后，闭嘴。等客户回答。沉默可能持续5秒、10秒甚至更久——这是正常的。不要自己打破沉默。你问问题、他回答——这才是对的节奏。'
+  },
+
+  {
+    id: 20,
+    title: '成交后的信任加固',
+    customerType: '通用',
+    difficulty: '简单',
+    context: '客户刚刚签完单，支付了首期保费。你们还在现场，合同还没有送达。',
+    customerLine: '好的，钱已经付了。那就这样吧？',
+    options: [
+      { text: '"张哥，感谢你的信任！合同大概3-5个工作日寄到我这里，到了我当面给你送过去，一条一条解释给你听。另外我想提前跟你说一件事——如果你回去之后觉得哪里不明白、或者觉得当时冲动了，这个合同15天内退保是全额退款的。买保险不是买白菜，一定要买得明明白白。"', isCorrect: true },
+      { text: '"好的张哥，感谢支持！合同寄到后我通知你来取。回去后有不明白的可以问我。"', isCorrect: false },
+      { text: '"张哥，感谢你的信任！对了，你身边有没有朋友也需要了解保障的？可以帮我介绍一下。"', isCorrect: false },
+    ],
+    feedbackCorrect: '又一个反直觉的高手操作！刚签完单你就告诉客户"可以全额退款"——大部分销售不敢这么说。但恰恰是这种坦诚让客户彻底放心。他反而不会退。而且你说要"当面一条条解释"——这个动作会让客户觉得你特别靠谱。',
+    feedbackWrong: [
+      '你错过了两个关键动作：第一，你说"通知你来取"——被动交付。专业的做法是你主动送过去并当面解释，这是建立信任的高光时刻。第二，你没有给退路。客户回去后可能冷静下来觉得冲动了，但你没说可以退，他可能会直接断缴——反而糟糕。',
+      '你刚收了钱就要转介绍？太快了。客户现在还在"我是不是买对了"的自我怀疑期，你马上要转介绍，他会觉得你的目的就是拉人头。转介绍的铺垫要做，但不是现在。先把服务做好，让他满意了再说。',
+    ],
+    keyPoint: '签单后三件事：1）感谢+服务承诺 2）主动给退路（"XX天内可全额退款"）3）承诺当面送达解释。给退路反而降低退保率，因为客户觉得你靠谱。转介绍不要当场要，先种下种子。'
+  },
+
+  {
+    id: 21,
+    title: '理赔服务：信任的高光时刻',
+    customerType: '通用',
+    difficulty: '中等',
+    context: '你的老客户张哥出险了，他老婆联系你说他确诊了甲状腺癌。现在正在医院。',
+    customerLine: '喂，是X经理吗？我是张总的太太。老张查出来甲状腺癌，现在在医院。他那个保险能赔吗？我好慌。',
+    options: [
+      { text: '"嫂子你先别慌！你在哪家医院？我马上过来。张哥的保险在保障范围内，理赔的资料我来帮你们准备。你现在的任务是照顾好张哥，剩下的事交给我。"', isCorrect: true },
+      { text: '"嫂子你别急。张哥买的重疾险里包含甲状腺癌的，应该可以赔。你先把诊断证明和住院资料收好，出院后找我办理赔。"', isCorrect: false },
+      { text: '"啊？甲状腺癌啊？我查一下条款看保不保这个，你等一下——"', isCorrect: false },
+    ],
+    feedbackCorrect: '这才是经纪人最大的价值！你第一时间赶到现场，给了对方最强的安全感——"剩下的事交给我"。你说"在保障范围内"（提前确认过），让她放心。你没有说"肯定能赔"（你守住了承诺的底线），但你承诺了行动。理赔服务做好，这个客户和他身边至少5个人以后都跟定你了。',
+    feedbackWrong: [
+      '你的态度太平淡了。她现在最需要的是有人给她安全感——"我应该怎么办""能赔吗"。你说"收好资料，出院来找我"——她正在医院，六神无主，你说这些等于没帮上忙。这个时候你在现场出现，比100句安慰都有用。',
+      '最差的回答！她打电话给你，是因为你是她最信任的人。你说"我查一下"——她会觉得你也不确定，她更慌了。你这个反应等于在说"我也不确定你的保单有没有用"。作为她的代理人，你至少应该知道她买的是什么保障。',
+    ],
+    keyPoint: '客户理赔时是最脆弱的时候。你的第一反应是"我马上到"，剩下的话当面说。"交给我"这三个字，比一万句安慰都有力量。一个理赔做得好，能带来至少5个转介绍。'
+  },
+
+  {
+    id: 22,
+    title: '竞争应对：客户已经买了竞品',
+    customerType: '通用',
+    difficulty: '困难',
+    context: '你跟了一个月的客户老李，今天他告诉你他已经买了别家的产品。你之前的付出似乎打了水漂。',
+    customerLine: 'X经理，不好意思啊，我最后还是买了XX公司的产品。他给我的价格便宜一些，而且离我家近。',
+    options: [
+      { text: '"没关系李哥，买到了保障就好，这个是最重要的。祝保单顺利！对了，你方便的话把保单发给我看一眼？我帮你免费过一遍条款，看看有没有什么需要注意的地方。就当交个朋友——以后有任何保单的问题，随时可以问我。"', isCorrect: true },
+      { text: '"啊？你买啦？那个产品我知道的，其实有些条款不如我们公司的好。你方便的话我帮你对比一下？"', isCorrect: false },
+      { text: '"好吧，那祝你好运。"（其实心里很不爽）', isCorrect: false },
+    ],
+    feedbackCorrect: '格局打开！你没有生气、没有酸、没有攻击对手。你反而说"买到了就好"——让他觉得你是真心为他高兴。你主动提出帮他免费看保单——这是一个绝招。如果他的保单有问题，那是你的机会；如果没问题，他也欠你一个人情。保持联系，他下一单可能就是你。',
+    feedbackWrong: [
+      '客户已经买了，你再说对手不好，他只会觉得自己选错了——但人类的本能反应是维护自己的决定。他会找理由证明自己选对了，然后彻底跟你切断联系。输了就输了，大度一点，为以后留个口子。',
+      '你显得很小气。他告诉你这个事可能也有点不好意思，你一个"好吧，祝你好运"让他觉得你是在赌气。以后他不可能再联系你，也不会给你转介绍。即使他新买的保单有问题，他也不会回头找你。',
+    ],
+    keyPoint: '客户买了竞品——不要攻击、不要酸、不要消失。大方祝福+主动提供免费服务=为自己留一个后门。这个行业长远看，你的人品比一单生意重要一百倍。'
+  },
+
+  {
+    id: 23,
+    title: '跟进节奏：不要逼太紧',
+    customerType: '通用',
+    difficulty: '简单',
+    context: '你有一个意向客户，聊了两次感觉不错，但你发现他约见的频率变低了。你上周约他，他说这周再聊。你这周三发微信问他，他到周五还没回。',
+    customerLine: '（已读，未回复）',
+    options: [
+      { text: '过两天再发一条轻松的微信："张哥，最近忙啥呢？没事，就是想跟你说一声我这周在公司，你什么时候方便随时喊我。周末愉快！" 不给他压力，保持存在感。', isCorrect: true },
+      { text: '打电话过去直接问："张哥，方案你考虑得怎么样了？我们那个产品月底有优惠，要抓紧时间。"', isCorrect: false },
+      { text: '发微信质问："张哥，我上周给你发的消息你看到了吗？你是不是在别人那里买了？"', isCorrect: false },
+    ],
+    feedbackCorrect: '节奏控制得很好！客户不回信息，有很多可能——真的忙、在考虑、还没想好、或者还没到那个时机。你逼得太紧反而会把他推走。你发了一条轻松的信息，没有提方案、没有提成交——只是保持存在感。等他准备好了，他会主动找你。',
+    feedbackWrong: [
+      '你逼得太紧了！他还没回上一条，你就要"抓紧时间"？在他看来你在催单，他会觉得有压力。如果你逼急了，他可能直接告诉你"我不买了"——只是因为他烦了。给客户空间，让他自己走到成交。',
+      '质问式的语气是跟进中的大忌。你跟他只是商业关系，你没有权利质问他。你这么一问，他可能会觉得你这个人太功利了，然后彻底不回你。而且如果他已经买了别人的，你这么一问，他更不会告诉你了。',
+    ],
+    keyPoint: '客户不回信息时，90%的情况不是针对你，而是他还没准备好。保持温和的存在感就好，不要逼、不要质问。每3-5天发一条轻松的信息，让他知道你在那里但不给他压力。'
+  },
+
+  {
+    id: 24,
+    title: '转介绍请求：时机和话术',
+    customerType: '通用',
+    difficulty: '中等',
+    context: '你的老客户张哥买了你的方案已经三个月了，刚才他发微信说"上次那个重疾险的条款我看了一下，解释得很清楚，谢谢你啊"。他对你的服务很满意。',
+    customerLine: '上次那个重疾险的条款你看得真仔细，我老婆也说你这个服务挺好的，谢谢你啊。',
+    options: [
+      { text: '"谢谢张哥，能帮到你我很高兴！对了张哥——你身边有没有跟你的情况差不多的朋友，可能也需要了解一下保障的？比如也在创业或者做企业的？如果不麻烦的话，帮我介绍一下？我一定像服务你一样服务他们。"', isCorrect: true },
+      { text: '"不客气，这是我的工作。张哥，你方便的话帮我推荐一下客户呗？"', isCorrect: false },
+      { text: '"谢谢张哥！对了，你的保单下个月要续费了，你记得存钱哈。"', isCorrect: false },
+    ],
+    feedbackCorrect: '时机和话术都对！你在他最满意的时候要转介绍，而且用了精准筛选——"跟你情况差不多的朋友""做企业的"——不是让他帮你广撒网，而是帮他精准推荐。你说"一定像服务你一样服务他们"——这个承诺让他放心，他不会担心朋友被不靠谱的人服务。',
+    feedbackWrong: [
+      '话术太随意了。"帮我推荐一下客户呗"——听起来像在求他帮忙。你要让他觉得你是在帮他朋友，不是在利用他。换一个说法——"如果身边有朋友也需要保障的话，我可以像服务你一样服务他们"——效果完全不同。',
+      '你在最应该做转介绍的时候提了续费！续费提醒当然要做，但不是在这个时刻。他刚夸了你，你最好的回应是感谢+转介绍铺垫。续费还有一个时间，先把转介绍的种子种下去。',
+    ],
+    keyPoint: '转介绍的最佳时机是客户最满意的时候（刚成交、刚被表扬、刚理赔完）。用精准筛选的话术——"跟你情况差不多的朋友"——而不是广撒网。承诺"一样服务他们"消除他的顾虑。'
+  },
+];
+
+// ================================================================
+// SHUFFLE & STATE
+// ================================================================
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let scenes = [];
+let currentIdx = 0;
+let correctCount = 0;
+let streak = 0;
+let bestStreak = 0;
+let results = [];
+let answered = false;
+
+// ================================================================
+// DOM refs
+// ================================================================
+const app = document.getElementById('app');
+const doneCount = document.getElementById('doneCount');
+const totalCount = document.getElementById('totalCount');
+const correctSpan = document.getElementById('correctCount');
+const accuracyDisplay = document.getElementById('accuracyDisplay');
+const streakSpan = document.getElementById('streak');
+
+// ================================================================
+// RENDER
+// ================================================================
+
+function renderStats() {
+  const done = results.length;
+  const total = scenes.length;
+  doneCount.textContent = done;
+  totalCount.textContent = total;
+  correctSpan.textContent = correctCount;
+  accuracyDisplay.textContent = done === 0 ? '--' : Math.round((correctCount / done) * 100) + '%';
+  streakSpan.textContent = streak;
+}
+
+function renderScene() {
+  if (currentIdx >= scenes.length) {
+    renderResults();
+    return;
+  }
+
+  const scene = scenes[currentIdx];
+  const done = results.length;
+  const total = scenes.length;
+  const pct = (done / total) * 100;
+
+  const typeTags = {
+    '小年轻': 'tag-young',
+    '新婚夫妻': 'tag-married',
+    '中年支柱': 'tag-mid',
+    '财富传承': 'tag-wealth',
+    '通用': 'tag-common',
+  };
+
+  const diffBadges = {
+    '简单': 'badge-easy',
+    '中等': 'badge-medium',
+    '困难': 'badge-hard',
+  };
+
+  let html = `
+    <div class="progress-bar"><div class="fill" style="width:${pct}%"></div></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="scene-num">${scene.id}</span>
+        <span class="tag ${typeTags[scene.customerType] || 'tag-common'}">${scene.customerType}</span>
+        <span class="badge ${diffBadges[scene.difficulty] || 'badge-easy'}">${scene.difficulty}</span>
+      </div>
+      <div class="context">${scene.context}</div>
+      <div class="customer-line">${scene.customerLine}</div>
+      <div class="options" id="optionsContainer">
+  `;
+
+  // Shuffle options for display but keep correct index
+  const optLabels = ['A', 'B', 'C'];
+  scene.options.forEach((opt, i) => {
+    const label = optLabels[i];
+    html += `<button class="option" data-idx="${i}" onclick="selectOption(${i})">
+      <span class="opt-label">${label}.</span> ${opt.text}
+    </button>`;
+  });
+
+  html += `
+      </div>
+      <div id="feedbackArea"></div>
+      <button class="btn-next" id="nextBtn" onclick="nextScene()" disabled>下一题 →</button>
+    </div>
+  `;
+
+  app.innerHTML = html;
+  answered = false;
+  renderStats();
+}
+
+function selectOption(idx) {
+  if (answered) return;
+  answered = true;
+
+  const scene = scenes[currentIdx];
+  const selected = scene.options[idx];
+  const btns = document.querySelectorAll('.option');
+
+  btns.forEach((btn, i) => {
+    btn.classList.add('disabled');
+    const opt = scene.options[i];
+    if (opt.isCorrect) {
+      btn.classList.add('correct');
+    } else if (i === idx && !opt.isCorrect) {
+      btn.classList.add('wrong');
+    } else {
+      // But not wrong
+      btn.classList.add('reveal');
+    }
+  });
+
+  // Feedback
+  const area = document.getElementById('feedbackArea');
+  if (selected.isCorrect) {
+    correctCount++;
+    streak++;
+    if (streak > bestStreak) bestStreak = streak;
+    area.innerHTML = `
+      <div class="feedback correct">
+        <div class="fb-title">✅ 你的选择是正确的</div>
+        ${scene.feedbackCorrect}
+        <div class="key-point">${scene.keyPoint}</div>
+      </div>
+    `;
+  } else {
+    streak = 0;
+    // Find the wrong index for the selected option
+    const wrongIdx = scene.options.findIndex(o => o === selected && !o.isCorrect);
+    const fb = scene.feedbackWrong[wrongIdx] || scene.feedbackWrong[0];
+    area.innerHTML = `
+      <div class="feedback wrong">
+        <div class="fb-title">❌ 这个选择需要改进</div>
+        ${fb}
+        <div class="key-point">${scene.keyPoint}</div>
+      </div>
+    `;
+  }
+
+  // Record
+  results.push({
+    id: scene.id,
+    title: scene.title,
+    correct: selected.isCorrect,
+    selectedIdx: idx,
+  });
+
+  document.getElementById('nextBtn').disabled = false;
+  renderStats();
+}
+
+function nextScene() {
+  currentIdx++;
+  if (currentIdx >= scenes.length) {
+    renderResults();
+  } else {
+    renderScene();
+  }
+}
+
+function renderResults() {
+  const total = scenes.length;
+  const pct = total === 0 ? 0 : Math.round((correctCount / total) * 100);
+  let grade, gradeClass;
+  if (pct >= 90) { grade = '🏆 顶级销冠水平！'; gradeClass = 'excellent'; }
+  else if (pct >= 75) { grade = '👍 优秀，再接再厉！'; gradeClass = 'good'; }
+  else if (pct >= 60) { grade = '📈 良好，继续提升！'; gradeClass = 'average'; }
+  else { grade = '💪 加油，多练习会更好！'; gradeClass = 'poor'; }
+
+  // Breakdown by customer type
+  const byType = {};
+  scenes.forEach((s, i) => {
+    const r = results[i];
+    if (!r) return;
+    if (!byType[s.customerType]) byType[s.customerType] = { total: 0, correct: 0 };
+    byType[s.customerType].total++;
+    if (r.correct) byType[s.customerType].correct++;
+  });
+
+  let breakdownHtml = '';
+  for (const [type, data] of Object.entries(byType)) {
+    const typePct = Math.round((data.correct / data.total) * 100);
+    breakdownHtml += `<div class="result-item"><span class="ri-status">${data.correct === data.total ? '✅' : '🔄'}</span><span class="ri-title">${type}：${data.correct}/${data.total}（${typePct}%）</span></div>`;
+  }
+
+  app.innerHTML = `
+    <div class="progress-bar"><div class="fill" style="width:100%"></div></div>
+    <div class="card results">
+      <div class="score-label">通关完成！你的总得分</div>
+      <div class="big-score">${correctCount}/${total}</div>
+      <div class="grade ${gradeClass}">${grade}</div>
+      <div class="details">
+        <div class="detail-card">
+          <span class="num">${pct}%</span>
+          <span class="lbl">正确率</span>
+        </div>
+        <div class="detail-card">
+          <span class="num">${bestStreak}</span>
+          <span class="lbl">最长连胜</span>
+        </div>
+        <div class="detail-card">
+          <span class="num">${scenes.filter(s => s.difficulty === '困难').length > 0 ? '🏆' : '📚'}</span>
+          <span class="lbl">${scenes.filter(s => s.difficulty === '困难').length}道困难题</span>
+        </div>
+      </div>
+      <div class="result-breakdown">
+        <h3>📊 分类型表现</h3>
+        ${breakdownHtml}
+      </div>
+      <button class="btn-restart" onclick="startGame()">🔄 再来一轮</button>
+    </div>
+  `;
+  renderStats();
+}
+
+// ================================================================
+// START
+// ================================================================
+
+function startGame() {
+  scenes = shuffle(SCENES);
+  currentIdx = 0;
+  correctCount = 0;
+  streak = 0;
+  bestStreak = 0;
+  results = [];
+  answered = false;
+
+  totalCount.textContent = scenes.length;
+  renderScene();
+}
+
+// Boot
+startGame();
+</script>
+</body>
+</html>

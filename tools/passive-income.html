@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>被动收入汇总表 - 东哥养老金工具箱</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<nav class="tool-nav">
+  <a class="logo" href="../index.html">东哥<span>工具箱</span></a>
+  <a class="back" href="../index.html">← 返回</a>
+</nav>
+<div class="tool-container narrow">
+  <div class="page-title">被动收入汇总表</div>
+  <p class="page-sub">看看你离"被动收入覆盖生活"还有多远</p>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f5f5f7;">
+      <span>📊</span><span style="flex:1;font-size:14px;font-weight:600;">基金分红/定投收益</span>
+      <input type="number" id="s1" value="0" step="500" style="width:100px;text-align:right;">
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f5f5f7;">
+      <span>🏠</span><span style="flex:1;font-size:14px;font-weight:600;">房租收入</span>
+      <input type="number" id="s2" value="0" step="500" style="width:100px;text-align:right;">
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f5f5f7;">
+      <span>📈</span><span style="flex:1;font-size:14px;font-weight:600;">REITs 分红</span>
+      <input type="number" id="s3" value="0" step="500" style="width:100px;text-align:right;">
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f5f5f7;">
+      <span>🍃</span><span style="flex:1;font-size:14px;font-weight:600;">小生意/副业收入</span>
+      <input type="number" id="s4" value="0" step="500" style="width:100px;text-align:right;">
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;">
+      <span>💰</span><span style="flex:1;font-size:14px;font-weight:600;">其他被动收入</span>
+      <input type="number" id="s5" value="0" step="500" style="width:100px;text-align:right;">
+    </div>
+    <div class="mt">
+      <label>每月必要生活开支（元）</label>
+      <input type="number" id="monthlyExpense" value="8000">
+    </div>
+    <button class="btn" onclick="calc()">汇总计算</button>
+  </div>
+  <div class="card" id="resultCard" style="display:none;">
+    <div class="result-box">
+      <div class="result-label">每月被动收入合计</div>
+      <div class="result-num" id="totalIncome">0</div>
+    </div>
+    <div class="result-grid" style="grid-template-columns:1fr 1fr 1fr;">
+      <div class="result-item"><div class="v" id="rYearly">0</div><div class="l">年被动收入</div></div>
+      <div class="result-item"><div class="v" id="rCoverage">0</div><div class="l">覆盖开支</div></div>
+      <div class="result-item"><div class="v" id="rGap">0</div><div class="l">差额</div></div>
+    </div>
+    <div id="msg" style="margin-top:16px;padding:14px;border-radius:10px;text-align:center;font-weight:600;font-size:14px;"></div>
+  </div>
+</div>
+<script>
+function calc(){
+  const s=[1,2,3,4,5].map(i=>parseFloat(document.getElementById('s'+i).value)||0);
+  const total=s.reduce((a,b)=>a+b,0);
+  const expense=parseFloat(document.getElementById('monthlyExpense').value)||8000;
+  const cov=expense>0?total/expense*100:0;
+  const gap=total-expense;
+  document.getElementById('totalIncome').textContent=total.toLocaleString();
+  document.getElementById('rYearly').textContent=(total*12).toLocaleString();
+  document.getElementById('rCoverage').textContent=Math.min(cov,100).toFixed(0)+'%';
+  document.getElementById('rGap').textContent=(gap>=0?'+':'')+gap.toLocaleString();
+  const msg=document.getElementById('msg');
+  if(cov>=100){ msg.style.background='#e8f8ee'; msg.style.color='#34c759'; msg.textContent='🎉 被动收入已覆盖全部生活开支！你自由了！'; }
+  else if(cov>=50){ msg.style.background='#e8f0fe'; msg.style.color='#0071e3'; msg.textContent='👍 已覆盖 '+cov.toFixed(0)+'%，继续加油！目标：被动收入 ≥ 月开支'; }
+  else{ msg.style.background='#fde8e8'; msg.style.color='#e34'; msg.textContent='💪 还需要努力，当前覆盖 '+cov.toFixed(0)+'%。先从小生意或定投开始。'; }
+  document.getElementById('resultCard').style.display='block';
+  document.getElementById('resultCard').scrollIntoView({behavior:'smooth',block:'center'});
+}
+calc();
+</script>
+</body>
+</html>

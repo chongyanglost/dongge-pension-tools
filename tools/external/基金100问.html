@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基金基础知识100问</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --page-cream:#F7F3ED;
+  --page-edge:#E8E0D4;
+  --text-main:#3A3530;
+  --text-muted:#7A7368;
+  --accent:#B8976A;
+  --accent-light:#D4C4A8;
+  --accent-pale:#EDE6D8;
+  --cover-bg:#3A3530;
+  --cover-gold:#D4C4A8;
+  --spine:#2C2822;
+}
+
+body{
+  background:var(--page-edge);
+  font-family:'Noto Serif SC',serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.book-container{
+  position:relative;
+  width:100%;
+  max-width:820px;
+  height:580px;
+  perspective:1800px;
+}
+
+/* Book spine */
+.book-container::before{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:0;
+  width:24px;
+  height:100%;
+  background:var(--spine);
+  transform:translateX(-50%);
+  border-radius:3px;
+  z-index:10;
+  box-shadow:2px 0 12px rgba(0,0,0,0.2);
+}
+
+.book-page{
+  position:absolute;
+  width:50%;
+  height:100%;
+  top:0;
+  background:var(--page-cream);
+  padding:40px 36px;
+  overflow:hidden;
+  transition:box-shadow 0.4s;
+}
+
+.book-page.left{
+  left:0;
+  border-radius:4px 0 0 4px;
+  padding-right:28px;
+  box-shadow:inset -8px 0 20px rgba(0,0,0,0.06);
+}
+
+.book-page.right{
+  left:50%;
+  border-radius:0 4px 4px 0;
+  padding-left:28px;
+  box-shadow:inset 8px 0 20px rgba(0,0,0,0.06);
+}
+
+/* Only show left page for odd spreads */
+.book-page.left .page-body,
+.book-page.right .page-body {
+  height:100%;
+  display:flex;
+  flex-direction:column;
+}
+
+.page-body{opacity:0;transition:opacity 0.5s;}
+.page-body.active{opacity:1;}
+
+/* Scrollable content area */
+.page-scroll{
+  flex:1;
+  overflow-y:auto;
+  padding-right:4px;
+}
+.page-scroll::-webkit-scrollbar{width:4px;}
+.page-scroll::-webkit-scrollbar-thumb{background:var(--accent-light);border-radius:2px;}
+.page-scroll::-webkit-scrollbar-track{background:transparent;}
+
+/* Page numbers */
+.page-num{
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  color:var(--text-muted);
+  text-align:center;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:0.5px solid var(--accent-light);
+}
+
+.left .page-num{padding-right:8px;}
+.right .page-num{padding-left:8px;}
+
+/* Section header */
+.section-label{
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color:var(--accent);
+  letter-spacing:2px;
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+
+/* Q&A items */
+.qa-item{
+  margin-bottom:16px;
+  padding-bottom:14px;
+  border-bottom:0.5px solid var(--accent-pale);
+}
+.qa-item:last-child{border-bottom:none;}
+
+.q-num{
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color:var(--accent);
+  font-weight:500;
+  margin-bottom:2px;
+}
+
+.q-text{
+  font-size:13px;
+  font-weight:600;
+  color:var(--text-main);
+  line-height:1.5;
+  margin-bottom:4px;
+}
+
+.a-text{
+  font-size:12.5px;
+  color:var(--text-muted);
+  line-height:1.6;
+}
+
+/* Cover page */
+.cover-page{
+  position:absolute;
+  width:50%;
+  height:100%;
+  top:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  z-index:20;
+  transition:all 0.6s;
+}
+
+.cover-page.left{
+  left:0;
+  background:var(--cover-bg);
+  border-radius:4px 0 0 4px;
+  padding:40px 36px;
+}
+
+.cover-page.right{
+  left:50%;
+  background:var(--cover-bg);
+  border-radius:0 4px 4px 0;
+  padding:40px 36px;
+}
+
+.cover-page.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
+.cover-badge{
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color:var(--cover-gold);
+  letter-spacing:4px;
+  margin-bottom:20px;
+  opacity:0.7;
+}
+
+.cover-title{
+  font-size:24px;
+  font-weight:700;
+  color:var(--cover-gold);
+  line-height:1.3;
+  margin-bottom:8px;
+}
+
+.cover-sub{
+  font-size:14px;
+  color:rgba(212,196,168,0.6);
+  margin-bottom:24px;
+}
+
+.cover-line{
+  width:40px;
+  height:1.5px;
+  background:var(--accent);
+  margin:0 auto 24px;
+}
+
+.cover-desc{
+  font-size:12px;
+  color:rgba(212,196,168,0.5);
+  line-height:1.8;
+  max-width:260px;
+}
+
+.cover-btn{
+  margin-top:28px;
+  padding:10px 28px;
+  background:var(--accent);
+  color:var(--cover-bg);
+  border:none;
+  border-radius:6px;
+  font-size:13px;
+  font-family:'Noto Serif SC',serif;
+  cursor:pointer;
+  transition:background 0.2s;
+}
+.cover-btn:hover{background:var(--cover-gold);}
+
+/* Navigation */
+.nav-bar{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:rgba(58,53,48,0.85);
+  backdrop-filter:blur(8px);
+  padding:10px 20px;
+  border-radius:30px;
+  z-index:100;
+  box-shadow:0 4px 20px rgba(0,0,0,0.2);
+}
+
+.nav-btn{
+  width:36px;height:36px;
+  border-radius:50%;
+  border:none;
+  background:rgba(255,255,255,0.1);
+  color:var(--cover-gold);
+  font-size:16px;
+  cursor:pointer;
+  transition:all 0.2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.nav-btn:hover{background:var(--accent);color:var(--cover-bg);}
+.nav-btn:disabled{opacity:0.3;cursor:default;}
+
+.nav-info{
+  font-family:'DM Mono',monospace;
+  font-size:12px;
+  color:var(--accent-light);
+  min-width:100px;
+  text-align:center;
+}
+
+/* Progress bar */
+.progress-wrap{
+  width:80px;
+  height:3px;
+  background:rgba(255,255,255,0.15);
+  border-radius:99px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  background:var(--accent);
+  border-radius:99px;
+  transition:width 0.3s;
+}
+
+/* Responsive */
+@media(max-width:700px){
+  .book-container{height:480px;}
+  .book-page{padding:24px 20px;}
+  .cover-title{font-size:18px;}
+  .q-text{font-size:12px;}
+  .a-text{font-size:11.5px;}
+  .nav-bar{gap:10px;padding:8px 14px;}
+  .nav-info{font-size:10px;min-width:70px;}
+}
+</style>
+</head>
+<body>
+
+<div class="book-container" id="book">
+
+<!-- Cover -->
+<div class="cover-page left" id="coverLeft">
+<div class="cover-badge">INVESTMENT BASICS</div>
+<div class="cover-line"></div>
+</div>
+<div class="cover-page right" id="coverRight">
+<div class="cover-title">基金基础知识<br>100 问</div>
+<div class="cover-sub">快速扫盲版</div>
+<div class="cover-line"></div>
+<div class="cover-desc">
+从零开始了解基金<br>
+什么是基金 · 怎么买 · 怎么选 · 怎么卖<br>
+涵盖所有你需要知道的基础知识
+</div>
+<button class="cover-btn" onclick="openBook()">翻开这本书</button>
+</div>
+
+<!-- Page Left -->
+<div class="book-page left" id="pageLeft">
+<div class="page-body" id="bodyLeft">
+<div class="page-scroll" id="scrollLeft"></div>
+<div class="page-num" id="numLeft"></div>
+</div>
+</div>
+
+<!-- Page Right -->
+<div class="book-page right" id="pageRight">
+<div class="page-body" id="bodyRight">
+<div class="page-scroll" id="scrollRight"></div>
+<div class="page-num" id="numRight"></div>
+</div>
+</div>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav-bar">
+<button class="nav-btn" id="prevBtn" onclick="prevPage()">‹</button>
+<span class="nav-info" id="navInfo"></span>
+<div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+<button class="nav-btn" id="nextBtn" onclick="nextPage()">›</button>
+</div>
+
+<script>
+const QAS = [{"num": 1, "q": "什么是基金？", "a": "基金就是集合投资——你把钱交给基金公司，基金经理帮你拿去投股票、债券等。赚了一起分，亏了一起扛。", "section": "一、基础概念（1~10）"}, {"num": 2, "q": "基金和股票有什么区别？", "a": "买股票是直接买一家公司；买基金是买一个篮子，里面装了很多股票/债券。基金更分散、风险更低。", "section": "一、基础概念（1~10）"}, {"num": 3, "q": "基金和理财有什么区别？", "a": "银行理财一般是固定收益类，收益低但稳；基金有各种类型，有的保本有的不保本，收益弹性更大。", "section": "一、基础概念（1~10）"}, {"num": 4, "q": "什么是净值？", "a": "基金的&quot;单价&quot;。比如某基金净值1.5元，你花1000元能买约666份。", "section": "一、基础概念（1~10）"}, {"num": 5, "q": "什么是份额？", "a": "你持有基金的数量。净值×份额=你的总资产。", "section": "一、基础概念（1~10）"}, {"num": 6, "q": "什么是申购和赎回？", "a": "申购就是买基金，赎回就是卖基金。T日申购，通常T+1确认份额，T+2才能看到收益。", "section": "一、基础概念（1~10）"}, {"num": 7, "q": "什么是T日、T+1？", "a": "T日就是交易日（周一到周五，节假日除外）。T+1就是下一个交易日。", "section": "一、基础概念（1~10）"}, {"num": 8, "q": "基金有最低投资金额吗？", "a": "大多数基金10元起投，定投甚至可以1元起。", "section": "一、基础概念（1~10）"}, {"num": 9, "q": "基金赚钱了怎么分？", "a": "两种方式：①现金分红（直接打钱到账户）；②红利再投资（把钱变成更多份额）。长期持有建议选红利再投资。", "section": "一、基础概念（1~10）"}, {"num": 10, "q": "基金亏了会变成0吗？", "a": "几乎不会。基金持有一篮子资产，除非所有资产全部归零，否则不会归零。股票型基金最大回撤通常在30%~50%。", "section": "一、基础概念（1~10）"}, {"num": 11, "q": "基金主要分哪几类？", "a": "按投资对象分：货币基金、债券基金、混合基金、股票基金、指数基金、QDII基金等。", "section": "二、基金的类型（11~25）"}, {"num": 12, "q": "货币基金是什么？", "a": "投短期债券、银行存款等，风险极低，收益约1.5%~2.5%。余额宝就是货币基金。", "section": "二、基金的类型（11~25）"}, {"num": 13, "q": "债券基金是什么？", "a": "80%以上资产投债券，收益约3%~5%，波动比货币基金大一点。", "section": "二、基金的类型（11~25）"}, {"num": 14, "q": "股票基金是什么？", "a": "80%以上资产投股票，收益波动大，长期年化约8%~12%。", "section": "二、基金的类型（11~25）"}, {"num": 15, "q": "混合基金是什么？", "a": "股票和债券都投，比例灵活。根据股票比例分为偏股型（股票多）、偏债型（债券多）、平衡型（各一半）。", "section": "二、基金的类型（11~25）"}, {"num": 16, "q": "指数基金是什么？", "a": "跟踪某个指数（如沪深300），买指数就是买一篮子好公司。费用低、不用挑基金经理。巴菲特推荐普通人买指数基金。", "section": "二、基金的类型（11~25）"}, {"num": 17, "q": "QDII基金是什么？", "a": "投资海外市场的基金（美股、港股等），需要人民币购汇，费率高一些。", "section": "二、基金的类型（11~25）"}, {"num": 18, "q": "LOF基金是什么？", "a": "既可以在场内（股票账户）买卖，也可以在场外（支付宝等）申购赎回。两个价格不同时可以套利。", "section": "二、基金的类型（11~25）"}, {"num": 19, "q": "ETF基金是什么？", "a": "交易型开放式指数基金，像股票一样在场内交易，费率最低，跟踪指数最准。", "section": "二、基金的类型（11~25）"}, {"num": 20, "q": "场内基金和场外基金有什么区别？", "a": "场内用股票账户买，像买卖股票一样实时成交；场外用支付宝/天天基金买，按每天一个净值成交。", "section": "二、基金的类型（11~25）"}, {"num": 21, "q": "A类基金和C类基金有什么区别？", "a": "A类有申购费，但没有销售服务费，适合长期持有（&gt;1年）；C类无申购费，但有销售服务费，适合短期持有。", "section": "二、基金的类型（11~25）"}, {"num": 22, "q": "什么是固收+基金？", "a": "大部分资产投债券（固收），小部分投股票/可转债（+），目标收益5%~6%，回撤&lt;3%。", "section": "二、基金的类型（11~25）"}, {"num": 23, "q": "什么是FOF基金？", "a": "基金中的基金——基金经理帮你挑一篮子基金。适合不知道怎么选基金的人。", "section": "二、基金的类型（11~25）"}, {"num": 24, "q": "什么是REITs基金？", "a": "投资房地产项目的基金，每年强制分红大部分收益。适合追求稳定现金流的人。", "section": "二、基金的类型（11~25）"}, {"num": 25, "q": "什么是同业存单基金？", "a": "投银行同业存单，风险极低，收益比货币基金略高，约2%~3%。", "section": "二、基金的类型（11~25）"}, {"num": 26, "q": "在哪买基金？", "a": "天天基金、支付宝、微信理财通、银行APP、券商APP都可以。", "section": "三、怎么买基金（26~35）"}, {"num": 27, "q": "哪个平台买最划算？", "a": "天天基金和支付宝申购费打一折（0.1%~0.15%），银行不打折（1%~1.5%）。", "section": "三、怎么买基金（26~35）"}, {"num": 28, "q": "买基金要开户吗？", "a": "在平台注册就行了。买场内ETF需要证券账户。", "section": "三、怎么买基金（26~35）"}, {"num": 29, "q": "一次买好还是定投好？", "a": "单笔买入适合判断现在是低点；定投适合每月有固定收入、不想择时的人。大多数人适合定投。", "section": "三、怎么买基金（26~35）"}, {"num": 30, "q": "定投是什么？", "a": "每个月固定时间投固定金额，不管市场涨跌。市场跌时买更多份额，涨时买更少份额，长期摊低成本。", "section": "三、怎么买基金（26~35）"}, {"num": 31, "q": "定投选哪天？", "a": "建议发工资后第二天自动扣款，强制执行。", "section": "三、怎么买基金（26~35）"}, {"num": 32, "q": "每月定投多少钱合适？", "a": "月收入的10%~20%。投资是长期的事，别影响生活质量。", "section": "三、怎么买基金（26~35）"}, {"num": 33, "q": "基金定投要投多久？", "a": "至少3年，建议5年以上。时间越长，正收益概率越高。", "section": "三、怎么买基金（26~35）"}, {"num": 34, "q": "什么时候卖？", "a": "①达到目标收益率（如20%~30%）；②需要用钱；③基金本身出了问题（经理换人、风格漂移）。", "section": "三、怎么买基金（26~35）"}, {"num": 35, "q": "卖的时候要注意什么？", "a": "分批卖，不要一次性全卖。涨了卖一点锁定利润，跌了还有仓位继续等反弹。", "section": "三、怎么买基金（26~35）"}, {"num": 36, "q": "买基金要交哪些费用？", "a": "申购费（买的时候交）、赎回费（卖的时候交）、管理费（每年从净值里扣）、托管费、销售服务费（C类才有）。", "section": "四、基金的费用（36~45）"}, {"num": 37, "q": "申购费一般多少？", "a": "不打折1%~1.5%，打一折后0.1%~0.15%。支付宝、天天基金都是一折。", "section": "四、基金的费用（36~45）"}, {"num": 38, "q": "赎回费怎么算？", "a": "持有越久越低。通常持有&lt;7天收1.5%（惩罚性），7~30天收0.5%~0.75%，&gt;1年免费。", "section": "四、基金的费用（36~45）"}, {"num": 39, "q": "管理费是多少？", "a": "货币基金0.15%~0.3%，债券基金0.3%~0.6%，股票基金1%~1.5%，指数基金0.15%~0.5%。", "section": "四、基金的费用（36~45）"}, {"num": 40, "q": "费用对收益影响大吗？", "a": "非常大。假设年化8%，1.5%的管理费相当于吃掉近20%的收益。所以选基金要关注费率。", "section": "四、基金的费用（36~45）"}, {"num": 41, "q": "指数基金为什么费率低？", "a": "因为不需要基金经理主动选股，跟着指数买就行，人工成本低。", "section": "四、基金的费用（36~45）"}, {"num": 42, "q": "申购费和赎回费谁收了？", "a": "申购费归销售渠道（平台），赎回费归基金资产（归全体持有人）。", "section": "四、基金的费用（36~45）"}, {"num": 43, "q": "同一只基金的A类和C类哪个划算？", "a": "持有&gt;1年选A类，&lt;1年选C类。可以算一下：A类申购费0.1%+0管理费 vs C类0申购费+0.3%~0.8%销售服务费/年。", "section": "四、基金的费用（36~45）"}, {"num": 44, "q": "有没有0费用的基金？", "a": "货币基金通常0申购赎回费，但管理费还是有的。", "section": "四、基金的费用（36~45）"}, {"num": 45, "q": "费用哪里能查到？", "a": "基金详情页都有&quot;基金费率&quot;或&quot;交易规则&quot;，买之前一定要看。", "section": "四、基金的费用（36~45）"}, {"num": 46, "q": "选基金看什么？", "a": "五个维度：①基金经理；②历史业绩；③最大回撤；④基金规模；⑤费率。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 47, "q": "基金经理怎么看？", "a": "看从业年限（&gt;5年）、历史业绩（有没有穿越牛熊）、管理基金数量（不要管太多只）。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 48, "q": "历史业绩怎么看？", "a": "看近1年、近3年、近5年排名，都要在同类前1/3。不要只看近1年。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 49, "q": "最大回撤是什么？", "a": "基金历史上从最高点跌到最低点的最大幅度。回撤越小的基金，持有体验越好。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 50, "q": "基金规模多少合适？", "a": "5亿~100亿比较理想。太小有清盘风险（&lt;5000万），太大调仓不灵活（&gt;100亿）。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 51, "q": "什么是夏普比率？", "a": "衡量&quot;每承担一份风险能获得多少收益&quot;。越大越好，一般&gt;1算不错。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 52, "q": "什么是最大回撤修复期？", "a": "从跌下去到涨回来的时间。修复期越短的基金，说明反弹能力强。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 53, "q": "持仓风格漂移是什么？", "a": "说好投科技的结果买了白酒，说好投价值的买了成长。风格漂移的基金经理要警惕。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 54, "q": "基金评级靠谱吗？", "a": "晨星、银河等评级有一定参考价值，但不能只看评级。高评级代表过去好，不代表未来。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 55, "q": "基金分红了是不是好事？", "a": "分红不是额外收益，是从净值里分出来的。相当于左边口袋放到右边口袋。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 56, "q": "基金净值越低越便宜？", "a": "不是。净值高低和&quot;贵不贵&quot;没关系。净值1元的基金和净值2元的基金，涨幅比例是一样的。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 57, "q": "新基金能买吗？", "a": "不建议。新基金没有历史业绩参考、有建仓期、费率还高。买老基金更踏实。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 58, "q": "网红基金能买吗？", "a": "谨慎。网红基金往往是近期涨得特别猛的，追高买入大概率被套。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 59, "q": "基金排名靠前的能买吗？", "a": "去年的冠军基金，今年往往表现一般，这就是&quot;冠军魔咒&quot;。不要只看短期排名。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 60, "q": "什么是晨星评级？", "a": "晨星是一家第三方基金评级机构，五星为最高。可以作为参考，但不能盲信。", "section": "五、怎么看基金好不好（46~60）"}, {"num": 61, "q": "定投一定能赚钱吗？", "a": "不一定。如果基金本身不行，定投只会越投越亏。好基金+长期定投=大概率赚钱。", "section": "六、定投专题（61~70）"}, {"num": 62, "q": "定投要不要止损？", "a": "如果是好基金，越跌越买，摊低成本。如果是差基金，果断止损。", "section": "六、定投专题（61~70）"}, {"num": 63, "q": "定投要不要止盈？", "a": "要。定投不止盈=坐过山车。建议设目标收益率（20%~30%），到了就赎回落袋。", "section": "六、定投专题（61~70）"}, {"num": 64, "q": "下跌时要不要停止定投？", "a": "不要。下跌时定投可以买到更便宜的份额，等反弹时赚更多。", "section": "六、定投专题（61~70）"}, {"num": 65, "q": "上涨时要不要加大定投？", "a": "不建议。越涨越买成本越高，应该在下跌时加大。", "section": "六、定投专题（61~70）"}, {"num": 66, "q": "定投选指数基金还是主动基金？", "a": "指数基金费率低、透明、不用面对基金经理变更的风险。新手建议从指数基金开始。", "section": "六、定投专题（61~70）"}, {"num": 67, "q": "定投选宽基指数还是行业指数？", "a": "宽基指数（沪深300、中证500）更稳，适合大多数人。行业指数波动大，适合有判断的人。", "section": "六、定投专题（61~70）"}, {"num": 68, "q": "定投频率选每周还是每月？", "a": "长期来看差别不大。关键不是频率，而是坚持。建议月投，和发工资同步。", "section": "六、定投专题（61~70）"}, {"num": 69, "q": "定投要投几个基金？", "a": "3~5只够了。太多了管不过来，效果也未必好。", "section": "六、定投专题（61~70）"}, {"num": 70, "q": "定投和一次性买入哪个好？", "a": "大多数情况下定投更好，因为不用择时。如果你判断现在是低点，可以一次性买入+定投继续。", "section": "六、定投专题（61~70）"}, {"num": 71, "q": "基金最大的风险是什么？", "a": "①基金经理离职或能力下降；②市场系统性下跌；③自己拿不住（追涨杀跌）。", "section": "七、基金的风险（71~80）"}, {"num": 72, "q": "基金能亏多少？", "a": "股票型基金历史上最大回撤可达50%~60%（2008年、2015年）。债券基金一般不超过5%。", "section": "七、基金的风险（71~80）"}, {"num": 73, "q": "基金清盘了怎么办？", "a": "基金规模&lt;5000万可能会清盘，清盘时按净值把钱退给你。所以不要买太小的基金。", "section": "七、基金的风险（71~80）"}, {"num": 74, "q": "基金跌了要不要卖？", "a": "先判断是基金的问题还是市场的问题。基金的问题→卖；市场的问题→继续持有或加仓。", "section": "七、基金的风险（71~80）"}, {"num": 75, "q": "基金亏了50%还能回本吗？", "a": "要涨100%才能回本，很难。所以一定要控制回撤，不要亏太多。建议设止损线。", "section": "七、基金的风险（71~80）"}, {"num": 76, "q": "什么是流动性风险？", "a": "需要用钱时正好市场大跌，被迫在低点卖出。所以投资要用闲钱，至少3年不用的钱。", "section": "七、基金的风险（71~80）"}, {"num": 77, "q": "什么是风格切换风险？", "a": "你买的成长风格基金，市场突然偏向价值风格，你的基金就会跑输。分散配置可以缓解。", "section": "七、基金的风险（71~80）"}, {"num": 78, "q": "汇率风险是什么？", "a": "买QDII基金投资海外，人民币升值会吃掉你的收益。反之亦然。", "section": "七、基金的风险（71~80）"}, {"num": 79, "q": "基金公司倒闭了怎么办？", "a": "基金资产是独立托管在银行的，基金公司倒闭不影响你的钱。", "section": "七、基金的风险（71~80）"}, {"num": 80, "q": "最大回撤30%是什么意思？", "a": "如果你买了100万，最多亏到过70万（后来又涨回来了）。不代表一直亏30%。", "section": "七、基金的风险（71~80）"}, {"num": 81, "q": "什么是沪深300？", "a": "沪深交易所市值最大的300家公司，代表A股大盘股的表现。", "section": "八、指数基金专题（81~90）"}, {"num": 82, "q": "什么是中证500？", "a": "A股市值排名第301~800的公司，代表中盘股的表现。", "section": "八、指数基金专题（81~90）"}, {"num": 83, "q": "什么是中证1000？", "a": "A股市值排名第801~1800的公司，代表小盘股的表现。", "section": "八、指数基金专题（81~90）"}, {"num": 84, "q": "什么是创业板指数？", "a": "创业板上市的公司，以科技、成长型公司为主，波动大。", "section": "八、指数基金专题（81~90）"}, {"num": 85, "q": "什么是科创50？", "a": "科创板市值最大的50家公司，以硬科技为主。", "section": "八、指数基金专题（81~90）"}, {"num": 86, "q": "什么是纳斯达克100？", "a": "美股纳斯达克上市的100家最大的非金融公司，以科技巨头为主。", "section": "八、指数基金专题（81~90）"}, {"num": 87, "q": "什么是标普500？", "a": "美国股市500家最具代表性的公司，巴菲特推荐长期持有。", "section": "八、指数基金专题（81~90）"}, {"num": 88, "q": "买指数基金有什么好处？", "a": "①费率低（0.15%~0.5%）；②不用挑基金经理；③透明；④长期上涨（经济在发展）。", "section": "八、指数基金专题（81~90）"}, {"num": 89, "q": "指数基金怎么选？", "a": "看基金规模和跟踪误差。规模越大越好（流动性好），跟踪误差越小越好（复制指数更准）。", "section": "八、指数基金专题（81~90）"}, {"num": 90, "q": "指数基金定投还要止盈吗？", "a": "要。指数也有高估和低估。PE（市盈率）处于历史高位时考虑止盈，低位时加大定投。", "section": "八、指数基金专题（81~90）"}, {"num": 91, "q": "误区：基金越便宜越好？", "a": "净值低不代表便宜。净值1元和2元，涨10%都是一样的收益。", "section": "九、常见误区（91~100）"}, {"num": 92, "q": "误区：分红多的基金好？", "a": "分红是从你净值里分出来的，不是额外收益。有分红的基金不一定更好。", "section": "九、常见误区（91~100）"}, {"num": 93, "q": "误区：买基金就要买冠军基金？", "a": "去年的冠军今年大概率垫底。业绩回归均值是规律。", "section": "九、常见误区（91~100）"}, {"num": 94, "q": "误区：基金必须长期持有不能动？", "a": "长期持有是指不频繁买卖，但如果基金本身出问题了（经理换人、风格漂移），要及时换。", "section": "九、常见误区（91~100）"}, {"num": 95, "q": "误区：定投就是傻傻地投永远不卖？", "a": "定投也要止盈。到目标收益率就卖，落袋为安。", "section": "九、常见误区（91~100）"}, {"num": 96, "q": "误区：基金亏了以后会涨回来？", "a": "不一定。如果是基金本身的问题，可能永远涨不回来。要具体分析。", "section": "九、常见误区（91~100）"}, {"num": 97, "q": "误区：基金规模越大越好？", "a": "不是。规模太大（&gt;100亿）调仓困难，超额收益下降。5亿~100亿最合适。", "section": "九、常见误区（91~100）"}, {"num": 98, "q": "误区：每天看账户涨跌？", "a": "不用。长期投资看的是3年5年的结果，不是每天的变化。天天看只会增加焦虑。", "section": "九、常见误区（91~100）"}, {"num": 99, "q": "误区：等市场好了再买？", "a": "等市场好了，价格已经涨上去了。最好的买入时间是现在开始定投。", "section": "九、常见误区（91~100）"}, {"num": 100, "q": "误区：基金是稳赚不赔的？", "a": "任何投资都有风险。基金不是存款，不保本保息。但长期坚持+分散配置+选好基金，赚钱的概率很高。", "section": "九、常见误区（91~100）"}];
+
+// Paginate: each spread = 2 pages, left + right
+// Calculate items per spread
+const ITEMS_PER_SPREAD = 6; // 3 per page, 6 per spread
+
+const totalSpreads = Math.ceil(QAS.length / ITEMS_PER_SPREAD);
+let currentSpread = 0;
+let bookOpened = false;
+
+function renderSpread(spread) {
+  const start = spread * ITEMS_PER_SPREAD;
+  const end = Math.min(start + ITEMS_PER_SPREAD, QAS.length);
+  const leftItems = QAS.slice(start, Math.min(start + 3, end));
+  const rightItems = QAS.slice(start + 3, end);
+
+  // Render left page
+  const leftHtml = leftItems.map(item => {
+    const sec = item.section.split('（')[0];
+    const secDetail = item.section.match(/（(.+)）/);
+    const sectionLabel = secDetail ? sec + ' | ' + secDetail[1] : item.section;
+    return `<div class="qa-item"><div class="q-num">Q${item.num}</div><div class="q-text">${item.q}</div><div class="a-text">${item.a}</div></div>`;
+  }).join('');
+
+  const rightHtml = rightItems.map(item => {
+    const sec = item.section.split('（')[0];
+    return `<div class="qa-item"><div class="q-num">Q${item.num}</div><div class="q-text">${item.q}</div><div class="a-text">${item.a}</div></div>`;
+  }).join('');
+
+  const sectionTag = leftItems.length > 0 ? `<div class="section-label">${leftItems[0].section}</div>` : '';
+
+  document.getElementById('scrollLeft').innerHTML = sectionTag + leftHtml;
+  document.getElementById('scrollRight').innerHTML = rightHtml.length > 0 ? rightHtml : '<div style="color:var(--text-muted);font-size:12px;text-align:center;padding:40px 0;">—— 本页留白 ——</div>';
+  
+  // Page numbers
+  const isLast = spread >= totalSpreads - 1;
+  const pageNum = spread * 2 + 1;
+  document.getElementById('numLeft').textContent = spread === 0 && !bookOpened ? '' : pageNum.toString();
+  document.getElementById('numRight').textContent = spread === 0 && !bookOpened ? '' : (!isLast ? (pageNum + 1).toString() : '— ' + QAS.length + ' —');
+  
+  // Activate
+  document.getElementById('bodyLeft').classList.add('active');
+  document.getElementById('bodyRight').classList.add('active');
+  
+  // Scroll to top
+  document.getElementById('scrollLeft').scrollTop = 0;
+  document.getElementById('scrollRight').scrollTop = 0;
+
+  // Update nav
+  document.getElementById('navInfo').textContent = bookOpened ? `${spread + 1} / ${totalSpreads}` : '封面';
+  document.getElementById('prevBtn').disabled = spread === 0;
+  document.getElementById('nextBtn').disabled = isLast;
+  const progress = ((spread + 1) / totalSpreads) * 100;
+  document.getElementById('progressFill').style.width = progress + '%';
+}
+
+function openBook() {
+  bookOpened = true;
+  document.getElementById('coverLeft').classList.add('hidden');
+  document.getElementById('coverRight').classList.add('hidden');
+  document.getElementById('bodyLeft').classList.add('active');
+  document.getElementById('bodyRight').classList.add('active');
+  renderSpread(0);
+}
+
+function nextPage() {
+  if (!bookOpened) return;
+  if (currentSpread < totalSpreads - 1) {
+    // Animate: right page flips
+    const right = document.getElementById('pageRight');
+    right.style.transform = 'rotateY(-15deg)';
+    right.style.transformOrigin = 'left center';
+    right.style.transition = 'transform 0.3s';
+    
+    setTimeout(() => {
+      right.style.transform = '';
+      right.style.transition = '';
+      currentSpread++;
+      renderSpread(currentSpread);
+    }, 150);
+  }
+}
+
+function prevPage() {
+  if (!bookOpened) return;
+  if (currentSpread > 0) {
+    document.getElementById('bodyLeft').classList.remove('active');
+    document.getElementById('bodyRight').classList.remove('active');
+    setTimeout(() => {
+      currentSpread--;
+      renderSpread(currentSpread);
+    }, 150);
+  }
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === ' ') { nextPage(); e.preventDefault(); }
+  if (e.key === 'ArrowLeft') { prevPage(); e.preventDefault(); }
+});
+</script>
+</body>
+</html>

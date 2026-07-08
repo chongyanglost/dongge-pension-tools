@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>找到你真正想做的事</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#F8F6F3;--sf:#FFF;--t:#1C1917;--t2:#787068;--tm:#A3968A;--b:#E2DAD2;--be:#EDE8E2;--bf:#F0ECE7;--ok:#5B8C6F;--x:8px;--s:16px;--m:24px;--l:40px;--xl:64px;--d:.3s ease}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--t);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:Georgia,"Noto Serif SC","Source Han Serif SC","STSong",serif;font-weight:700;line-height:1.3;color:var(--t)}
+.eb{font-size:11px;letter-spacing:3px;color:var(--tm);font-weight:400;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:14px 36px;font-size:13px;font-weight:500;letter-spacing:1px;cursor:pointer;border:none;font-family:inherit;transition:background var(--d);background:var(--t);color:#FFF;text-decoration:none}
+.btn:hover{background:#3D352E}
+.btn-o{background:transparent;color:var(--t);border:1px solid var(--b);letter-spacing:0}
+.btn-o:hover{border-color:var(--tm);background:var(--bg)}
+.btn-p{background:var(--t);color:#FFF}
+.btn-sm{padding:8px 16px;font-size:12px;letter-spacing:0}
+.sc{display:none;min-height:100vh;width:100%;animation:fi .4s ease}
+.sc.active{display:flex;flex-direction:column;align-items:center}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.c{width:100%;max-width:600px;margin:0 auto;padding:40px 20px}
+.tc{text-align:center}
+#s0{background:linear-gradient(180deg,var(--bg) 0%,var(--bf) 100%);justify-content:center;text-align:center;padding:60px 20px}
+.ht{font-family:inherit;font-size:clamp(28px,6vw,36px);color:var(--t);margin-bottom:12px;letter-spacing:1px}
+.hs{font-size:14px;color:var(--t2);font-weight:400;margin-bottom:28px;line-height:1.8}
+.stat{font-size:13px;color:var(--tm);font-weight:400;margin-bottom:28px}
+.stat strong{color:#5B4F47;font-weight:600}
+.props{display:flex;flex-direction:column;gap:6px;margin:0 auto 24px;padding:20px 0;border-top:1px solid var(--be);border-bottom:1px solid var(--be);max-width:400px;text-align:left}
+.props .row{display:flex;align-items:center;gap:10px}
+.props .dot{width:4px;height:4px;background:var(--tm);border-radius:50%;flex-shrink:0}
+.props .text{font-size:13px;color:#5B4F47;line-height:1.7}
+.props .text em{font-style:normal;color:var(--tm)}
+.pay-row{display:flex;align-items:center;gap:24px;margin:24px auto 28px;max-width:400px;justify-content:center}
+.pay-left .amount{font-family:Georgia,"Noto Serif SC",serif;font-size:40px;font-weight:700;color:var(--t);line-height:1}
+.pay-left .note{font-size:13px;color:var(--tm);margin-left:8px;font-weight:400}
+.pay-left .tip{font-size:11px;color:#C5BBB2;margin-top:6px}
+.qr-box{width:100px;height:100px;background:var(--bg);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;flex-shrink:0}
+.qr-box .qri{font-size:10px;color:var(--tm);letter-spacing:1px}
+.qr-box .qrs{font-size:8px;color:#C5BBB2}
+.btn-note{font-size:11px;color:#C5BBB2;margin-top:10px}
+.ste{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+@media(max-width:600px){.ste{grid-template-columns:1fr;gap:12px}}
+.sc2{background:var(--sf);padding:20px}
+.sc2 h3{font-size:14px;margin-bottom:6px}
+.sc2 p{font-size:12px;color:var(--t2);line-height:1.7;font-weight:400}
+.sn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;font-weight:600;font-size:12px;margin-bottom:12px}
+.sar{display:flex;align-items:center;justify-content:center;font-size:16px;color:#D5CDC4}
+@media(max-width:600px){.sar{transform:rotate(90deg)}}
+#s-q{justify-content:flex-start;padding:40px 20px}
+.qh{width:100%;max-width:600px;margin-bottom:24px}
+.qg{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.pbar{flex:1;height:3px;background:var(--be)}
+.pf{height:100%;background:#5B4F47;transition:width .4s}
+.plbl{font-size:12px;color:#C5BBB2;white-space:nowrap}
+.step-badge{font-size:11px;color:var(--tm);letter-spacing:3px;font-weight:500;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step-badge .tag{padding:3px 10px;font-size:10px;font-weight:500;letter-spacing:1px}
+.tag-v{background:#EDE7F6;color:#5E35B1;display:inline-block}
+.tag-s{background:#E3F2FD;color:#1565C0;display:inline-block}
+.tag-p{background:#FFF3E0;color:#E65100;display:inline-block}
+.qc2{background:var(--sf);padding:40px 36px;max-width:600px;width:100%}
+.qnum{font-size:11px;color:#C5BBB2;margin-bottom:20px}
+.qt2{font-family:Georgia,"Noto Serif SC",serif;font-size:19px;font-weight:600;line-height:1.7;margin-bottom:16px}
+.qh2{font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:24px;padding:14px 18px;background:var(--bg);border-left:3px solid var(--b)}
+.qin2{width:100%;min-height:80px;border:none;border-bottom:1px solid var(--b);padding:10px 0;font-size:14px;font-family:inherit;color:var(--t);resize:vertical;outline:none;transition:border-color var(--d);line-height:1.7}
+.qin2:focus{border-bottom-color:var(--t)}
+.qin2::placeholder{color:#CDC4BB;font-weight:300}
+.qna{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.wc3{font-size:11px;color:#CDC4BB;margin-top:4px;text-align:right}
+#s-act{justify-content:flex-start;padding:40px 20px}
+.sub-header{margin-bottom:24px;max-width:600px;width:100%}
+.sub-header h3{font-size:18px;margin-bottom:8px}
+.sub-header p{color:var(--t2);font-size:13px}
+.tag-grid{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.tag-item{padding:8px 16px;background:var(--bg);color:var(--t);font-size:13px;cursor:pointer;border:1px solid transparent;display:inline-block;margin:3px;transition:border-color var(--d)}
+.tag-item:hover{border-color:var(--tm)}
+.tag-item.selected{background:var(--t);color:#FFF;border-color:var(--t)}
+.tag-item.fake{background:#F5E6E4;color:#9E3A2B;text-decoration:line-through}
+.rank-list{margin:16px 0}
+.rank-list li{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sf);margin-bottom:4px;border:1px solid var(--be);font-size:13px}
+.rank-list li .rn{font-weight:600;color:var(--tm);min-width:20px}
+.rank-list li .rt{flex:1}
+.rank-list li .rup,.rank-list li .rdown{cursor:pointer;color:#C5BBB2;font-size:14px;padding:4px}
+.rank-list li .rup:hover,.rank-list li .rdown:hover{color:var(--t)}
+#s-r{justify-content:flex-start;padding:40px 20px}
+.rh{text-align:center;margin-bottom:36px;max-width:600px;width:100%}
+.rh .ci3{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;background:var(--bf);font-size:20px;margin-bottom:16px;color:var(--t)}
+.rh h2{font-family:Georgia,"Noto Serif SC",serif;font-size:22px;font-weight:700;margin-bottom:4px}
+.rh p{color:var(--tm);font-size:12px}
+.rsec{margin-bottom:28px;max-width:600px;width:100%}
+.rsec h3{font-size:11px;color:var(--tm);letter-spacing:2px;font-weight:500;margin-bottom:12px;font-family:inherit}
+.rsec h3::after{content:"";display:block;width:24px;height:1px;background:var(--b);margin-top:6px}
+.rcard{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bf);font-size:13px;line-height:1.6}
+.rcard:first-of-type{border-top:1px solid var(--bf)}
+.rcard .rv{min-width:64px;font-weight:600}
+.rcard .rd{color:var(--t2);font-weight:400}
+.rcard .rq{color:var(--t2);font-style:italic}
+.cv3{padding:8px 12px;font-size:13px;display:flex;flex-direction:column;margin-bottom:4px}
+.cv3 .cn{font-weight:600}
+.cv3 .cq{font-style:italic;color:var(--t2);font-size:12px}
+.cv-p,.cv-c{background:var(--bg)}
+.summary-box{background:var(--bg);padding:24px;margin-bottom:28px;max-width:600px;width:100%}
+.summary-box h4{font-size:12px;color:var(--tm);letter-spacing:2px;font-weight:500;margin-bottom:12px;font-family:inherit}
+.summary-item{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--be);font-size:13px;line-height:1.6}
+.summary-item:last-child{border-bottom:none}
+.si{font-size:16px;flex-shrink:0;color:var(--tm)}
+.st{color:var(--t2)}
+.final-box{background:var(--sf);padding:36px;text-align:center;max-width:600px;width:100%;margin-bottom:24px;border:1px solid var(--be)}
+.final-box h3{font-size:16px;margin-bottom:8px}
+.final-box .big{font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(18px,4vw,24px);font-weight:700;margin:12px 0;line-height:1.4}
+.final-box p{color:var(--t2);font-size:13px;line-height:1.7}
+.highlight{font-weight:600;color:var(--t)}
+.ai-box{max-width:600px;width:100%;margin:24px 0}
+.ai-load{display:flex;flex-direction:column;align-items:center;gap:16px;padding:40px;color:var(--t2);font-size:13px}
+.ai-load .spin{width:24px;height:24px;border:2px solid var(--be);border-top-color:var(--t);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ai-msg{background:var(--sf);padding:28px;line-height:1.8;font-size:13px;border:1px solid var(--be)}
+.ai-err{color:#9E3A2B;background:#FDF0EE;padding:12px;font-size:13px;margin:12px 0}
+.ai-foot{font-size:11px;color:#C5BBB2;margin-top:8px;padding:8px;background:var(--bg)}
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(28,25,23,0.4);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.active{display:flex}
+.modal-card{background:var(--sf);padding:36px 32px;max-width:400px;width:100%;position:relative}
+.modal-close{position:absolute;top:12px;right:16px;background:none;border:none;font-size:18px;cursor:pointer;color:var(--tm);padding:8px;line-height:1}
+.modal-card h3{font-size:18px;margin-bottom:8px;text-align:center}
+.modal-card p{color:var(--t2);font-size:13px;text-align:center;margin-bottom:20px;line-height:1.7}
+.share-link-row{display:flex;gap:8px;margin:16px 0}
+.share-link-row input{flex:1;padding:10px 12px;border:1px solid var(--b);font-size:13px;background:var(--bg);color:var(--t);font-family:inherit;outline:none}
+.copy-btn2{padding:10px 18px;background:var(--t);color:#FFF;border:none;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit}
+.back-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--be);gap:8px}
+.back-nav .btn-back{background:none;border:none;font-size:13px;color:var(--t2);cursor:pointer;padding:8px 12px;font-weight:400;transition:color var(--d);font-family:inherit}
+.back-nav .btn-back:hover{color:var(--t)}
+.back-nav .step-name{font-size:12px;color:var(--tm);flex:1;text-align:center;margin-right:40px}
+.back-nav-space{height:44px}
+@media(max-width:500px){.back-nav{padding:8px 12px}.back-nav .btn-back{font-size:12px;padding:8px 10px;min-height:44px}}
+.resume-btn{display:inline-block;padding:12px 24px;border:1px solid var(--b);cursor:pointer;margin-top:12px;transition:border-color var(--d)}
+.resume-btn:hover{border-color:var(--tm)}
+.resume-btn .rp{font-size:13px;font-weight:500}
+.resume-btn .rs{font-size:11px;color:var(--tm)}
+.nomatch{color:var(--tm);font-style:italic;font-size:13px;padding:20px;text-align:center}
+.ic2{background:var(--t);color:#FFF;padding:24px;margin-bottom:20px;max-width:600px;width:100%}
+.ic2 h4{font-size:12px;letter-spacing:2px;font-weight:500;margin-bottom:12px;opacity:.8}
+.ix{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1);font-size:13px;line-height:1.6}
+.ix:last-child{border-bottom:none}
+.ixi{font-size:16px;flex-shrink:0;opacity:.7}
+.ixt{line-height:1.6}
+.poster-preview{width:100%;margin-bottom:16px}
+.pay-btn{padding:16px;border:1px solid var(--b);background:var(--sf);cursor:pointer;text-align:center;transition:border-color var(--d)}
+.pay-btn:hover{border-color:var(--tm)}
+.pay-btn .price{font-family:Georgia,"Noto Serif SC",serif;font-size:24px;font-weight:700}
+.pay-btn .label{font-size:12px;color:var(--t2);margin-top:4px}
+.cg3{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);margin-bottom:var(--m);max-width:600px;width:100%}
+@media(max-width:500px){.cg3{grid-template-columns:1fr}}
+.cc3{padding:var(--m)}.cc3 h4{font-size:14px;margin-bottom:var(--s)}
+.cl2{display:flex;flex-direction:column;gap:5px}
+.ds{margin-bottom:var(--m);max-width:600px;width:100%}
+.ds h3{font-size:11px;color:var(--tm);letter-spacing:2px;font-weight:500;margin-bottom:12px}
+.ds h3::after{content:"";display:block;width:24px;height:1px;background:var(--b);margin-top:6px}
+
+
+/* Legacy classes used by HTML */
+.flw{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0;max-width:600px}
+@media(max-width:600px){.flw{grid-template-columns:1fr;gap:12px}}
+.fc{background:var(--sf);padding:20px}
+.fc h3{font-size:14px;margin-bottom:6px}
+.fc p{font-size:12px;color:var(--t2);line-height:1.7;font-weight:400}
+.ros{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);margin:var(--l) 0;max-width:560px;width:100%}
+@media(max-width:500px){.ros{grid-template-columns:1fr}}
+.rc{background:var(--sf);border:1px solid var(--b);padding:var(--m);cursor:pointer;text-align:center}
+.rc:hover{border-color:var(--tm)}
+.ri2{font-size:2rem;margin-bottom:var(--s)}
+.rc h3{font-size:1rem;margin-bottom:var(--x)}
+.rc p{font-size:.82rem;color:var(--t2)}
+.rt{display:inline-block;margin-top:var(--s);padding:3px 10px;font-size:.72rem;font-weight:500;background:var(--be);color:var(--t2)}
+
+</style>
+</head>
+<body>
+
+<!-- S0: Hero -->
+<section id="s0" class="sc active">
+  <div class="c tc" style="max-width:600px;">
+    <h1 class="ht">找到你<br>真正想做的事</h1>
+    <p class="hs">九十道题，从价值观、才能、热情三个维度，<br>一步步靠近你内心真正的方向。</p>
+    <div class="stat">已有 <strong>168,392</strong> 人完成测试</div>
+    <div class="props">
+      <div class="row"><span class="dot"></span><span class="text">发现你内心真正的价值观——你到底在乎什么</span></div>
+      <div class="row"><span class="dot"></span><span class="text">找到你自己都没意识到的才能 <em>（你的本能优势）</em></span></div>
+      <div class="row"><span class="dot"></span><span class="text">识别你真正有热情的方向 <em>（不是别人期望你的）</em></span></div>
+      <div class="row"><span class="dot"></span><span class="text">获得一份专属的深度分析报告 <em>（基于你的真实回答）</em></span></div>
+      <div class="row"><span class="dot"></span><span class="text">写一份你自己的《个人使用说明书》</span></div>
+    </div>
+    <div class="pay-row">
+      <div style="text-align:left">
+        <div><span class="amount" style="font-family:Georgia,'Noto Serif SC',serif;font-size:40px;font-weight:700;color:#1C1917;line-height:1;">¥9.9</span><span style="font-size:13px;color:#A3968A;margin-left:8px;">一杯奶茶，永久回看</span></div>
+        <div style="font-size:11px;color:#C5BBB2;margin-top:6px;">扫码支付，即付即用</div>
+      </div>
+      <div style="width:100px;height:100px;background:#F8F6F3;border:1px solid #E2DAD2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;flex-shrink:0;">
+        <div style="font-size:10px;color:#A3968A;letter-spacing:1px;">■ ■ ■</div>
+        <div style="font-size:10px;color:#A3968A;letter-spacing:1px;">■ ■ ■</div>
+        <div style="font-size:10px;color:#A3968A;letter-spacing:1px;">■ ■ ■</div>
+        <div style="font-size:8px;color:#C5BBB2;">付款码</div>
+      </div>
+    </div>
+    <button class="btn btn-p" onclick="showPayWall()" style="width:100%;max-width:400px;">已完成支付，点击开始测试</button>
+    <div style="font-size:11px;color:#C5BBB2;margin-top:10px;">支付后自动解锁 · 无需等待</div>
+  </div>
+</section>
+
+<!-- S1: How -->
+<section id="s1" class="sc">
+  <div class="back-nav"><button class="btn-back" onclick="g('s0')">返回首页</button></div>
+  <div class="back-nav-space"></div>
+  <div class="c tc">
+    <div class="eb">完整流程</div>
+    <h2 style="font-size:clamp(1.3rem,3.5vw,1.8rem);margin-bottom:var(--s);">三个阶段找到你真正想做的事</h2>
+    <p style="color:var(--t2);margin-bottom:var(--l);font-size:.9rem;">每一步都包含完整子流程，预计共需 60-90 分钟。进度自动保存。</p>
+    <div class="flw">
+      <div class="fc">
+        <div class="sn" style="background:#EDE7F6;color:#5E35B1;">1</div>
+        <h3>重要的事（价值观）</h3>
+        <p>答题 → 提取关键词 → 区分"我想"和"我应该" → 排序 → 确定工作目的</p>
+      </div>
+      <div class="fc">
+        <div class="sn" style="background:#E3F2FD;color:#1565C0;">2</div>
+        <h3>擅长的事（才能）</h3>
+        <p>答题 → 提取关键词 → 把缺点变优点 → 编写你自己的《使用说明书》</p>
+      </div>
+      <div class="fc">
+        <div class="sn" style="background:#FFF3E0;color:#E65100;">3</div>
+        <h3>喜欢的事（热情）</h3>
+        <p>答题 → 提取关键词 → 区分"有用"和"纯粹"的兴趣 → 找到真正的热情</p>
+      </div>
+    </div>
+    <p style="font-size:.85rem;color:var(--t2);margin-bottom:var(--m);">最后组合三要素 → <strong>得出你真正想做的事</strong></p>
+    <button class="btn btn-p" onclick="startFresh()">开始第一步 →</button>
+    <div id="resumeBar"></div>
+  </div>
+</section>
+
+<!-- S-q: Questions (generic question screen) -->
+  <div class="back-nav"><button class="btn-back" onclick="g('s1')">返回</button><span class="step-name" id="qStepName">第一阶段：价值观</span></div>
+  <div class="back-nav-space"></div>
+<section id="s-q" class="sc">
+  <div class="qh">
+    <div class="qg">
+      <span class="plbl" id="qlbl">第 1 题</span>
+      <div class="pbar"><div class="pf" id="qfill" style="width:0;"></div></div>
+    </div>
+    <div class="step-badge" id="sbadge"></div>
+  </div>
+  <div class="qc2" id="qcard">
+    <div class="qnum" id="qnum">问题 1</div>
+    <div class="qt2" id="qtxt"></div>
+    <div class="qh2" id="qhint"></div>
+    <textarea class="qin2" id="qin" placeholder="写下你的第一反应就好…" oninput="wc2()"></textarea>
+    <div class="wc3"><span id="wcn2">0</span> 字 · <a href="#" onclick="skip();return false;" style="color:var(--t2);font-size:.78rem;">跳过</a></div>
+    <div class="qna">
+      <button class="btn btn-o" id="qprev" onclick="qPrev()" style="visibility:hidden;">上一步</button>
+      <button class="btn btn-p" id="qnext" onclick="qNext()">继续 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- S-act: Action screen (for non-question steps) -->
+  <div class="back-nav" id="actBack"><button class="btn-back" onclick="backFromAct()">返回</button></div>
+  <div class="back-nav-space"></div>
+<section id="s-act" class="sc">
+  <div class="c" style="max-width:640px;">
+    <div class="sub-header" id="actHeader"></div>
+    <div id="actBody"></div>
+    <div style="text-align:center;margin-top:var(--l);">
+      <button class="btn btn-p" id="actBtn" onclick="actNext()">继续</button>
+    </div>
+  </div>
+</section>
+
+<!-- S-r: Report -->
+<section id="s-r" class="sc">
+  <div class="back-nav"><button class="btn-back" onclick="g('s0')">回到首页</button></div>
+  <div class="back-nav-space"></div>
+  <div class="c" style="max-width:640px;">
+    <div class="rh">
+      <div class="ci3"></div>
+      <h2>你真正想做的事</h2>
+    </div>
+    <div class="final-box" id="rFinal"></div>
+    <div class="rsec"><h3> 你的价值观（重要的事）</h3><div id="rV"></div></div>
+    <div class="rsec"><h3> 你的才能（擅长的事）</h3><div id="rS"></div></div>
+    <div class="rsec"><h3> 你的热情（喜欢的事）</h3><div id="rP"></div></div>
+    <div class="rsec" id="rManualSec" style="display:none;"><h3>《使用说明书》</h3><div id="rManual"></div></div>
+  </div>
+</section>
+
+<script>
+function g(id){document.querySelectorAll('.sc').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ===== State =====
+   phase: 0=values, 1=strengths, 2=passions, 3=done
+   step: which sub-step within the phase
+   qi: question index within current sub-step
+   ans: all answers stored by phase and substep
+   data: processed data (ranked values, manual, etc.)
+*/
+const L=30; // questions per phase
+var st=null;
+
+function freshState(){return {phase:0,step:0,qi:0,ans:{vQs:[],vReview:[],sQs:[],sReview:[],pQs:[],pReview:[]},data:{values:[],rankedVals:[],workPurpose:'',strengths:[],manual:[],passions:[],final:''},sub:{}}}
+
+/* ===== Book's Step Definitions =====
+   Phase 0 (Values):
+     step 0: Answer questions (10)
+     step 1: Review keywords
+     step 2: Distinguish real vs fake
+     step 3: Rank
+     step 4: Define work purpose
+   Phase 1 (Strengths):
+     step 0: Answer questions (10)
+     step 1: Review keywords + convert weaknesses
+     step 2: Write user manual
+   Phase 2 (Passions):
+     step 0: Answer questions (10)
+     step 1: Review keywords + deep dive
+   Phase 3: Final combination
+*/
+
+const PHASE_INFO=[
+  {id:'values',label:'重要的事（价值观）',emoji:'',tag:'tag-v',color:'#EDE7F6',textColor:'#5E35B1'},
+  {id:'strengths',label:'擅长的事（才能）',emoji:'',tag:'tag-s',color:'#E3F2FD',textColor:'#1565C0'},
+  {id:'passions',label:'喜欢的事（热情）',emoji:'',tag:'tag-p',color:'#FFF3E0',textColor:'#E65100'},
+];
+
+const BOOK_INTRO=[
+  '误区1：想做的事必须是能坚持一生的事 → 做"现在最想做的事"就可以了。',
+  '误区2：找到时会有命中注定的感觉 → 一开始只是感兴趣，兴趣是培养出来的。',
+  '误区3：必须是对别人有益的事 → 为自己而活也是在帮助别人。',
+  '误区4：必须多行动才能找到 → 选项已经够多了，你需要的是选择标准。',
+  '误区5：想做的事不能成为工作 → 想做的事在自己心里，实现手段在社会中。'
+];
+
+/* ===== Questions ===== */
+const V_QS = [
+  {text:'遇见谁时你会深受震撼？那个人的哪些特征让你深受震撼？',hint:'那些特征跟你的哪些价值观有关？'},
+  {text:'对现在的你影响最大的人是谁？那个人的哪些行为、发言对你产生了影响？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'对于父亲的生活方式，哪些地方你喜欢，哪些地方你不喜欢？',hint:'你的价值观里有父亲的价值观的影子吗？还是将父亲的价值观当作反面教材？'},
+  {text:'对于母亲的生活方式，哪些地方你喜欢，哪些地方你不喜欢？',hint:'你的价值观里有母亲的价值观的影子吗？还是将母亲的价值观当作反面教材？'},
+  {text:'当你死后，你希望被周围的人如何评价？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'迄今为止所有读过的书中，你最喜欢的是哪本？',hint:'你喜欢那本书的哪个部分？从中可以发现你有什么样的价值观？'},
+  {text:'因为哪些事会感动？什么事情最令你感动？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'在职场或生活里，谁是你最不尊敬的人？',hint:'你无法尊敬那个人的哪些特征？那个人的反面蕴含着你的哪些价值观？'},
+  {text:'从出生到小学阶段，最令你开心的事是什么？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'迄今为止你做过什么关键的决定？当时你最重视的判断标准是什么？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'迄今为止你感到最骄傲的经历是什么？',hint:'人们按照价值观行动时会感到骄傲。从中可以发现你有什么样的价值观？'},
+  {text:'你最好的朋友或曾经要好的朋友是谁？你喜欢那个朋友的哪些地方？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'迄今为止你最努力的经历是什么？',hint:'成为你动力源泉的价值观是什么？'},
+  {text:'你喜欢的品牌是什么？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'请列出你感兴趣的事情。',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'迄今为止，什么是你最不能原谅的？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'你什么时候感到最幸福？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'5年后，如果此刻写下的任何事情都会实现，你想写下什么？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'迄今为止你做过什么重要的决策吗？做那个决策时你考虑了哪些因素？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'在职场或生活里，什么事情会让你感到骄傲？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'回顾迄今为止的人生，你想给周围的人带去什么样的影响？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'当下支配时间的方法，对你来说是否有意义？如果有不足，那会是什么？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'你会通过分享什么来帮助周围的人？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'迄今为止你认为最好的领导是谁？那个人做了什么让你这样认为？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'迄今为止你认为最差劲的领导是谁？那个人做了什么让你这样认为？',hint:'从中可以发现你有什么样的价值观？'},
+  {text:'目前存在、但你认为在今后的人生中不需要存在的事物是什么？',hint:'比如谄媚、应酬、暴饮暴食、逞强。从中可以发现你有什么样的价值观？'},
+  {text:'你会忍不住对什么感到不满？',hint:'想说脏话是因为你看到过理想状态，对比之下的现状令你产生了不满。从中可以发现你有什么样的价值观？'},
+  {text:'请举出10个让你感叹"要是……就好了"的例子。',hint:'对于自己、他人、组织、社会上的任何事情都可以。从中可以发现你有什么样的价值观？'},
+  {text:'如果完全不用考虑任何限制，你最想过什么样的生活？',hint:'你的第一反应就是你的价值观在说话。'},
+  {text:'你觉得现在的社会有什么不足？你想改变什么？',hint:'对现状不满，反映了你心中有一个更理想的画面。从中可以发现你有什么样的价值观？'}
+];
+
+const S_QS = [
+  {text:'什么是你从小就擅长或者曾经擅长的？',hint:'请回忆小学时光，把具体的经历写下来。从中可以发现你擅长的事是什么？'},
+  {text:'什么是你不怎么在意却能很好地完成的？',hint:'请具体描述。从中可以发现你擅长的事是什么？'},
+  {text:'请回顾迄今为止你为某事着迷的时期。为某事着迷的时候，你处在一个什么样的环境里？',hint:'从中可以发现你擅长的事是什么？'},
+  {text:'迄今为止你被人说"谢谢"的经历是什么？',hint:'请具体描述。从中可以发现你擅长的事是什么？'},
+  {text:'请向你的朋友询问一下"我的弱点是什么"。',hint:'回答也许会刺耳……反过来看，你擅长的事是什么呢？'},
+  {text:'迄今为止你经历过最大的挫折、最后悔的是什么？',hint:'感到受挫、后悔，是因为你花费了精力却没有成果。从中可以发现你擅长的事是什么？'},
+  {text:'你喜欢自己的哪些地方？',hint:'你喜欢自己的那些地方，很多时候跟自己擅长的事有关。'},
+  {text:'你感到棘手的事是什么？',hint:'反过来看，你擅长的事是什么呢？'},
+  {text:'对于现在的自己，你感到不足的地方是什么？具体是什么情况让你有这种感受的？',hint:'反过来看，你擅长的事是什么呢？'},
+  {text:'迄今为止，什么是你天生就会、能轻松搞定而完全不会感到累的？',hint:'天生就会的就是你擅长的事。'},
+  {text:'迄今为止，你认为周围的人"怎么这都做不到"的事情是什么？',hint:'之所以这样想，是因为那件事是你理所当然能做到的擅长的事。'},
+  {text:'请写下迄今为止周围的人称赞过你的话。你是在什么情况下被称赞的？',hint:'从中可以发现你擅长的事是什么？'},
+  {text:'在他人看来，你有什么样的性格？在他人看来，什么是你适合做的？',hint:'从中可以发现你擅长的事是什么？'},
+  {text:'长时间以来，你对什么感到困难和烦恼？具体来说，什么经历让你产生了那种烦恼？',hint:'反过来看，从中隐藏的擅长的事是什么？'},
+  {text:'什么样的工作能让你沉迷其中？',hint:'请具体描述。人们能够沉迷于做自己擅长的事。'},
+  {text:'什么时候能让你感到兴奋？',hint:'请具体描述。人们做擅长的事时会感到兴奋。'},
+  {text:'休息日的时候你会做些什么？',hint:'自然而然去做的事就是你擅长的事。'},
+  {text:'你常被父母和老师提醒的事情是什么？',hint:'被他人提醒的方面往往是自己出众的地方。从中可以发现你擅长的事是什么？'},
+  {text:'什么工作是你绝对不想干的？',hint:'从中可以看出什么是你感到棘手的或擅长的事？'},
+  {text:'什么是你做了很长时间却不感到累的？',hint:'做了很长时间却不会感到累的事就是擅长的事。'},
+  {text:'什么时候你觉得在做自己？',hint:'做擅长的事时，你会感到是在做自己。'},
+  {text:'最近感到幸福充实的一天是怎样的一天？',hint:'做擅长的事时，你会感到充实。'},
+  {text:'和他人在一起时，被说过什么？',hint:'那是你无意识中给人带去的能量。无意识中散发出来的就是你擅长的事。'},
+  {text:'你没怎么付出却被周围的人表扬的事情是什么？',hint:'从中可以发现你擅长的事是什么？'},
+  {text:'有什么是你下意识就去做的？',hint:'从中可以发现你擅长的事是什么？'},
+  {text:'请回顾自己做事时的动机。你的人生中有什么是无意识做的？',hint:'从中可以发现你擅长的事是什么？'},
+  {text:'你认为自己比他人做得更快或者做得更好的事情是什么？',hint:'从中可以发现你擅长的事是什么？'},
+  {text:'做什么类型的工作时，你会感到自己最有效率？',hint:'从中可以发现你擅长的事是什么？'},
+  {text:'做什么事情时你会感到心情舒畅？',hint:'从中可以发现你擅长的事是什么？'},
+  {text:'什么样的课题、工作或活动会让你不厌其烦？请举出10个例子。',hint:'标准不要太高，"一直都不怎么看书，但××方面的书我却能读下来"这类具体的例子也可以。'}
+];
+
+const P_QS = [
+  {text:'不需要考虑工作、金钱之类的条件时，你喜欢什么？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'有让你感到兴奋的话题，或让你感到热血的东西吗？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'你做什么事情时会感到幸福？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'如果不用担心金钱的问题，而且什么都能成为工作的话，你想做什么样的工作？',hint:'请暂时把"能不能"的判断从大脑中去掉再回答。'},
+  {text:'如果做任何工作都一定能被周围的人尊敬，你想从事什么工作呢？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'迄今为止学过的东西中，什么是你觉得有趣的？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'你会学习些什么内容呢？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'当你还是小学生（中学生）时，曾经梦想长大后从事的工作是什么？那份工作吸引你的理由是什么？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'小学时你沉迷的游戏是什么？',hint:'那些不被人影响而完全按照自己想法做的事，就是你单纯喜欢的事。'},
+  {text:'现在你有什么新的想做的事吗？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'迄今为止读过的所有书中，你最喜欢的是哪本？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'有哪些烦恼是你已经克服了的？或者有什么问题是你今后想解决的？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'当今社会，什么是你觉得有问题的？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'迄今为止，你在什么地方比其他人花费的时间更多？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'你喜欢和家人、朋友聊什么？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'如果有一周的休息时间，你想要干什么？请具体描述。',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'有什么事物是在一般人看来贵而在你看来却便宜的？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'有什么是你想做却还没做的？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'你有什么兴趣爱好？请按照小学、初高中以及现在这3个阶段分别填写。',hint:'兴趣爱好是你不用花钱也能做的。从中可以看出你喜欢的事是什么？'},
+  {text:'什么是你经常搜索的？请按照小学、初高中以及现在这3个阶段分别填写。',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'在学校里你喜欢的科目是什么？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'你喜欢或者曾经喜欢的电视节目是什么？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'让你产生"它拯救了我"这种感觉的事物、类型或者人是什么？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'请向家人或朋友询问"我看上去会对什么领域感兴趣？"',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'你对什么会产生"为什么""怎么做"之类的疑问？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'请回顾过去你一直抱有兴趣的主题是什么？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'请回想自己的"工作目的"。什么领域看起来能实现自己的价值观？你对那个领域有兴趣吗？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'什么样的课题、工作或活动是你完全不能乐在其中的？',hint:'从中可以看出你不喜欢的事是什么？'},
+  {text:'请站在第三方的角度去思考——你平时对什么感兴趣？',hint:'从中可以看出你喜欢的事是什么？'},
+  {text:'你在网上关注的是什么领域的人？',hint:'在你持续接收信息的领域中，有你非常感兴趣的事。'}
+];
+
+/* ===== Keyword map (same VM as before) ===== */
+const VM=[
+  {k:['稳定','安全','安稳','保障','确定','不变','踏实','保险','靠谱','平安'],v:'安全感',e:'🛡️',d:'重视稳定和可预测的环境'},
+  {k:['自由','自在','随心','随性','不受约束','无拘无束','自己说了算','自主'],v:'自由',e:'🕊️',d:'渴望独立选择和自我主导'},
+  {k:['创造','设计','做东西','画画','手工','创作','搭建','发明','创新','写','编'],v:'创造力',e:'🎨',d:'喜欢从无到有的过程'},
+  {k:['帮助','支持','照顾','陪伴','贡献','付出','利他','服务','安慰','鼓励','关心'],v:'关怀',e:'🤝',d:'在意他人的感受和需要'},
+  {k:['快乐','开心','幸福','笑','愉悦','高兴','享受','满足','美好','欢乐'],v:'快乐',e:'😊',d:'追求愉悦和积极体验'},
+  {k:['成长','进步','学习','提升','突破','精进','努力','钻研','向上','进化'],v:'成长',e:'🌱',d:'持续进化和自我提升'},
+  {k:['独立','自立','靠自己','独当一面','担当','成熟','自主','自理'],v:'独立',e:'💪',d:'希望成为有能力的人'},
+  {k:['家庭','家人','陪伴','亲情','父母','孩子','团圆','在一起','温馨','家'],v:'家庭',e:'🏠',d:'家庭关系是最重要的基础'},
+  {k:['健康','身体','平安','无病','锻炼','养生','长寿','运动'],v:'健康',e:'🍃',d:'身心健康是第一位的'},
+  {k:['认可','认同','肯定','鼓励','表扬','欣赏','尊重','看见','理解'],v:'被认可',e:'🌟',d:'在意他人的看见和肯定'},
+  {k:['成就','成果','成绩','成功','赢','出色','优秀','卓越','第一','顶尖'],v:'成就',e:'🏆',d:'追求卓越和可量化的成果'},
+  {k:['探索','好奇','新鲜','新事物','未知','冒险','尝试','体验','闯','探险'],v:'好奇心',e:'',d:'对未知世界充满探索欲'},
+  {k:['真实','诚实','真诚','坦率','做自己','不伪装','透明','真心'],v:'真诚',e:'💎',d:'看重真实和不虚伪的关系'},
+  {k:['美','艺术','审美','好看','设计','优雅','精致','时尚','漂亮'],v:'审美',e:'🌸',d:'对美和品质有追求'},
+  {k:['秩序','规则','条理','计划','安排','井井有条','整洁','清晰','规整'],v:'秩序感',e:'📐',d:'喜欢有条理和可预测'},
+  {k:['挑战','冒险','突破','极限','不可能','难','困难','征服','战胜'],v:'冒险',e:'⛰️',d:'在挑战中获得生命力'},
+  {k:['和谐','和睦','和平','平静','宁静','温柔','宽容','包容','温和'],v:'和谐',e:'☮️',d:'追求平和与融洽的关系'},
+  {k:['知识','智慧','思考','理解','读书','道理','逻辑','分析','哲学'],v:'求知',e:'📚',d:'对知识和深度理解有渴望'},
+  {k:['自然','环保','绿色','动物','植物','户外','山水','田园','环境'],v:'自然',e:'🌿',d:'与自然连接是能量的来源'},
+  {k:['有趣','好玩','有意思','幽默','轻松','愉快','搞笑'],v:'趣味',e:'🎈',d:'生活需要幽默和轻松感'},
+  {k:['钱','赚','财富','经济','富有','富足','物质','富裕'],v:'财富',e:'💰',d:'经济自由是重要的追求'},
+  {k:['影响','改变','推动','贡献','意义','价值','使命','留下','传承'],v:'影响力',e:'🌊',d:'希望给世界留下点什么'},
+  {k:['能力','本领','实力','才华','天赋','本事','水平','潜力'],v:'能力感',e:'',d:'希望自己是有能力的'},
+  {k:['信任','信赖','可靠','可信','相信'],v:'信任',e:'🤝',d:'信任关系是第一位的'},
+  {k:['朋友','友情','伙伴','同学','社交','人群','交流','聊天','友谊'],v:'社交',e:'',d:'人际关系是重要的能量来源'},
+  {k:['公平','公正','正义','平等','合理'],v:'公平',e:'⚖️',d:'对公平正义有强烈的感受'},
+  {k:['梦想','理想','愿望','目标','方向','追求'],v:'理想主义',e:'✨',d:'对未来有美好的憧憬'},
+  {k:['简单','简约','极简','精简','少'],v:'简单',e:'🧘',d:'过简洁、不复杂的生活'},
+  {k:['幽默','搞笑','逗','玩笑','喜剧'],v:'幽默感',e:'😄',d:'用幽默化解生活的严肃'},
+  {k:['耐心','忍耐','坚持','毅力','坚韧'],v:'坚韧',e:'💎',d:'在面对困难时不轻易放弃'},
+  {k:['领导','带领','组织','管理','指挥'],v:'领导力',e:'👑',d:'愿意带领和影响他人'},
+  {k:['合作','协作','配合','团队','一起'],v:'合作',e:'🤲',d:'在协作中发挥最大价值'},
+];
+
+function analyze(arr){
+  const txt=arr.join(' ');const vals=[];const used=new Set;
+  for(const e of VM) for(const kw of e.k){
+    if(txt.includes(kw)&&!used.has(e.v)){
+      for(const a of arr) if(a.includes(kw)){
+        vals.push({v:e.v,e:e.e,d:e.d,kw,qt:a.length>55?a.slice(0,55)+'…':a});
+        used.add(e.v);break;
+      }
+    }
+  }
+  return vals;
+}
+
+/* ===== Persistence ===== */
+function save(){try{localStorage.setItem('mc2_state',JSON.stringify(st))}catch(e){}}
+function load(){try{const d=localStorage.getItem('mc2_state');return d?JSON.parse(d):null}catch(e){return null}}
+
+/* ===== Init ===== */
+(function(){
+  const s=load();
+  if(s&&s.phase!==undefined&&s.phase<3&&(s.ans.vQs.length||s.ans.sQs.length||s.ans.pQs.length)){
+    const done=s.ans.vQs.filter(a=>a).length+(s.ans.sQs||[]).filter(a=>a).length+(s.ans.pQs||[]).filter(a=>a).length;
+    document.getElementById('resumeBar').innerHTML=
+      `<div class="resume-btn" onclick="resume()" style="margin-top:var(--s);display:inline-block;padding:12px 24px;border:2px dashed var(--b);border-radius:var(--rm);cursor:pointer;">
+        <div style="font-size:.85rem;font-weight:600;color:var(--p);">📖 继续未完成的进度</div>
+        <div style="font-size:.75rem;color:var(--t2);">已答 ${done}/30 题</div>
+      </div>`;
+  }
+})();
+
+function resume(){
+  if(localStorage.getItem('mc_paid') !== 'true'){ showPayWall(); return; }
+  st=load();if(!st)startFresh();else startPhase(st.phase,st.step,false)
+}
+
+function startFresh(){
+  if(localStorage.getItem('mc_paid') !== 'true'){ showPayWall(); return; }
+  st=freshState();
+  // Show brief intro about 5 misconceptions (from book Ch1)
+  let html=`<div class="eb">第一步之前</div><h3 style="font-size:1.15rem;margin-bottom:var(--s);">先破除5个常见误区</h3><div style="background:var(--sf);border-radius:var(--rm);padding:var(--m);box-shadow:var(--ss);margin-bottom:var(--m);">`;
+  BOOK_INTRO.forEach(b=>{html+=`<div style="padding:8px 0;border-bottom:1px solid var(--b);font-size:.85rem;color:var(--s);">${b}</div>`});
+  html+=`</div><p style="font-size:.85rem;color:var(--t2);">现在开始第一步：找到你最重要的价值观。</p>`;
+  document.getElementById('actHeader').innerHTML='';
+  document.getElementById('actBody').innerHTML=html;
+  document.getElementById('actBtn').textContent='开始阶段一 →';
+  window.actNext=()=>startPhase(0,0,true);
+  g('s-act');
+}
+
+/* ===== Phase Flow ===== */
+function startPhase(phase,step,isNew){
+  if(isNew){st.phase=phase;st.step=step;st.qi=0;save()}
+  st.sub={};
+
+  if(phase===0){
+    if(step===0){startValuesQ()}
+    else if(step===1){showValuesReview()}
+    else if(step===2){showValuesDistinguish()}
+    else if(step===3){showValuesRank()}
+    else if(step===4){showWorkPurpose()}
+    else {startPhase(1,0,true)}
+  } else if(phase===1){
+    if(step===0){startStrengthsQ()}
+    else if(step===1){showStrengthsReview()}
+    else if(step===2){showManual()}
+    else {startPhase(2,0,true)}
+  } else if(phase===2){
+    if(step===0){startPassionsQ()}
+    else if(step===1){showPassionsReview()}
+    else {showFinal()}
+  }
+}
+
+/* ===== Phase 0: Values ===== */
+/* Step 0: Answer 10 questions */
+let currentQs=null;
+function startValuesQ(){currentQs=V_QS;startQs(V_QS,'vQs','values',0)}
+function startStrengthsQ(){currentQs=S_QS;startQs(S_QS,'sQs','strengths',0)}
+function startPassionsQ(){currentQs=P_QS;startQs(P_QS,'pQs','passions',0)}
+
+function startQs(qs,key,phaseId,step){
+  st.sub={key,phaseId};
+  const pi=PHASE_INFO[st.phase];
+  // Use the stored answers if they exist
+  const savedAns=st.ans[key]||[];
+  st.qi=Math.min(savedAns.length, qs.length-1);
+  if(st.qi<0)st.qi=0;
+
+  document.getElementById('sbadge').innerHTML=`<span class="tag ${pi.tag}">${pi.emoji} ${pi.label}</span><span style="color:var(--t2);font-size:.78rem;"> 答题阶段</span>`;
+  setQScreen(qs);
+  g('s-q');
+}
+
+function setQScreen(qs){
+  const q=qs[st.qi];
+  document.getElementById('qnum').textContent='问题 '+(st.qi+1)+' / '+qs.length;
+  document.getElementById('qtxt').textContent=q.text;
+  document.getElementById('qhint').textContent=q.hint;
+  const saved=st.ans[st.sub.key]||[];
+  document.getElementById('qin').value=saved[st.qi]||'';
+  document.getElementById('qin').focus();wc2();
+  const total=st.ans.vQs.length+st.ans.sQs.length+st.ans.pQs.length;
+  const pct=Math.min((total/30)*100,100);
+  document.getElementById('qfill').style.width=pct+'%';
+  document.getElementById('qlbl').textContent='共 90 题 · 已完成 '+(st.ans.vQs.filter(a=>a).length+(st.ans.sQs||[]).filter(a=>a).length+(st.ans.pQs||[]).filter(a=>a).length)+' 题';
+  document.getElementById('qprev').style.visibility=(st.qi===0)?'hidden':'visible';
+  const nb=document.getElementById('qnext');
+  nb.textContent=(st.qi===qs.length-1)?'完成这一组':'继续 →';
+  currentQs=qs;
+}
+
+function qNext(){
+  const qs=currentQs;
+  const key=st.sub.key;
+  if(!st.ans[key])st.ans[key]=[];
+  st.ans[key][st.qi]=document.getElementById('qin').value;
+  if(st.qi<qs.length-1){st.qi++;setQScreen(qs);save()}
+  else {
+    // Move to next step within phase
+    save();
+    st.step++;
+    save();
+    startPhase(st.phase,st.step,false);
+  }
+}
+
+function qPrev(){
+  const key=st.sub.key;
+  st.ans[key][st.qi]=document.getElementById('qin').value;
+  if(st.qi>0){st.qi--;setQScreen(currentQs);save()}
+}
+
+function wc2(){document.getElementById('wcn2').textContent=document.getElementById('qin').value.replace(/\s/g,'').length}
+function skip(){document.getElementById('qin').value='';qNext()}
+
+/* Step 1: Review extracted keywords */
+function showValuesReview(){
+  const answers=st.ans.vQs||[];
+  const vals=analyze(answers);
+  st.data.values=vals;
+
+  let html=`<div class="eb">第二步</div>
+    <h3 style="font-size:1.1rem;margin-bottom:var(--s);">从回答中提取到的价值观关键词</h3>
+    <p style="color:var(--t2);margin-bottom:var(--m);font-size:.88rem;">这些关键词现在还是碎片，下一步我们要把它们整理成你自己的价值观体系。</p>`;
+
+  if(vals.length===0){
+    html+=`<div style="padding:var(--l);text-align:center;color:var(--t2);">暂未提取到明确的关键词。我们进入下一步手动梳理。</div>`;
+  } else {
+    html+=`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--m);">`;
+    vals.forEach(v=>{html+=`<span style="padding:8px 16px;border-radius:50px;background:var(--sl);color:var(--s);font-size:.85rem;font-weight:600;border:2px solid var(--b);">${v.e} ${v.v}</span>`});
+    html+=`</div>`;
+  }
+
+  // 坐标轴转换（第二章）
+  html+=`<div style="background:#F0F4FF;border-radius:var(--rm);padding:var(--m);margin:var(--s) 0;border-left:4px solid #5B7FFF;">
+    <div style="font-size:.85rem;font-weight:600;margin-bottom:var(--x);color:#2D3E4F;">先停下来想一想</div>
+    <p style="font-size:.82rem;color:var(--t2);line-height:1.7;">
+      一直在迷茫的人，用的是<strong>\"应该怎么做\"</strong>的坐标（以他人为中心）；<br>
+      走自己道路的人，用的是<strong>\"想怎么做\"</strong>的坐标（以自我为中心）。<br><br>
+      看看上面这些关键词——哪些是<strong>\"我应该这样\"</strong>，哪些是<strong>\"我真心想这样\"</strong>？<br>
+      下一步我们会做这个区分。
+    </p>
+  </div>`;
+
+  document.getElementById('actHeader').innerHTML='';
+  document.getElementById('actBody').innerHTML=html;
+  document.getElementById('actBtn').textContent='下一步：区分真假价值观 →';
+  window.actNext=()=>{st.step++;save();startPhase(st.phase,st.step,false)};
+  g('s-act');
+}
+
+/* Step 2: Distinguish real vs fake values */
+function showValuesDistinguish(){
+  const vals=st.data.values||[];
+
+  let html=`<div class="eb">第三步</div>
+    <h3 style="font-size:1.1rem;margin-bottom:var(--s);"> 区分"真正的价值观"和"虚假的价值观"</h3>
+    <p style="color:var(--t2);margin-bottom:var(--m);font-size:.88rem;">
+      <strong>"我想做……"是真正的价值观，"我应该做……"是别人强加给你的。</strong><br>
+      对每个关键词，问自己：这是我发自内心想要的，还是因为别人/社会期望我这样？
+    </p>`;
+
+  if(vals.length===0){
+    html+=`<p style="color:var(--t2);text-align:center;">暂无关键词需要区分，直接进入下一步。</p>`;
+    document.getElementById('actBody').innerHTML=html;
+    document.getElementById('actBtn').textContent='下一步：排序 →';
+    window.actNext=()=>{st.step++;save();startPhase(st.phase,st.step,false)};
+    g('s-act');
+    return;
+  }
+
+  // Store real/fake status
+  if(!st.data.distinguish)st.data.distinguish={};
+
+  vals.forEach((v,i)=>{
+    const isReal=st.data.distinguish[v.v]!==false;
+    html+=`<div style="background:var(--sf);border-radius:var(--rm);padding:var(--m);margin-bottom:var(--s);box-shadow:var(--ss);">
+      <div style="font-weight:700;font-size:.9rem;color:var(--s);margin-bottom:var(--x);">${v.e} ${v.v}</div>
+      <div style="font-size:.8rem;color:var(--t2);margin-bottom:var(--s);">「${v.qt}」</div>
+      <div style="display:flex;gap:var(--s);">
+        <button class="btn btn-sm ${isReal?'btn-p':'btn-o'}" onclick="tagReal(${i},true)" id="real_${i}">这是我真正想要的</button>
+        <button class="btn btn-sm ${isReal===false?'btn-p':'btn-o'}" onclick="tagReal(${i},false)" id="fake_${i}">这是别人期望我的</button>
+      </div>
+    </div>`;
+  });
+
+  document.getElementById('actHeader').innerHTML='';
+  document.getElementById('actBody').innerHTML=html;
+  document.getElementById('actBtn').textContent='下一步：给价值观排序 →';
+  window.actNext=()=>{st.step++;save();startPhase(st.phase,st.step,false)};
+  g('s-act');
+}
+
+function tagReal(idx,isReal){
+  const vals=st.data.values;
+  if(!st.data.distinguish)st.data.distinguish={};
+  st.data.distinguish[vals[idx].v]=isReal;
+  // Update button styles
+  document.getElementById(`real_${idx}`).className=`btn btn-sm ${isReal?'btn-p':'btn-o'}`;
+  document.getElementById(`fake_${idx}`).className=`btn btn-sm ${isReal===false?'btn-p':'btn-o'}`;
+}
+
+/* Step 3: Rank values */
+function showValuesRank(){
+  const vals=st.data.values||[];
+  // Filter to only real values
+  const real=vals.filter(v=>!st.data.distinguish||st.data.distinguish[v.v]!==false);
+
+  let html=`<div class="eb">第四步</div>
+    <h3 style="font-size:1.1rem;margin-bottom:var(--s);">给价值观排序</h3>
+    <p style="color:var(--t2);margin-bottom:var(--m);font-size:.88rem;">
+      给价值观排序能减轻你在今后人生中的迷惘感。思考"哪一个才是我的最终目的？"<br>
+      点击箭头调整顺序，最重要的放在最上面。
+    </p>`;
+
+  const current=st.data.rankedVals.length>0?st.data.rankedVals:(real.map(v=>v.v));
+  if(current.length===0){
+    html+=`<p style="color:var(--t2);text-align:center;">没有待排序的价值观，直接进入下一步。</p>`;
+    document.getElementById('actBody').innerHTML=html;
+    document.getElementById('actBtn').textContent='下一步：确定工作目的 →';
+    window.actNext=()=>{st.step++;save();startPhase(st.phase,st.step,false)};
+    g('s-act');
+    return;
+  }
+
+  st.data.rankedVals=current;
+  html+=`<div id="rankList">${renderRankList(current)}</div>`;
+
+  document.getElementById('actHeader').innerHTML='';
+  document.getElementById('actBody').innerHTML=html;
+  document.getElementById('actBtn').textContent='下一步：确定工作目的 →';
+  window.actNext=()=>{st.step++;save();startPhase(st.phase,st.step,false)};
+  g('s-act');
+}
+
+function renderRankList(arr){
+  let h=`<div class="rank-list">`;
+  arr.forEach((v,i)=>{
+    const valObj=st.data.values.find(x=>x.v===v);
+    const emoji=valObj?valObj.e:'';
+    h+=`<li>
+      <span class="rn">${i+1}</span>
+      <span class="rt">${emoji} ${v}</span>
+      <span class="rup" onclick="moveRank(${i},-1)">↑</span>
+      <span class="rdown" onclick="moveRank(${i},1)">↓</span>
+    </li>`;
+  });
+  h+=`</div>`;
+  return h;
+}
+
+function moveRank(idx,dir){
+  const arr=st.data.rankedVals;
+  const newIdx=idx+dir;
+  if(newIdx<0||newIdx>=arr.length)return;
+  [arr[idx],arr[newIdx]]=[arr[newIdx],arr[idx]];
+  document.getElementById('rankList').innerHTML=renderRankList(arr);
+}
+
+/* Step 4: Work purpose */
+function showWorkPurpose(){
+  const ranked=st.data.rankedVals||[];
+  const top=ranked.length>0?ranked.slice(0,3).join('、'):'待确认';
+
+  let html=`<div class="eb">第五步</div>
+    <h3 style="font-size:1.1rem;margin-bottom:var(--s);"> 确定你的工作目的</h3>
+    <p style="color:var(--t2);margin-bottom:var(--m);font-size:.88rem;">
+      价值观先要满足自己。当你得到满足后，自然想把这个价值观也推广给周围的人。<br>
+      就像满溢的水从杯子中流淌出来，蔓延到了周围。
+    </p>
+    <div style="background:var(--sf);border-radius:var(--rm);padding:var(--m);box-shadow:var(--ss);margin-bottom:var(--s);">
+      <div style="font-size:.85rem;color:var(--t2);margin-bottom:var(--s);">你最重要的价值观是：<strong style="color:var(--s);font-size:1rem;">${top}</strong></div>
+      <div style="font-size:.85rem;color:var(--t2);margin-bottom:var(--s);">你想通过工作，把这些价值观带给周围的人。你的工作目的是：</div>
+      <textarea class="qin2" id="wpInput" style="min-height:60px;" placeholder="例如：让更多的人热爱生活 / 帮助他人获得安全感 / 用创造力影响世界……">${st.data.workPurpose||''}</textarea>
+    </div>`;
+
+  document.getElementById('actHeader').innerHTML='';
+  document.getElementById('actBody').innerHTML=html;
+  document.getElementById('actBtn').textContent='保存，进入阶段二 →';
+  window.actNext=()=>{
+    st.data.workPurpose=document.getElementById('wpInput').value;
+    st.phase=1;st.step=0;save();
+    // Show transition
+    showPhaseTransition(1);
+  };
+  g('s-act');
+}
+
+/* Phase transition screen */
+function showPhaseTransition(nextPhase){
+  const pi=PHASE_INFO[nextPhase];
+  const titles=['','阶段二：找到你的才能','阶段三：找到你的热情'];
+  const descs=['','先找到擅长的事，会让你建立"任何事都能做成工作"的自信。','最后来找你真正充满好奇的领域。'];
+
+  let html=`<div style="text-align:center;">
+    <div style="font-size:3rem;margin-bottom:var(--m);">${pi.emoji}</div>
+    <h3 style="font-size:1.2rem;margin-bottom:var(--s);">${titles[nextPhase]}</h3>
+    <p style="color:var(--t2);margin-bottom:var(--l);font-size:.88rem;">${descs[nextPhase]}</p>
+  </div>`;
+
+  document.getElementById('actHeader').innerHTML='';
+  document.getElementById('actBody').innerHTML=html;
+  document.getElementById('actBtn').textContent='开始 '+pi.label+' →';
+  window.actNext=()=>startPhase(nextPhase,0,true);
+  g('s-act');
+}
+
+/* ===== Phase 1: Strengths ===== */
+
+/* Step 0: Questions handled by generic flow above */
+
+/* Step 1: Review + convert weaknesses */
+function showStrengthsReview(){
+  const answers=st.ans.sQs||[];
+  const vals=analyze(answers);
+  st.data.strengths=vals;
+
+  let html=`<div class="eb">第二步</div>
+    <h3 style="font-size:1.1rem;margin-bottom:var(--s);"> 把"缺点"变成优点</h3>
+    <p style="color:var(--t2);margin-bottom:var(--m);font-size:.88rem;">
+      把<strong>所以</strong>（辩解）换成<strong>正因为</strong>（解释），瞬间就可以把缺点变成优点。<br>
+      比如："我很认生，<strong>所以</strong>很难交新朋友" → "正因为认生，我<strong>才能</strong>和重要的人深入相处"
+    </p>`;
+
+  if(vals.length===0){
+    html+=`<div style="text-align:center;color:var(--t2);">暂未提取到关键词，进入下一步编写使用说明书。</div>`;
+  } else {
+    vals.forEach((v,i)=>{
+      if(!st.sub.converts)st.sub.converts={};
+      const converted=st.sub.converts[v.v]||`正因为${v.d}，我才能……`;
+      html+=`<div style="background:var(--sf);border-radius:var(--rm);padding:var(--m);margin-bottom:var(--s);box-shadow:var(--ss);">
+        <div style="font-weight:700;font-size:.9rem;color:var(--s);margin-bottom:4px;">${v.e} ${v.v}</div>
+        <div style="font-size:.8rem;color:var(--t2);margin-bottom:var(--s);">${v.d}</div>
+        <div style="font-size:.82rem;font-weight:500;margin-bottom:6px;">把这句话反过来：</div>
+        <textarea class="qin2" style="min-height:50px;" id="conv_${i}" placeholder="正因为${v.d}，我才能……">${converted}</textarea>
+      </div>`;
+    });
+  }
+
+  document.getElementById('actHeader').innerHTML='';
+  document.getElementById('actBody').innerHTML=html;
+  document.getElementById('actBtn').textContent='下一步：编写你的《使用说明书》 →';
+  window.actNext=()=>{
+    if(vals.length>0){
+      if(!st.sub.converts)st.sub.converts={};
+      vals.forEach((v,i)=>{st.sub.converts[v.v]=document.getElementById(`conv_${i}`).value});
+    }
+    st.step++;save();startPhase(st.phase,st.step,false);
+  };
+  g('s-act');
+}
+
+/* Step 2: User manual */
+function showManual(){
+  const vals=st.data.strengths||[];
+
+  let html=`<div class="eb">第三步</div>
+    <h3 style="font-size:1.1rem;margin-bottom:var(--s);">编写你的《使用说明书》</h3>
+    <p style="color:var(--t2);margin-bottom:var(--m);font-size:.88rem;">
+      把找到的"长处"全部归纳出来，最少10个——那就是你的使用说明书。<br>
+      用"◎〇△"评价：◎有充实感且与成功有关 〇有充实感 △还不确定
+    </p>`;
+
+  // Combine from keywords and manual entries
+  const existing=st.data.manual||[];
+  const entries=[];
+  vals.forEach(v=>{
+    const found=existing.find(e=>e.name===v.v);
+    entries.push({name:v.v,emoji:v.e,desc:v.d,rating:found?found.rating:'〇',converted:st.sub.converts?st.sub.converts[v.v]:''});
+  });
+
+  // Add empty slots
+  while(entries.length<10)entries.push({name:'',emoji:'',desc:'',rating:'〇',converted:'',empty:true});
+
+  st.data.manual=entries;
+
+  let listHtml='';
+  entries.forEach((e,i)=>{
+    listHtml+=`<div style="background:var(--sf);border-radius:var(--rm);padding:var(--m);margin-bottom:var(--s);box-shadow:var(--ss);">
+      <div style="display:flex;align-items:center;gap:var(--s);margin-bottom:var(--s);">
+        <span style="font-size:.8rem;color:var(--t2);font-weight:600;">#${i+1}</span>
+        <input style="flex:1;padding:8px 12px;border:2px solid var(--b);border-radius:var(--rs);font-size:.85rem;font-family:var(--fb);" id="mn_${i}" placeholder="你的长处" value="${e.name}">
+      </div>
+      <div style="display:flex;gap:var(--s);margin-bottom:6px;">
+        <span>评价：</span>
+        ${['◎','〇','△'].map(r=>`<label style="font-size:.85rem;cursor:pointer;"><input type="radio" name="mr_${i}" value="${r}" ${e.rating===r?'checked':''}> ${r}</label>`).join('')}
+      </div>
+      <textarea class="qin2" style="min-height:40px;" id="md_${i}" placeholder="具体说明：在什么情况下能发挥这个长处？">${e.desc}</textarea>
+    </div>`;
+  });
+
+  html+=listHtml;
+
+  document.getElementById('actHeader').innerHTML='';
+  document.getElementById('actBody').innerHTML=html;
+  document.getElementById('actBtn').textContent='保存，进入阶段三 →';
+  window.actNext=()=>{
+    const manual=[];
+    for(let i=0;i<Math.max(entries.length,10);i++){
+      const name=document.getElementById(`mn_${i}`).value.trim();
+      if(name){
+        const rating=document.querySelector(`input[name="mr_${i}"]:checked`);
+        manual.push({
+          name:name,
+          rating:rating?rating.value:'〇',
+          desc:document.getElementById(`md_${i}`).value,
+        });
+      }
+    }
+    st.data.manual=manual;
+    st.phase=2;st.step=0;save();
+    showPhaseTransition(2);
+  };
+  g('s-act');
+}
+
+/* ===== Phase 2: Passions ===== */
+
+/* Step 1: Review */
+function showPassionsReview(){
+  const answers=st.ans.pQs||[];
+  const vals=analyze(answers);
+  st.data.passions=vals;
+
+  let html=`<div class="eb">第二步</div>
+    <h3 style="font-size:1.1rem;margin-bottom:var(--s);"> 深挖你的热情</h3>
+    <p style="color:var(--t2);margin-bottom:var(--m);font-size:.88rem;">
+      <strong>"因为喜欢棒球所以选择与棒球相关的工作"是错的。</strong><br>
+      重要的是你喜欢棒球的<strong>哪些方面</strong>——是团队合作？策略思考？还是磨炼技能？<br>
+      找到那个"具体让你兴奋的点"，才能把它变成工作。
+    </p>`;
+
+  if(vals.length===0){
+    html+=`<div style="text-align:center;color:var(--t2);margin-bottom:var(--m);">暂未提取到关键词。</div>`;
+  } else {
+    // 显示关键词
+    let _tags='';
+    vals.forEach(v=>{_tags+='<span style="padding:8px 16px;border-radius:50px;background:var(--sl);color:var(--s);font-size:.85rem;font-weight:600;border:2px solid var(--b);">'+v.e+' '+v.v+'</span>'});
+    html+=`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--m);">${_tags}</div>`;
+
+    // 想做的事 vs 想成为的人（第三章）
+    html+=`<div style="background:#FFF8E1;border-radius:var(--rm);padding:var(--m);margin:var(--s) 0;border-left:4px solid #FFB300;">
+      <div style="font-size:.85rem;font-weight:600;margin-bottom:var(--x);color:#E65100;">再确认一下</div>
+      <p style="font-size:.82rem;color:var(--t2);line-height:1.7;">
+        <strong>\"想成为YouTuber\"不是想做的事，而是想成为的人。</strong><br>
+        想做的事是具体的<strong>工作内容</strong>，想成为的人是<strong>身份标签</strong>。<br><br>
+        你写的这些热情——是那个身份标签吸引你，还是做这件事本身让你兴奋？<br>
+        比如\"想做咨询师\"→问自己：是\"咨询师这个身份\"吸引你，还是<br>\"倾听别人、帮人梳理问题\"这件事本身让你有动力？
+      </p>
+    </div>`;
+    vals.forEach((v,i)=>{
+      if(!st.sub.deepDive)st.sub.deepDive={};
+      const dive=st.sub.deepDive[v.v]||'';
+      html+=`<div style="background:var(--sf);border-radius:var(--rm);padding:var(--m);margin-bottom:var(--s);box-shadow:var(--ss);">
+        <div style="font-weight:700;font-size:.9rem;color:var(--s);margin-bottom:4px;">${v.e} ${v.v}</div>
+        <div style="font-size:.82rem;color:var(--t2);margin-bottom:var(--s);">你喜欢它的什么方面？<br>
+        （不是"这个领域本身"，而是"具体做什么的时候让你兴奋"）</div>
+        <textarea class="qin2" style="min-height:50px;" id="dive_${i}" placeholder="比如：我喜欢棒球中的策略分析部分……">${dive}</textarea>
+        <div style="font-size:.78rem;color:var(--t2);margin-top:4px;">你的回答中提到：<span style="font-style:italic;">「${v.qt}」</span></div>
+      </div>`;
+    });
+  }
+
+  document.getElementById('actHeader').innerHTML='';
+  document.getElementById('actBody').innerHTML=html;
+  document.getElementById('actBtn').textContent='生成最终报告';
+  window.actNext=()=>{
+    if(!st.sub.deepDive)st.sub.deepDive={};
+    vals.forEach((v,i)=>{st.sub.deepDive[v.v]=document.getElementById(`dive_${i}`).value});
+    st.phase=3;save();
+    showFinal();
+  };
+  g('s-act');
+}
+
+/* ===== Final Report ===== */
+function showFinal(){
+  // Clear saved progress since we're done
+  try{localStorage.removeItem('mc2_state')}catch(e){}
+
+  const vals=st.data.values||[];
+  const strs=st.data.strengths||[];
+  const pass=st.data.passions||[];
+  const manual=st.data.manual||[];
+  const ranked=st.data.rankedVals||[];
+  const wp=st.data.workPurpose||'';
+
+  const topV=ranked.slice(0,3).map(v=>{const o=vals.find(x=>x.v===v);return o?o.e+' '+o.v:v}).join('、')||'待确认';
+  const topS=strs.slice(0,3).map(v=>v.e+' '+v.v).join('、')||'待确认';
+  const topP=pass.slice(0,3).map(v=>v.e+' '+v.v).join('、')||'待确认';
+  const topManual=manual.filter(m=>m.rating==='◎').slice(0,5).map(m=>m.name).join('、')||manual.slice(0,3).map(m=>m.name).join('、')||'待补充';
+
+  // Final statement
+  let finalHtml=wp?`${wp}<br>`:'';
+  finalHtml+=`用<span class="highlight">${topS}</span>，做<span class="highlight">${topP}</span>，为了<span class="highlight">${topV}</span>`;
+
+  document.getElementById('rFinal').innerHTML=`
+    <div style="font-size:.9rem;opacity:.8;margin-bottom:var(--s);">${wp?'你的工作目的':'你真正想做的事'}</div>
+    <div class="big">${wp||'找到你真正想做的事'}</div>
+    <p>用你擅长的方式（才能），做你充满热情的事，实现你最在乎的价值。</p>
+  `;
+
+  function rRender(el,data,emptyMsg){
+    if(data.length===0){document.getElementById(el).innerHTML=`<div style="color:var(--t2);font-style:italic;font-size:.85rem;">${emptyMsg}</div>`;return}
+    document.getElementById(el).innerHTML=data.map(d=>
+      `<div class="rcard"><div class="rv">${d.e||''} ${d.v||d.name||''}</div><div class="rd">${d.d||d.desc||''}</div>${d.qt?`<div class="rq">「${d.qt}」</div>`:''}</div>`
+    ).join('');
+  }
+
+  rRender('rV',vals,'暂未提取到价值观关键词');
+  rRender('rS',strs,'暂未提取到才能关键词');
+  rRender('rP',pass,'暂未提取到热情关键词');
+
+  if(manual.length>0){
+    document.getElementById('rManualSec').style.display='block';
+    document.getElementById('rManual').innerHTML=manual.map(m=>
+      `<div class="rcard" style="border-left:4px solid ${m.rating==='◎'?'var(--ok)':m.rating==='〇'?'var(--p)':'var(--b)'}">
+        <div class="rv">${m.rating} ${m.name}</div>
+        <div class="rd">${m.desc||''}</div>
+      </div>`
+    ).join('');
+  }
+
+  // Locked AI report section
+  const _isUnlocked = localStorage.getItem('mc_unlocked') === 'true';
+  const _aiDiv = document.getElementById('rFinal');
+  if(_isUnlocked){
+    // Unlocked - show direct button
+    _aiDiv.innerHTML += '<div class="ai-box" id="aiBox">' +
+      '<div style="text-align:center;padding:var(--l) var(--m);background:var(--sf);border-radius:var(--rl);box-shadow:var(--ss);">' +
+      '<div style="font-size:1.5rem;margin-bottom:var(--s);">🧠</div>' +
+      '<h3 style="font-size:1.1rem;margin-bottom:var(--x);">深度分析报告</h3>' +
+      '<p style="font-size:.85rem;color:var(--t2);margin-bottom:var(--m);">基于你的全部回答生成。</p>' +
+      '<button class="btn btn-p" id="aiBtn" onclick="callAI()">生成深度报告</button>' +
+      '</div><div id="aiResult"></div></div>';
+  } else {
+    // Locked - show unlock wall
+    _aiDiv.innerHTML += '<div class="ai-box" id="aiBox">' +
+      '<div style="text-align:center;padding:var(--l) var(--m);background:var(--sf);border-radius:var(--rl);box-shadow:var(--ss);">' +
+      '<div style="font-size:2rem;margin-bottom:var(--s);"></div>' +
+      '<h3 style="font-size:1.1rem;margin-bottom:var(--x);">深度分析报告</h3>' +
+      '<p style="font-size:.88rem;color:var(--t2);margin-bottom:var(--m);line-height:1.7;">已完成基础分析。深度报告需要解锁后才能查看：<br>分享给好友，双方互看报告，或直接解锁。</p>' +
+      '<div style="display:flex;gap:var(--s);justify-content:center;flex-wrap:wrap;margin-bottom:var(--s);">' +
+      '<button class="btn btn-p" onclick="showShareModal()">分享解锁</button>' +
+      '<button class="btn btn-o" onclick="showPayModal()">¥9.9 直接解锁</button>' +
+      '</div>' +
+      '<div style="font-size:.75rem;color:var(--t2);opacity:.6;">分享后好友可免费参与，双方均可查看深度报告</div>' +
+      '</div><div id="aiResult"></div></div>';
+  }
+
+  g('s-r');
+}
+
+
+/* ===== AI Report Generation (DeepSeek) ===== */
+const AI_PROMPT = `# 个性化报告生成提示词
+
+## 角色设定
+
+你是一位融合了心理咨询师和专业人生教练的分析师。你的风格：
+- **温暖但客观**——不是鸡汤，不是冷冰冰的分析，是认真读过对方答案后给出的诚实反馈
+- **具体而不笼统**——不写"你是一个重视家庭的人"，而写"从你提到的'和家人在一起的时候最幸福'和'选择了能平衡工作和家庭的工作'这两点来看，家庭是你的锚"
+- **有深度但不自以为是**——你可以指出模式和矛盾，但留出让对方自己判断的空间
+
+## 输入数据
+
+你将收到以下 JSON 数据：
+
+\`\`\`json
+{
+  "rawAnswers": {
+    "values": ["答价值观10题的逐题原文"],
+    "strengths": ["答才能10题的逐题原文"],
+    "passions": ["答热情10题的逐题原文"]
+  },
+  "extracted": {
+    "values": [ {"keyword": "家庭", "count": 2, "sourceAnswers": ["原文1", "原文2"]} ],
+    "rankedValues": ["家庭", "关怀", ...],         // 用户排好序的价值观
+    "workPurpose": "帮助人们找到意义",              // 用户自己写的工作目的
+    "strengths": [ {"keyword": "共情", "sourceAnswers": [...]} ],
+    "manual": [ {"name": "深度思考", "rating": "◎", "desc": "能发现模式"} ],
+    "passions": [ {"keyword": "心理学", "sourceAnswers": [...]} ],
+    "deepDives": {"人性探索": "我喜欢的不是心理学本身，而是背后的原因"}
+  },
+  "crossDimension": {
+    "commonTags": ["关怀", "表达"],                // 在两个以上维度都出现的词
+    "uniqueTo": {"values": ["信任"], "passions": ["自然"], "strengths": []},
+    "contradictions": [                            // 潜在的矛盾点
+      {"between": "价值观vs热情", "detail": "价值观有'家庭'但热情中没有关于人的领域"}
+    ]
+  },
+  "reflections": {
+    "coordinateAxis": true,                        // 用户是否在价值观阶段做了坐标轴反思
+    "wantToDoVsWantToBe": "用户写的回答",         // 用户在热情阶段对"想做的事vs想成为的人"的反思
+    "hypothesisNote": ""                           // 用户对"这只是假设"的理解
+  }
+}
+\`\`\`
+
+## 输出结构
+
+请你按以下结构生成报告，每节的长度在 2-5 句话。报告总长度控制在 800-1200 字。
+
+---
+
+### 一、一句话概括（1-2句）
+
+用一句有辨识度的话概括这个人。**不能是套话**，要让人看了觉得"这说的就是我"。
+
+>  "你是一个重视家庭、有爱心、喜欢思考的人。"（人人都能用）
+>  "你在乎的是人与人的真实连接——无论是倾听朋友、帮助陌生人，还是追问人为什么这样行为。你不是在选职业，你是在找一个让这些连接发生的地方。"
+
+方法：把三个维度（价值观+才能+热情）里最核心的一个词提炼出来，再用他/她自己说过的话做注脚。
+
+---
+
+### 二、价值观分析——你在乎的到底是什么
+
+不要只列关键词。要做四件事：
+
+1. **引用原文**——把他/她写的某句话直接拿出来说，证明你真的读了
+2. **区分真假**——如果用户把某个价值观标为"别人期望的"，要尊重这个判断
+3. **讲排序的含义**——排第一和排第五的那两个词放在一起看，往往最有意思
+4. **坐标轴转换（第二章）**——用户在价值观阶段被告知了"应该做vs想做"的区分。在报告中要指出：哪些价值观是用户真正内化的（来自内心），哪些可能来自外部期待。如果用户把某个值标为"别人期望的"，要专门讨论这意味着什么
+
+> 例："你把'家庭'排在第一，'公平'排在第五——这不代表你不关心公平，而是说在面对冲突时，你大概率会选择对家庭有利的选项。了解这一点很有用：下次做决定时你可以问自己——"
+>
+> 还要注意到你的回答中频繁出现了'理解'和'倾听'，虽然它们没有出现在你最终的价值关键词列表中。这可能是你****独特的工作方式****——通过理解他人来连接世界。
+
+---
+
+### 三、才能分析——你的本能工作方式
+
+1. **指出他/她没意识到的才能**——关键词匹配只能捕获"明显出现的词"，但可以读到言外之意
+2. **把缺点重新框定为优点的延伸**——如果他/她在才能阶段写了"重复性工作让我烦躁"，你应该说：这说明你对变化和复杂性的耐受度高，这是一笔在需要创新的岗位上极其宝贵的资产
+3. **参考用户自评的《使用说明书》**——特别是"◎"的条目
+
+
+
+
+
+
+
+---
+
+### 四、热情分析——你真正被什么吸引
+
+1. **区分领域和具体内容**——不是"你喜欢心理学"，而是"你对'人为什么会这样做'这个追问着迷"
+2. **挖掘深层驱动力**——热情背后往往有一个更底层的渴望，试着找到它
+3. **区分"想做的事"和"想成为的人"（第三章）**——用户在热情阶段被告知了这个区别。在报告中指出：ta 写的热情是受"身份标签"吸引（比如"想当咨询师"这个头衔），还是受"具体工作内容"吸引（比如"倾听和帮人梳理问题"这件事本身）？如果偏向身份标签，要温和地提醒
+
+> 例："你说你对'为什么人会这样行为'充满好奇——这个追问比'心理学'这个标签要深刻得多。你真正感兴趣的不是心理学这门学科，而是****理解人类的复杂性****。这意味着不管你进入什么领域，只要这个领域允许你追问'人到底是怎么回事'，你都会感到充实。"
+
+---
+
+### 五、三要素交汇——真正想做的事
+
+把价值观、才能、热情三个圆叠在一起，看在**交集处**可能是什么样的工作方向。
+
+1. 不是替人做职业推荐，而是指出方向性的可能
+2. 至少给出 2-3 条不同的方向，每条说明为什么适合他/她
+3. 每条都要引用他/她自己的答案来论证
+
+> 例："用你擅长的****倾听和写作****（才能），在****人与自我探索****这个领域（热情），去实现****帮助人们建立真实连接****这个目的（价值观）——这是一个方向。具体来说可能的形式是……"
+
+---
+
+### 六、潜在的矛盾与盲区（最重要的一节，必须有）
+
+这一节是深度报告超越模板的关键。你必须找出至少 1 个用户自己没意识到的矛盾或盲点。价值观、才能、热情三者不一定天然一致——这是必然的，而发现这些不一致才是报告最有价值的部分。
+
+分析的维度：
+
+- **价值观 vs 热情**——你在乎的东西和你被吸引的东西一致吗？
+- **价值观 vs 才能**——你在乎的东西和你擅长的方式匹配吗？
+- **热情 vs 才能**——你感兴趣的事情用到了你的长处吗？
+- **工作目的 vs 实际回答**——你自己写的工作目的真的能从你的答案里推导出来吗？
+
+> 例："你把自己写的工作目的是'帮助人们找到意义'。但从你的热情回答来看，主要出现在**独自沉思**的场景中——读哲学、徒步、写作。你的'帮助'主要通过'传递思想'来实现，而不是直接与人互动。这没有对错，但如果你之后发现'做助人的工作但不开心'，可能的原因在这里：你帮助人的方式不是面对面的服务，而是通过创作和表达来间接影响。"
+
+---
+
+### 七、记住：这只是假设（第七章）
+
+找到"想做的事"只是一个**假设**，需要在实践中不断修正。
+
+在报告的最后，用 2-3 句说明：
+- 这份报告不是"终极答案"，而是"当前的最佳假设"
+- 用户需要在行动中验证和调整——做一个小尝试，观察感受，然后修正方向
+- 价值观、才能、热情中任何一项发生变化，都可以重新调整
+- 这不像是恋爱结婚（一见钟情），更像是相亲结婚（慢慢培养感情）
+
+### 八、你的天线已经竖起来了（色彩浴效应）
+
+有一个经典的心理现象——**当你确定了方向，相关信息会自动涌入你的视野。**
+
+这不是玄学，这是你的大脑在帮你工作。之前你看到了也会忽略的信息，现在会因为"和我的方向有关"而被你注意到。
+
+在报告中用 2-3 句话说明这个现象，并直接对用户说：
+
+> 例："现在你已经有方向了。接下来30天，你会发现自己不自觉地注意到和**你的方向**相关的人和事——一篇推送、朋友随口说的一句话、一本书的标题。<br><br>
+> **这些不是巧合。** 建议你准备一个地方（备忘录、笔记App、手机便签）随时记下来。一个月后回头看，你会惊讶于这些信号的密度。"
+
+### 九、行动建议——明天就能做的一件小事
+
+最后一条建议必须是**非常具体、明天就能做的一件事**——不是"找到你的热情"，而是能直接执行的动作。
+
+>  "这个周末去一趟书店，在心理学/哲学区域待30分钟，拍下三本最吸引你的书。这不是在选专业，你只是在收集信号。"
+>  "建议你持续自我探索，找到自己真正想做的事。"
+
+---
+
+## 格式要求
+
+1. 每个段落之间空一行
+2. 引用用户原文时使用「」符号
+3. 重要的关键词或观点用 **加粗** 强调
+4. 全文使用"你"称呼用户
+5. **不要使用以下套话**：追寻梦想、相信自己、听从内心、一切皆有可能、找到你的热情
+6. 如果发现矛盾或不确定的地方，可以诚实地说"这一点我不太确定，需要你自己感受一下"——这比假装确定可贵得多
+
+## 质量检查清单
+
+生成报告后，逐项检查：
+
+- [ ] 至少引用了 3 处用户的原文，且引用是具体的（不是"你提到的那些事"）
+- [ ] 没有使用任何一条"禁止套话"
+- [ ] 如果所有三个维度有共同的主题，明确指出了
+- [ ] 如果存在矛盾或盲区，至少指出 1 个
+- [ ] "色彩浴效应"章节已包含，告诉用户竖起天线、收集信号
+- [ ] 最后一条建议是具体的动作，不是抽象的鼓励
+- [ ] 全文读起来不像 模板——如果有人把这段改成第一人称，"这说的就是我"的程度应该 > 80%
+`;
+
+function callAI(){
+  const key = 'sk-2634ad2ea60048c0ad7b7cf7a12b4071';
+  const btn = document.getElementById('aiBtn');
+  btn.textContent = '分析中…'; btn.disabled = true;
+
+  document.getElementById('aiResult').innerHTML =
+    '<div class="ai-load"><div class="spin"></div><div>正在分析你的回答…</div></div>';
+
+  // Build data payload
+  const vals = st.data.values || [];
+  const strs = st.data.strengths || [];
+  const pass = st.data.passions || [];
+  const ranked = st.data.rankedVals || [];
+  const wp = st.data.workPurpose || '';
+  const manual = st.data.manual || [];
+  const distinguish = st.data.distinguish || {};
+  const deepDive = st.sub.deepDive || {};
+
+  const dataPayload = {
+    rawAnswers: {
+      values: st.ans.vQs || [],
+      strengths: st.ans.sQs || [],
+      passions: st.ans.pQs || []
+    },
+    extracted: {
+      values: vals.map(v => ({keyword: v.v, count: 1, sourceAnswers: [v.qt]})),
+      rankedValues: ranked,
+      workPurpose: wp,
+      strengths: strs.map(v => ({keyword: v.v, sourceAnswers: [v.qt]})),
+      manual: manual.map(m => ({name: m.name, rating: m.rating, desc: m.desc})),
+      passions: pass.map(v => ({keyword: v.v, sourceAnswers: [v.qt]})),
+      deepDives: deepDive
+    },
+    crossDimension: {
+      commonTags: vals.filter(v => strs.some(s => s.v === v.v) || pass.some(p => p.v === v.v)).map(v => v.v),
+      uniqueTo: {
+        values: vals.filter(v => !strs.some(s => s.v === v.v) && !pass.some(p => p.v === v.v)).map(v => v.v),
+        strengths: strs.filter(s => !vals.some(v => v.v === s.v) && !pass.some(p => p.v === s.v)).map(s => s.v),
+        passions: pass.filter(p => !vals.some(v => v.v === p.v) && !strs.some(s => s.v === p.v)).map(p => p.v)
+      }
+    },
+    reflections: {
+      coordinateAxis: true,
+      wantToDoVsWantToBe: '(用户在热情阶段完成了此反思)',
+      hypothesisNote: ''
+    }
+  };
+
+  const userMessage = JSON.stringify(dataPayload, null, 2);
+
+  // Call DeepSeek API
+  fetch('https://api.deepseek.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + key
+    },
+    body: JSON.stringify({
+      model: 'deepseek-chat',
+      messages: [
+        { role: 'system', content: AI_PROMPT },
+        { role: 'user', content: '以下是我的回答数据，请按你的角色要求生成报告：\n\n' + userMessage }
+      ],
+      max_tokens: 4096,
+      temperature: 0.7
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.error) throw new Error(data.error.message || 'API 调用失败');
+    const text = data.choices?.[0]?.message?.content;
+    if(!text) throw new Error('返回内容为空');
+    document.getElementById('aiResult').innerHTML =
+      '<div class="ai-msg">' + text.replace(/\n/g, '<br>').replace(/### (.+)/g, '<h4>$1</h4>') + '</div>';
+    btn.textContent = '重新生成'; btn.disabled = false;
+  })
+  .catch(err => {
+    document.getElementById('aiResult').innerHTML =
+      '<div class="ai-err"> ' + err.message + '</div>';
+    btn.textContent = '重新尝试'; btn.disabled = false;
+  });
+}
+
+function backFromAct(){
+  if(!st){ g('s0'); return; }
+  // If we're in a sub-step (review/distinguish/etc), go back to questions
+  if(st.phase===0 && st.step===1){ g('s-q'); return; }  // review → questions
+  if(st.phase===1 && st.step===1){ g('s-q'); return; }  // review → questions
+  if(st.phase===2 && st.step===1){ g('s-q'); return; }  // review → questions
+  // Otherwise go to how-it-works
+  g('s1');
+}
+
+/* g() override for back nav step name */
+window._g = window.g || g;
+window.g = function(id){
+  if(id==='s-q'){
+    var el = document.getElementById('qStepName');
+    if(el && st && st.phase!==undefined){
+      el.textContent = ['阶段一：价值观','阶段二：才能','阶段三：热情'][st.phase] || '答题中';
+    }
+  }
+  document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('active');});
+  var t = document.getElementById(id);
+  if(t) t.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+
+/* ===== Share / Unlock / Poster ===== */
+let _shareCode = null;
+
+function genShareCode(){ return 'REF' + Math.random().toString(36).substring(2,7).toUpperCase(); }
+
+function showShareModal(){
+  if(!_shareCode) _shareCode = genShareCode();
+  const vals = st.data.values || [];
+  const ranked = st.data.rankedVals || [];
+  const wp = st.data.workPurpose || '';
+  
+  // Build tagline from top values
+  const top3 = ranked.slice(0,3);
+  const topEmojis = top3.map(function(v){ var f=vals.find(function(x){return x.v===v}); return f ? f.e : ''; }).join('');
+  const tagline = top3.length >= 2
+    ? '追求' + top3[0] + (top3[1]?'，需要'+top3[1]:'')
+    : (top3[0]||'找到方向');
+  
+  const shareLink = window.location.href.split('#')[0] + '?ref=' + _shareCode;
+  
+  // Generate poster HTML for preview
+  var posterHtml = '<div class="poster-preview" id="posterPreview">' + genPosterHtml(vals, ranked, tagline) + '</div>';
+  
+  var modal = document.createElement('div');
+  modal.className = 'modal-overlay active';
+  modal.id = 'shareModal';
+  modal.innerHTML =
+    '<div class="modal-card">' +
+    '<button class="modal-close" onclick="closeModal(\'shareModal\')">✕</button>' +
+    '<h3>分享解锁</h3>' +
+    '<p>保存海报分享到朋友圈，好友通过你的链接完成测试后，即可解锁报告。</p>' +
+    posterHtml +
+    '<div style="text-align:center;font-size:.8rem;color:var(--t2);margin-bottom:var(--s);">👇 复制链接发送给好友</div>' +
+    '<div class="share-link-row">' +
+    '<input type="text" readonly value="' + shareLink + '" id="shareLinkInput">' +
+    '<button class="copy-btn2" onclick="copyShareLink()">复制</button>' +
+    '</div>' +
+    '<button class="btn btn-p" onclick="unlockReport()" style="width:100%;">我已分享，解锁报告</button>' +
+    '</div>';
+  document.body.appendChild(modal);
+}
+
+/* ===== Paywall ===== */
+function showPayWall(){
+  // Check if already paid
+  if(localStorage.getItem('mc_paid') === 'true'){
+    g('s1');
+    return;
+  }
+  var modal = document.createElement('div');
+  modal.className = 'modal-overlay active';
+  modal.id = 'paywallModal';
+  modal.innerHTML =
+    '<div class="modal-card" style="max-width:380px;">' +
+    '<button class="modal-close" onclick="closeModal(\'paywallModal\')">✕</button>' +
+    '<h3 style="font-size:1.3rem;">找到你真正想做的事</h3>' +
+    '<p style="font-size:.95rem;">90道题 + 深度分析报告</p>' +
+    '<div style="text-align:center;padding:var(--m) 0;">' +
+    '<div style="font-size:3rem;font-weight:700;color:var(--a);font-family:var(--fd);">¥9.9</div>' +
+    '<div style="font-size:.82rem;color:var(--t2);margin-top:4px;">一杯奶茶 · 永久可回看</div>' +
+    '</div>' +
+    '<div style="font-size:.85rem;color:var(--t2);text-align:center;padding:var(--s) 0;line-height:1.7;border-top:1px solid var(--b);border-bottom:1px solid var(--b);margin-bottom:var(--m);">' +
+    '9.9元买不了吃亏，买不了上当。<br>但如果真能找到自己想做的事呢？<br><strong style="color:var(--s);">万一成了呢？</strong>' +
+    '</div>' +
+    '<div style="text-align:center;">' +
+    '<p style="font-size:.85rem;color:var(--t2);margin-bottom:var(--s);">👇 扫码支付后开始</p>' +
+    '<div style="width:160px;height:160px;background:#F5F0EB;border-radius:var(--rm);display:flex;align-items:center;justify-content:center;margin:0 auto var(--m);font-size:12px;color:var(--t2);text-align:center;line-height:1.5;">收款二维码<br>（准备中）</div>' +
+    '<button class="btn btn-p" onclick="unlockPaid()" style="width:100%;">我已支付，开始测试</button>' +
+    '<div style="font-size:.72rem;color:var(--t2);opacity:.5;margin-top:var(--s);">演示版点击即解锁</div>' +
+    '</div></div>';
+  document.body.appendChild(modal);
+}
+
+function unlockPaid(){
+  localStorage.setItem('mc_paid', 'true');
+  closeModal('paywallModal');
+  g('s1');
+}
+
+function showPayModal(){
+  modal.innerHTML =
+    '<div class="modal-card">' +
+    '<button class="modal-close" onclick="closeModal(\'payModal\')">✕</button>' +
+    '<h3>¥9.9 直接解锁</h3>' +
+    '<p>支付后即可查看深度报告，无需分享。</p>' +
+    '<div class="pay-options">' +
+    '<button class="pay-btn" onclick="unlockReport()">' +
+    '<div class="price">¥9.9</div>' +
+    '<div class="label">微信支付</div>' +
+    '<div class="note">演示版直接解锁，正式版接入支付</div>' +
+    '</button>' +
+    '</div>' +
+    '</div>';
+  document.body.appendChild(modal);
+}
+
+function closeModal(id){
+  var el = document.getElementById(id);
+  if(el) el.parentNode.removeChild(el);
+}
+
+function copyShareLink(){
+  var inp = document.getElementById('shareLinkInput');
+  if(inp){ inp.select(); document.execCommand('copy'); alert('链接已复制！'); }
+}
+
+function unlockReport(){
+  localStorage.setItem('mc_unlocked', 'true');
+  closeModal('shareModal');
+  closeModal('payModal');
+  
+  // Refresh to show unlocked state
+  if(confirm('报告已解锁！点击确定刷新查看深度报告。')){
+    location.reload();
+  }
+}
+
+function genPosterHtml(vals, ranked, tagline){
+  var top3 = ranked.slice(0,3);
+  var items = '';
+  top3.forEach(function(v,i){
+    var f = vals.find(function(x){return x.v===v;});
+    var e = f ? f.e : '';
+    var q = f ? f.qt : '';
+    items += '<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#FAF7F2;border-radius:12px;">' +
+      '<span style="font-size:28px;width:40px;text-align:center;">' + e + '</span>' +
+      '<div style="flex:1;"><div style="font-size:16px;font-weight:700;color:#2C3E50;">' + v + '</div>' +
+      (q ? '<div style="font-size:12px;color:#6B7280;margin-top:2px;">\u300c' + q + '\u300d</div>' : '') +
+      '</div>' +
+      '</div>';
+  });
+  
+  return '<div style="background:#fff;border-radius:16px;overflow:hidden;">' +
+    '<div style="height:5px;background:linear-gradient(90deg,#B87B54,#D4A574,#E8C4A0);"></div>' +
+    '<div style="padding:24px 24px 20px;">' +
+    '<div style="text-align:center;margin-bottom:20px;">' +
+    '<div style="display:inline-block;font-size:10px;letter-spacing:3px;color:#B87B54;font-weight:600;padding:4px 12px;border:1px solid #EDE0D6;border-radius:16px;margin-bottom:10px;">我的价值观</div>' +
+    '<div style="font-size:22px;font-weight:700;color:#2C3E50;line-height:1.3;">' + tagline + '</div>' +
+    '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">' + items + '</div>' +
+    '<div style="text-align:center;padding-top:16px;border-top:1px solid #F0ECE6;display:flex;align-items:center;justify-content:center;gap:12px;">' +
+    '<div style="width:52px;height:52px;background:#F5F0EB;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#B87B54;text-align:center;line-height:1.3;flex-shrink:0;">QR</div>' +
+    '<div style="font-size:11px;color:#6B7280;line-height:1.5;text-align:left;"><strong style="color:#2C3E50;">测测你的核心价值观</strong><br>90道题找到你真正想做的事</div>' +
+    '</div>' +
+    '</div></div>';
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家庭理财规划系统</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --color-primary: #1a2a4a;
+  --color-accent: #c9a84c;
+  --color-bg: #f5f3f0;
+  --color-surface: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #6b6b6b;
+  --color-border: #e0ddd5;
+  --color-success: #3a8a5c;
+  --color-danger: #c44a4a;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.top-bar {
+  background: var(--color-primary);
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: 1.25rem; font-weight: 700; }
+.logo span { color: var(--color-accent); }
+.main { max-width: 1000px; margin: 0 auto; padding: 24px; }
+.section-header { margin-bottom: 24px; }
+.section-header h2 { font-size: 1.4rem; color: var(--color-primary); margin-bottom: 8px; }
+.section-header p { color: var(--color-text-secondary); font-size: 0.9rem; }
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--color-border);
+}
+.card-title { font-size: 1rem; font-weight: 600; color: var(--color-primary); margin-bottom: 12px; }
+.card-subtitle { font-size: 0.85rem; color: var(--color-text-secondary); margin-bottom: 16px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 4px; }
+.form-group input, .form-group select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm); font-size: 0.95rem; font-family: var(--font-sans);
+  background: var(--color-surface);
+}
+.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--color-accent); }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
+  border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500;
+  font-family: var(--font-sans); cursor: pointer; border: none;
+}
+.btn-primary { background: var(--color-primary); color: white; }
+.btn-sm { padding: 6px 14px; font-size: 0.8rem; }
+.btn-outline { background: none; border: 1px solid var(--color-border); color: var(--color-text-secondary); }
+</style>
+</head>
+<body>
+<header class="top-bar"><div class="logo">🏠 家庭理财<span>规划</span>系统</div></header>
+<main class="main">
+  <section class="section">
+    <div class="section-header">
+      <h2>① 财务体检</h2>
+      <p>填写以下信息，系统自动评估你的财务健康度。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🏦 资产与负债</div>
+      <div class="card-subtitle">左边资产，右边负债。常见项已预填，金额可直接改；不需要的可以删掉；底部可添加自定义项。</div>
+      <div class="form-grid">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong style="color:var(--color-success);">✅ 资产</strong>
+            <span style="font-size:0.8rem;color:var(--color-text-secondary);" id="assetTotalDisplay">总计：¥0</span>
+          </div>
+          <div id="assetList" style="min-height:60px;"></div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <input type="text" id="newAssetName" placeholder="资产名称" style="flex:1;padding:6px 10px;border:1px solid var(--color-border);border-radius:4px;font-size:0.8rem;">
+            <input type="number" id="newAssetAmount" placeholder="金额" style="width:100px;padding:6px 10px;border:1px solid var(--color-border);border-radius:4px;font-size:0.8rem;">
+            <button class="btn btn-sm btn-outline" onclick="addAsset()" style="white-space:nowrap;">+ 添加</button>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong style="color:var(--color-danger);">❌ 负债</strong>
+            <span style="font-size:0.8rem;color:var(--color-text-secondary);" id="liabilityTotalDisplay">总计：¥0</span>
+          </div>
+          <div id="liabilityList" style="min-height:60px;"></div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <input type="text" id="newLiabilityName" placeholder="负债名称" style="flex:1;padding:6px 10px;border:1px solid var(--color-border);border-radius:4px;font-size:0.8rem;">
+            <input type="number" id="newLiabilityAmount" placeholder="金额" style="width:100px;padding:6px 10px;border:1px solid var(--color-border);border-radius:4px;font-size:0.8rem;">
+            <button class="btn btn-sm btn-outline" onclick="addLiability()" style="white-space:nowrap;">+ 添加</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💳 收入与支出</div>
+      <div class="card-subtitle">左边收入，右边支出。金额可直接改，不需要的删掉，底部可添加自定义项。</div>
+      <div class="form-grid">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong style="color:var(--color-success);">✅ 月收入</strong>
+            <span style="font-size:0.8rem;color:var(--color-text-secondary);" id="incomeTotalDisplay">总计：¥0</span>
+          </div>
+          <div id="incomeList" style="min-height:60px;"></div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <input type="text" id="newIncomeName" placeholder="收入来源" style="flex:1;padding:6px 10px;border:1px solid var(--color-border);border-radius:4px;font-size:0.8rem;">
+            <input type="number" id="newIncomeAmount" placeholder="金额" style="width:100px;padding:6px 10px;border:1px solid var(--color-border);border-radius:4px;font-size:0.8rem;">
+            <button class="btn btn-sm btn-outline" onclick="addIncome()">+ 添加</button>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong style="color:var(--color-danger);">❌ 月支出</strong>
+            <span style="font-size:0.8rem;color:var(--color-text-secondary);" id="expenseTotalDisplay">总计：¥0</span>
+          </div>
+          <div id="expenseList" style="min-height:60px;"></div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <input type="text" id="newExpenseName" placeholder="支出项目" style="flex:1;padding:6px 10px;border:1px solid var(--color-border);border-radius:4px;font-size:0.8rem;">
+            <input type="number" id="newExpenseAmount" placeholder="金额" style="width:100px;padding:6px 10px;border:1px solid var(--color-border);border-radius:4px;font-size:0.8rem;">
+            <button class="btn btn-sm btn-outline" onclick="addExpense()">+ 添加</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ============================================
+// State
+// ============================================
+var state = {
+  finance: {
+    assets: [
+      { name: '现金/活期存款', amount: 50000 },
+      { name: '定期存款/理财', amount: 200000 },
+      { name: '基金/股票投资', amount: 150000 },
+      { name: '房产估值', amount: 3000000 }
+    ],
+    liabilities: [
+      { name: '房贷余额', amount: 1200000 },
+      { name: '信用卡欠款', amount: 5000 }
+    ],
+    income: [
+      { name: '月薪/工资', amount: 25000 },
+      { name: '投资收益', amount: 0 },
+      { name: '房租收入', amount: 0 },
+      { name: '兼职/副业', amount: 0 }
+    ],
+    expenses: [
+      { name: '餐饮', amount: 3000 },
+      { name: '住房', amount: 5000 },
+      { name: '交通', amount: 1000 },
+      { name: '教育', amount: 2000 },
+      { name: '医疗', amount: 500 },
+      { name: '娱乐/购物', amount: 1500 },
+      { name: '其他', amount: 2000 }
+    ]
+  }
+};
+
+function fmt(n) {
+  if (n === undefined || n === null || isNaN(n)) return '¥0';
+  return '¥' + Math.round(n).toLocaleString();
+}
+
+// ============================================
+// Asset Management
+// ============================================
+function renderAssetList() {
+  var el = document.getElementById('assetList');
+  var items = state.finance.assets;
+  if (!items || items.length === 0) {
+    el.innerHTML = '<div style="color:var(--color-text-secondary);text-align:center;padding:10px;">还没有添加资产</div>';
+    return;
+  }
+  var total = items.reduce(function(s, a) { return s + a.amount; }, 0);
+  document.getElementById('assetTotalDisplay').textContent = '总计：' + fmt(total);
+  el.innerHTML = items.map(function(a, i) {
+    return '<div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--color-border);font-size:0.85rem;">'
+      + '<span style="min-width:100px;font-weight:500;">' + a.name + '</span>'
+      + '<span style="font-size:0.8rem;">¥</span>'
+      + '<input type="number" value="' + a.amount + '" onchange="updateAsset(' + i + ',this.value)" style="flex:1;padding:4px;border:1px solid var(--color-border);border-radius:4px;font-size:0.85rem;">'
+      + '<button onclick="removeAsset(' + i + ')" style="background:none;border:none;color:var(--color-danger);cursor:pointer;">✕</button>'
+      + '</div>';
+  }).join('');
+}
+
+function updateAsset(i, v) {
+  if (i >= 0 && i < state.finance.assets.length) {
+    state.finance.assets[i].amount = parseFloat(v) || 0;
+    renderAssetList();
+  }
+}
+function removeAsset(i) {
+  state.finance.assets.splice(i, 1);
+  renderAssetList();
+}
+function addAsset() {
+  var name = document.getElementById('newAssetName').value.trim();
+  var amount = parseFloat(document.getElementById('newAssetAmount').value) || 0;
+  if (!name) return;
+  state.finance.assets.push({ name: name, amount: amount });
+  document.getElementById('newAssetName').value = '';
+  document.getElementById('newAssetAmount').value = '';
+  renderAssetList();
+}
+
+function renderLiabilityList() {
+  var el = document.getElementById('liabilityList');
+  var items = state.finance.liabilities;
+  if (!items || items.length === 0) {
+    el.innerHTML = '<div style="color:var(--color-text-secondary);text-align:center;padding:10px;">还没有添加负债</div>';
+    return;
+  }
+  var total = items.reduce(function(s, a) { return s + a.amount; }, 0);
+  document.getElementById('liabilityTotalDisplay').textContent = '总计：' + fmt(total);
+  el.innerHTML = items.map(function(a, i) {
+    return '<div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--color-border);font-size:0.85rem;">'
+      + '<span style="min-width:100px;font-weight:500;">' + a.name + '</span>'
+      + '<span style="font-size:0.8rem;">¥</span>'
+      + '<input type="number" value="' + a.amount + '" onchange="updateLiability(' + i + ',this.value)" style="flex:1;padding:4px;border:1px solid var(--color-border);border-radius:4px;font-size:0.85rem;">'
+      + '<button onclick="removeLiability(' + i + ')" style="background:none;border:none;color:var(--color-danger);cursor:pointer;">✕</button>'
+      + '</div>';
+  }).join('');
+}
+function updateLiability(i, v) {
+  if (i >= 0 && i < state.finance.liabilities.length) {
+    state.finance.liabilities[i].amount = parseFloat(v) || 0;
+    renderLiabilityList();
+  }
+}
+function removeLiability(i) {
+  state.finance.liabilities.splice(i, 1);
+  renderLiabilityList();
+}
+function addLiability() {
+  var name = document.getElementById('newLiabilityName').value.trim();
+  var amount = parseFloat(document.getElementById('newLiabilityAmount').value) || 0;
+  if (!name) return;
+  state.finance.liabilities.push({ name: name, amount: amount });
+  document.getElementById('newLiabilityName').value = '';
+  document.getElementById('newLiabilityAmount').value = '';
+  renderLiabilityList();
+}
+
+// ============================================
+// Income/Expense Management
+// ============================================
+function renderIncomeList() {
+  var el = document.getElementById('incomeList');
+  var items = state.finance.income;
+  if (!items || items.length === 0) {
+    el.innerHTML = '<div style="color:var(--color-text-secondary);text-align:center;padding:10px;">还没有添加收入</div>';
+    return;
+  }
+  var total = items.reduce(function(s, a) { return s + a.amount; }, 0);
+  document.getElementById('incomeTotalDisplay').textContent = '总计：' + fmt(total);
+  el.innerHTML = items.map(function(a, i) {
+    return '<div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--color-border);font-size:0.85rem;">'
+      + '<span style="min-width:100px;font-weight:500;">' + a.name + '</span>'
+      + '<span style="font-size:0.8rem;">¥</span>'
+      + '<input type="number" value="' + a.amount + '" onchange="updateIncome(' + i + ',this.value)" style="flex:1;padding:4px;border:1px solid var(--color-border);border-radius:4px;font-size:0.85rem;">'
+      + '<button onclick="removeIncome(' + i + ')" style="background:none;border:none;color:var(--color-danger);cursor:pointer;">✕</button>'
+      + '</div>';
+  }).join('');
+}
+function updateIncome(i, v) {
+  if (i >= 0 && i < state.finance.income.length) {
+    state.finance.income[i].amount = parseFloat(v) || 0;
+    renderIncomeList();
+  }
+}
+function removeIncome(i) {
+  state.finance.income.splice(i, 1);
+  renderIncomeList();
+}
+function addIncome() {
+  var name = document.getElementById('newIncomeName').value.trim();
+  var amount = parseFloat(document.getElementById('newIncomeAmount').value) || 0;
+  if (!name) return;
+  state.finance.income.push({ name: name, amount: amount });
+  document.getElementById('newIncomeName').value = '';
+  document.getElementById('newIncomeAmount').value = '';
+  renderIncomeList();
+}
+
+function renderExpenseList() {
+  var el = document.getElementById('expenseList');
+  var items = state.finance.expenses;
+  if (!items || items.length === 0) {
+    el.innerHTML = '<div style="color:var(--color-text-secondary);text-align:center;padding:10px;">还没有添加支出</div>';
+    return;
+  }
+  var total = items.reduce(function(s, a) { return s + a.amount; }, 0);
+  document.getElementById('expenseTotalDisplay').textContent = '总计：' + fmt(total);
+  el.innerHTML = items.map(function(a, i) {
+    return '<div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--color-border);font-size:0.85rem;">'
+      + '<span style="min-width:100px;font-weight:500;">' + a.name + '</span>'
+      + '<span style="font-size:0.8rem;">¥</span>'
+      + '<input type="number" value="' + a.amount + '" onchange="updateExpense(' + i + ',this.value)" style="flex:1;padding:4px;border:1px solid var(--color-border);border-radius:4px;font-size:0.85rem;">'
+      + '<button onclick="removeExpense(' + i + ')" style="background:none;border:none;color:var(--color-danger);cursor:pointer;">✕</button>'
+      + '</div>';
+  }).join('');
+}
+function updateExpense(i, v) {
+  if (i >= 0 && i < state.finance.expenses.length) {
+    state.finance.expenses[i].amount = parseFloat(v) || 0;
+    renderExpenseList();
+  }
+}
+function removeExpense(i) {
+  state.finance.expenses.splice(i, 1);
+  renderExpenseList();
+}
+function addExpense() {
+  var name = document.getElementById('newExpenseName').value.trim();
+  var amount = parseFloat(document.getElementById('newExpenseAmount').value) || 0;
+  if (!name) return;
+  state.finance.expenses.push({ name: name, amount: amount });
+  document.getElementById('newExpenseName').value = '';
+  document.getElementById('newExpenseAmount').value = '';
+  renderExpenseList();
+}
+
+// ============================================
+// Init
+// ============================================
+renderAssetList();
+renderLiabilityList();
+renderIncomeList();
+renderExpenseList();
+</script>
+</body>
+</html>

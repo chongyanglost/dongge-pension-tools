@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>太保「鑫相伴」终身年金保险计划书</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --ink:#1A1814; --ink-mid:#4A4640; --ink-light:#8A847C; --ink-faint:#F5F2ED;
+  --gold:#C9A84C; --gold-light:#E8D5A3; --gold-pale:#FBF6EB;
+  --green:#1D8A5A; --green-pale:#EBF7F2; --green-mid:#4CAF85;
+  --red:#C43B2A; --red-pale:#FDF0EE;
+  --blue:#2A5A8A; --blue-pale:#EEF4FA;
+  --serif:'Noto Serif SC',serif; --mono:'DM Mono',monospace; --sans:'DM Sans',sans-serif;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--ink-faint);color:var(--ink);font-family:var(--sans);font-size:15px;min-height:100vh;padding-bottom:40px;}
+
+/* Header */
+.header{background:var(--ink);padding:28px 36px 26px;position:relative;overflow:hidden;margin-bottom:24px;}
+.header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 38px,rgba(201,168,76,0.05) 38px,rgba(201,168,76,0.05) 39px);}
+.header-inner{position:relative;max-width:980px;margin:0 auto;text-align:center;}
+.badge{display:inline-block;background:rgba(201,168,76,0.15);border:0.5px solid rgba(201,168,76,0.3);color:var(--gold-light);font-size:11px;padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:1px;font-family:var(--mono);}
+.header h1{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--gold-light);letter-spacing:2px;margin-bottom:6px;}
+.header p{color:rgba(255,255,255,0.4);font-size:13px;}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 18px;}
+
+/* Input Section */
+.input-card{background:white;border-radius:var(--radius);border:0.5px solid rgba(0,0,0,0.07);padding:20px;margin-bottom:16px;}
+.input-card h2{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:16px;color:var(--ink);}
+.input-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;}
+.input-group{display:flex;flex-direction:column;gap:6px;}
+.input-group label{font-size:11px;color:var(--ink-light);font-family:var(--mono);}
+.input-group input, .input-group select{padding:10px 12px;border:0.5px solid rgba(0,0,0,0.1);border-radius:8px;font-size:14px;font-family:var(--mono);background:var(--ink-faint);}
+.input-group input:focus, .input-group select:focus{outline:none;border-color:var(--gold);background:white;}
+.btn-group{display:flex;gap:10px;margin-top:16px;}
+.btn{padding:10px 20px;border:none;border-radius:8px;font-size:13px;cursor:pointer;transition:all 0.2s;font-family:var(--mono);}
+.btn-primary{background:var(--ink);color:var(--gold-light);}
+.btn-primary:hover{background:var(--gold);color:var(--ink);}
+
+/* Stats row */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px;}
+.stat-card{background:white;border-radius:var(--radius);border:0.5px solid rgba(0,0,0,0.07);padding:18px;text-align:center;}
+.stat-card .value{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--gold);margin-bottom:4px;}
+.stat-card .label{font-size:11px;color:var(--ink-light);font-family:var(--mono);margin-bottom:6px;}
+.stat-card .change{font-size:11px;padding:3px 8px;border-radius:10px;display:inline-block;}
+.stat-card .change.positive{background:var(--green-pale);color:var(--green);}
+.stat-card .change.neutral{background:var(--ink-faint);color:var(--ink-light);}
+
+/* Cards */
+.card{background:white;border-radius:var(--radius);border:0.5px solid rgba(0,0,0,0.07);padding:20px;margin-bottom:14px;}
+.card h2{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:16px;color:var(--ink);}
+.chart-container{position:relative;height:300px;}
+
+/* Viz row */
+.viz-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:680px){.viz-row{grid-template-columns:1fr;}}
+
+/* Comparison table */
+.comparison-table{width:100%;border-collapse:collapse;font-size:13px;}
+.comparison-table th{font-family:var(--mono);font-size:10px;letter-spacing:0.7px;color:var(--ink-light);text-transform:uppercase;padding:8px 12px;border-bottom:0.5px solid var(--ink-faint);text-align:right;}
+.comparison-table th:first-child{text-align:left;}
+.comparison-table td{padding:9px 12px;border-bottom:0.5px solid var(--ink-faint);text-align:right;font-family:var(--mono);}
+.comparison-table td:first-child{text-align:left;color:var(--ink-mid);}
+.comparison-table tr:hover{background:var(--gold-pale);}
+
+/* Bottom row */
+.bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+@media(max-width:680px){.bottom-row{grid-template-columns:1fr;}}
+
+/* Scenario cards */
+.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+.scenario-card{background:var(--ink);border-radius:var(--radius);padding:18px;color:white;}
+.scenario-card .title{font-family:var(--serif);font-size:13px;color:var(--gold-light);margin-bottom:12px;}
+.scenario-card .item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid rgba(255,255,255,0.1);font-size:12px;}
+.scenario-card .item:last-child{border-bottom:none;}
+.scenario-card .item span:last-child{font-family:var(--mono);color:var(--gold-light);}
+.scenario-card .highlight{color:var(--green-mid);font-weight:600;}
+
+/* Advisor */
+.advisor-inner{background:var(--ink);border-radius:var(--radius);padding:20px 22px;display:flex;align-items:center;gap:16px;}
+.adv-qr{width:88px;height:88px;border-radius:10px;overflow:hidden;flex-shrink:0;background:white;padding:4px;}
+.adv-qr img{width:100%;height:100%;object-fit:contain;}
+.adv-info{flex:1;}
+.adv-name{font-family:var(--serif);font-size:17px;color:var(--gold-light);font-weight:600;margin-bottom:2px;}
+.adv-title{font-size:11px;color:rgba(255,255,255,0.4);font-family:var(--mono);margin-bottom:10px;}
+.adv-contacts{display:flex;flex-direction:column;gap:5px;}
+.adv-contact{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gold-light);font-family:var(--mono);}
+.adv-contact span{opacity:0.5;}
+.adv-footer{text-align:center;font-size:11px;color:var(--ink-light);font-family:var(--mono);margin-top:10px;}
+
+/* Data source */
+.data-source{background:white;border-radius:var(--radius);border:0.5px solid rgba(0,0,0,0.07);padding:20px;}
+.data-source h3{font-family:var(--serif);font-size:14px;font-weight:600;margin-bottom:12px;color:var(--ink);}
+.data-source ul{list-style:none;}
+.data-source li{font-size:12px;color:var(--ink-light);line-height:1.8;padding-left:18px;position:relative;}
+.data-source li:before{content:'📊';position:absolute;left:0;}
+
+/* Product info */
+.product-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px;}
+.info-item{background:var(--ink-faint);border-radius:8px;padding:12px;text-align:center;}
+.info-item .label{font-size:10px;color:var(--ink-light);font-family:var(--mono);margin-bottom:4px;}
+.info-item .value{font-size:14px;color:var(--ink-mid);font-family:var(--serif);font-weight:600;}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-inner">
+    <div class="badge">CPIC ANNUITY PLAN</div>
+    <h1>太保「鑫相伴」终身年金保险</h1>
+    <p>保证收益 + 非保证红利 · 美元趸缴计划书</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- Product Info -->
+<div class="input-card">
+  <h2>📋 产品基本信息</h2>
+  <div class="product-info">
+    <div class="info-item">
+      <div class="label">投保年龄</div>
+      <div class="value" id="inputAge">40 岁</div>
+    </div>
+    <div class="info-item">
+      <div class="label">性别</div>
+      <div class="value">女性</div>
+    </div>
+    <div class="info-item">
+      <div class="label">保单货币</div>
+      <div class="value">美元</div>
+    </div>
+    <div class="info-item">
+      <div class="label">缴费方式</div>
+      <div class="value">趸缴</div>
+    </div>
+    <div class="info-item">
+      <div class="label">保障年期</div>
+      <div class="value">终身 (至 130 岁)</div>
+    </div>
+  </div>
+  <div class="input-grid">
+    <div class="input-group">
+      <label>投保金额（美元）</label>
+      <input type="number" id="principal" value="60000" min="10000" max="500000" step="10000">
+    </div>
+    <div class="input-group">
+      <label>年金领取方式</label>
+      <select id="withdrawalMode">
+        <option value="extract">提取</option>
+        <option value="accumulate">积存生息</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <label>情景假设</label>
+      <select id="scenario">
+        <option value="guaranteed">保证收益</option>
+        <option value="pessimistic">悲观情景 (-2%)</option>
+        <option value="expected" selected>预期情景</option>
+        <option value="optimistic">乐观情景 (+2%)</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <label>分析年限</label>
+      <select id="years">
+        <option value="20">20 年</option>
+        <option value="30" selected>30 年</option>
+        <option value="50">50 年</option>
+        <option value="80">至 120 岁</option>
+      </select>
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-primary" onclick="calculate()">重新计算</button>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="value" id="statPremium">60,000</div>
+    <div class="label">总缴保费</div>
+    <div class="change neutral">趸缴</div>
+  </div>
+  <div class="stat-card">
+    <div class="value" id="statYear5Value">17,490</div>
+    <div class="label">第 5 年账户价值</div>
+    <div class="change neutral">退保价值</div>
+  </div>
+  <div class="stat-card">
+    <div class="value" id="statYear20Value">83,370</div>
+    <div class="label">第 20 年账户价值</div>
+    <div class="change positive">约 139% 保费</div>
+  </div>
+  <div class="stat-card">
+    <div class="value" id="statYear30Value">130,264</div>
+    <div class="label">第 30 年账户价值</div>
+    <div class="change positive">约 217% 保费</div>
+  </div>
+</div>
+
+<!-- Charts row -->
+<div class="viz-row">
+  <div class="card">
+    <h2>📈 账户价值增长趋势</h2>
+    <div class="chart-container">
+      <canvas id="growthChart"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <h2>💰 年金领取 vs 退保价值</h2>
+    <div class="chart-container">
+      <canvas id="withdrawalChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Comparison table -->
+<div class="card">
+  <h2>📋 年度详细数据（关键年度）</h2>
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>保单年度</th>
+        <th>受保人年龄</th>
+        <th>保证现金价值</th>
+        <th>累积红利及利息</th>
+        <th>终期红利</th>
+        <th>总账户价值</th>
+        <th>当年年金领取</th>
+      </tr>
+    </thead>
+    <tbody id="comparisonBody">
+    </tbody>
+  </table>
+</div>
+
+<!-- Scenario analysis -->
+<div class="card">
+  <h2>💰 不同情景下的回报分析</h2>
+  <div class="scenario-grid">
+    <div class="scenario-card">
+      <div class="title">🏦 保证收益（保守）</div>
+      <div class="item"><span>投资回报</span><span>保证部分</span></div>
+      <div class="item"><span>20 年总价值</span><span id="guaranteed20">--</span></div>
+      <div class="item"><span>30 年总价值</span><span id="guaranteed30">--</span></div>
+      <div class="item"><span>100 岁总价值</span><span id="guaranteed100">--</span></div>
+    </div>
+    <div class="scenario-card">
+      <div class="title">📉 悲观情景（-2%）</div>
+      <div class="item"><span>投资回报</span><span>约 2.5%</span></div>
+      <div class="item"><span>20 年总价值</span><span id="pessimistic20">--</span></div>
+      <div class="item"><span>30 年总价值</span><span id="pessimistic30">--</span></div>
+      <div class="item"><span>100 岁总价值</span><span id="pessimistic100">--</span></div>
+    </div>
+    <div class="scenario-card">
+      <div class="title">📈 预期情景（基准）</div>
+      <div class="item"><span>投资回报</span><span>约 4.5%</span></div>
+      <div class="item"><span>20 年总价值</span><span id="expected20">--</span></div>
+      <div class="item"><span>30 年总价值</span><span id="expected30">--</span></div>
+      <div class="item"><span>100 岁总价值</span><span id="expected100">--</span></div>
+    </div>
+    <div class="scenario-card">
+      <div class="title">🚀 乐观情景（+2%）</div>
+      <div class="item"><span>投资回报</span><span>约 6.5%</span></div>
+      <div class="item"><span>20 年总价值</span><span id="optimistic20">--</span></div>
+      <div class="item"><span>30 年总价值</span><span id="optimistic30">--</span></div>
+      <div class="item"><span>100 岁总价值</span><span id="optimistic100">--</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom row -->
+<div class="bottom-row">
+  <div class="data-source">
+    <h3>⚠️ 重要提示</h3>
+    <ul>
+      <li>非保证红利及利息（累积週年红利、终期红利）并非保证，实际金额可能高于或低于演示数字</li>
+      <li>悲观情景假设投资回报较预期每年下跌约 2%，乐观情景假设上升约 2%</li>
+      <li>提前退保可能招致损失，建议长期持有至到期</li>
+      <li>💲 汇率风险：如保单货币非您的本地货币，需承担外汇汇率波动风险</li>
+      <li>未来生活成本可能因通胀上升，实际购买力可能受影响</li>
+      <li>详细条款及保障内容，请参阅正式产品手册及保单合约</li>
+    </ul>
+  </div>
+
+  <!-- Advisor -->
+  <div class="advisor-inner">
+    <div class="adv-qr">
+      <img src="data:image/jpeg;base64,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" alt="微信二维码">
+    </div>
+    <div class="adv-info">
+      <div class="adv-name">张晓东</div>
+      <div class="adv-title">专业养老规划顾问 · 理财教练</div>
+      <div class="adv-contacts">
+        <div class="adv-contact"><span>☎</span>136 0054 2015</div>
+        <div class="adv-contact"><span>✉</span>微信：理财教练东哥</div>
+      </div>
+    </div>
+  </div>
+  <div class="adv-footer">产品计划书演示 · 仅供参考</div>
+</div>
+
+</div>
+
+<script>
+let growthChart, withdrawalChart;
+
+function formatMoney(num, currency = 'USD') {
+  if (num >= 1000000) {
+    return (num / 1000000).toFixed(2) + 'M';
+  }
+  if (num >= 10000) {
+    return (num / 10000).toFixed(0) + '万';
+  }
+  return num.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 0});
+}
+
+// Base data from CPIC plan (for 60,000 premium, age 40 female)
+// Note: "guaranteed" here means pure guaranteed cash value only (no bonus)
+// "expected" is the baseline scenario from page 2 (includes non-guaranteed bonus)
+// "pessimistic" and "optimistic" are from page 4 (-2%/+2% investment return)
+const baseData = {
+  // Pure guaranteed cash value only - no bonus (minimum guarantee)
+  guaranteed: [
+    {year: 1, age: 41, cashValue: 5100, bonus: 0, terminal: 0, annuity: 1500},
+    {year: 5, age: 45, cashValue: 15487, bonus: 0, terminal: 0, annuity: 1500},
+    {year: 10, age: 50, cashValue: 48826, bonus: 0, terminal: 0, annuity: 1500},
+    {year: 20, age: 60, cashValue: 50335, bonus: 0, terminal: 0, annuity: 1500},
+    {year: 30, age: 70, cashValue: 51597, bonus: 0, terminal: 0, annuity: 1500},
+    {year: 40, age: 80, cashValue: 53214, bonus: 0, terminal: 0, annuity: 1500},
+    {year: 50, age: 90, cashValue: 53828, bonus: 0, terminal: 0, annuity: 1500},
+    {year: 60, age: 100, cashValue: 55009, bonus: 0, terminal: 0, annuity: 1500},
+    {year: 70, age: 110, cashValue: 56216, bonus: 0, terminal: 0, annuity: 1500},
+    {year: 80, age: 120, cashValue: 57451, bonus: 0, terminal: 0, annuity: 1500}
+  ],
+  // Expected scenario from page 2 (baseline with non-guaranteed bonus)
+  expected: [
+    {year: 1, age: 41, cashValue: 5100, bonus: 48, terminal: 252, annuity: 1500},
+    {year: 5, age: 45, cashValue: 15487, bonus: 695, terminal: 1309, annuity: 1500},
+    {year: 10, age: 50, cashValue: 48826, bonus: 3492, terminal: 3124, annuity: 1500},
+    {year: 20, age: 60, cashValue: 50335, bonus: 11321, terminal: 21715, annuity: 1500},
+    {year: 30, age: 70, cashValue: 51597, bonus: 23479, terminal: 55188, annuity: 1500},
+    {year: 40, age: 80, cashValue: 53214, bonus: 42360, terminal: 105853, annuity: 1500},
+    {year: 50, age: 90, cashValue: 53828, bonus: 71683, terminal: 220430, annuity: 1500},
+    {year: 60, age: 100, cashValue: 55009, bonus: 117219, terminal: 402239, annuity: 1500},
+    {year: 70, age: 110, cashValue: 56216, bonus: 187936, terminal: 732155, annuity: 1500},
+    {year: 80, age: 120, cashValue: 57451, bonus: 297758, terminal: 1359025, annuity: 1500}
+  ],
+  // Pessimistic scenario from page 4 (-2% investment return)
+  pessimistic: [
+    {year: 1, age: 41, cashValue: 5100, bonus: 6, terminal: 30, annuity: 1500},
+    {year: 5, age: 45, cashValue: 15487, bonus: 83, terminal: 157, annuity: 1500},
+    {year: 10, age: 50, cashValue: 48826, bonus: 403, terminal: 375, annuity: 1500},
+    {year: 20, age: 60, cashValue: 50335, bonus: 1201, terminal: 2606, annuity: 1500},
+    {year: 30, age: 70, cashValue: 51597, bonus: 2275, terminal: 6623, annuity: 1500},
+    {year: 40, age: 80, cashValue: 53214, bonus: 3717, terminal: 12703, annuity: 1500},
+    {year: 50, age: 90, cashValue: 53828, bonus: 5656, terminal: 26452, annuity: 1500},
+    {year: 60, age: 100, cashValue: 55009, bonus: 8262, terminal: 48269, annuity: 1500},
+    {year: 70, age: 110, cashValue: 56216, bonus: 11764, terminal: 87859, annuity: 1500},
+    {year: 80, age: 120, cashValue: 57451, bonus: 16470, terminal: 163083, annuity: 1500}
+  ],
+  // Optimistic scenario from page 4 (+2% investment return)
+  optimistic: [
+    {year: 1, age: 41, cashValue: 5100, bonus: 118, terminal: 620, annuity: 1500},
+    {year: 5, age: 45, cashValue: 15487, bonus: 1729, terminal: 3219, annuity: 1500},
+    {year: 10, age: 50, cashValue: 48826, bonus: 8970, terminal: 7684, annuity: 1500},
+    {year: 20, age: 60, cashValue: 50335, bonus: 31628, terminal: 53418, annuity: 1500},
+    {year: 30, age: 70, cashValue: 51597, bonus: 72204, terminal: 135763, annuity: 1500},
+    {year: 40, age: 80, cashValue: 53214, bonus: 144871, terminal: 260398, annuity: 1500},
+    {year: 50, age: 90, cashValue: 53828, bonus: 275005, terminal: 542257, annuity: 1500},
+    {year: 60, age: 100, cashValue: 55009, bonus: 508056, terminal: 989509, annuity: 1500},
+    {year: 70, age: 110, cashValue: 56216, bonus: 925415, terminal: 1801101, annuity: 1500},
+    {year: 80, age: 120, cashValue: 57451, bonus: 1672841, terminal: 3343202, annuity: 1500}
+  ]
+};
+
+function interpolateData(data, maxYear) {
+  const result = [];
+  for (let y = 1; y <= maxYear; y++) {
+    // Find surrounding data points
+    let lower = data[0];
+    let upper = data[data.length - 1];
+    for (let i = 0; i < data.length - 1; i++) {
+      if (data[i].year <= y && data[i+1].year >= y) {
+        lower = data[i];
+        upper = data[i+1];
+        break;
+      }
+    }
+    // Linear interpolation
+    const ratio = (y - lower.year) / (upper.year - lower.year);
+    result.push({
+      year: y,
+      age: lower.age + (y - lower.year),
+      cashValue: lower.cashValue + (upper.cashValue - lower.cashValue) * ratio,
+      bonus: lower.bonus + (upper.bonus - lower.bonus) * ratio,
+      terminal: lower.terminal + (upper.terminal - lower.terminal) * ratio,
+      annuity: lower.annuity
+    });
+  }
+  return result;
+}
+
+function calculate() {
+  const principal = parseFloat(document.getElementById('principal').value);
+  const withdrawalMode = document.getElementById('withdrawalMode').value;
+  const scenario = document.getElementById('scenario').value;
+  const years = parseInt(document.getElementById('years').value);
+
+  const basePremium = 60000;
+  const ratio = principal / basePremium;
+
+  // Get scenario data
+  let scenarioData;
+  if (scenario === 'guaranteed') {
+    scenarioData = baseData.guaranteed.map(d => ({
+      ...d,
+      cashValue: d.cashValue * ratio,
+      bonus: d.bonus * ratio,
+      terminal: d.terminal * ratio,
+      annuity: d.annuity * ratio
+    }));
+  } else if (scenario === 'expected') {
+    // Use expected scenario directly from page 2
+    scenarioData = baseData.expected.map(d => ({
+      ...d,
+      cashValue: d.cashValue * ratio,
+      bonus: d.bonus * ratio,
+      terminal: d.terminal * ratio,
+      annuity: d.annuity * ratio
+    }));
+  } else if (scenario === 'pessimistic') {
+    scenarioData = baseData.pessimistic.map(d => ({
+      ...d,
+      cashValue: d.cashValue * ratio,
+      bonus: d.bonus * ratio,
+      terminal: d.terminal * ratio,
+      annuity: d.annuity * ratio
+    }));
+  } else if (scenario === 'optimistic') {
+    scenarioData = baseData.optimistic.map(d => ({
+      ...d,
+      cashValue: d.cashValue * ratio,
+      bonus: d.bonus * ratio,
+      terminal: d.terminal * ratio,
+      annuity: d.annuity * ratio
+    }));
+  }
+
+  // Interpolate for smooth chart
+  const interpolatedData = interpolateData(scenarioData, years);
+
+  // Update stats
+  document.getElementById('statPremium').textContent = formatMoney(principal);
+
+  const year5Data = interpolatedData.find(d => d.year === 5) || interpolatedData[4];
+  const year20Data = interpolatedData.find(d => d.year === 20) || interpolatedData[19];
+  const year30Data = interpolatedData.find(d => d.year === 30) || interpolatedData[29];
+
+  document.getElementById('statYear5Value').textContent = formatMoney(year5Data.cashValue + year5Data.bonus + year5Data.terminal);
+  document.getElementById('statYear20Value').textContent = formatMoney(year20Data.cashValue + year20Data.bonus + year20Data.terminal);
+  document.getElementById('statYear30Value').textContent = formatMoney(year30Data.cashValue + year30Data.bonus + year30Data.terminal);
+
+  // Update table
+  const tableBody = document.getElementById('comparisonBody');
+  tableBody.innerHTML = '';
+
+  interpolatedData.forEach((d, i) => {
+    if (i % 5 === 0 || i === interpolatedData.length - 1) {
+      const totalValue = d.cashValue + d.bonus + d.terminal;
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>第${d.year}年</td>
+        <td>${d.age}岁</td>
+        <td>${formatMoney(d.cashValue)}</td>
+        <td>${formatMoney(d.bonus)}</td>
+        <td>${formatMoney(d.terminal)}</td>
+        <td style="color:var(--gold)">${formatMoney(totalValue)}</td>
+        <td>${formatMoney(d.annuity)}</td>
+      `;
+      tableBody.appendChild(row);
+    }
+  });
+
+  // Update scenario cards
+  const guaranteed20 = baseData.guaranteed.find(d => d.year === 20);
+  const guaranteed30 = baseData.guaranteed.find(d => d.year === 30);
+  const guaranteed100 = baseData.guaranteed.find(d => d.year === 60);
+  const expected20 = baseData.expected.find(d => d.year === 20);
+  const expected30 = baseData.expected.find(d => d.year === 30);
+  const expected100 = baseData.expected.find(d => d.year === 60);
+  const pessimistic20 = baseData.pessimistic.find(d => d.year === 20);
+  const pessimistic30 = baseData.pessimistic.find(d => d.year === 30);
+  const pessimistic100 = baseData.pessimistic.find(d => d.year === 60);
+  const optimistic20 = baseData.optimistic.find(d => d.year === 20);
+  const optimistic30 = baseData.optimistic.find(d => d.year === 30);
+  const optimistic100 = baseData.optimistic.find(d => d.year === 60);
+
+  // Guaranteed scenario (pure guarantee, no bonus)
+  document.getElementById('guaranteed20').textContent = formatMoney((guaranteed20.cashValue + guaranteed20.bonus + guaranteed20.terminal) * ratio);
+  document.getElementById('guaranteed30').textContent = formatMoney((guaranteed30.cashValue + guaranteed30.bonus + guaranteed30.terminal) * ratio);
+  document.getElementById('guaranteed100').textContent = formatMoney((guaranteed100.cashValue + guaranteed100.bonus + guaranteed100.terminal) * ratio);
+
+  // Expected scenario (baseline from page 2)
+  document.getElementById('expected20').textContent = formatMoney((expected20.cashValue + expected20.bonus + expected20.terminal) * ratio);
+  document.getElementById('expected30').textContent = formatMoney((expected30.cashValue + expected30.bonus + expected30.terminal) * ratio);
+  document.getElementById('expected100').textContent = formatMoney((expected100.cashValue + expected100.bonus + expected100.terminal) * ratio);
+
+  // Pessimistic scenario (-2% investment return)
+  document.getElementById('pessimistic20').textContent = formatMoney((pessimistic20.cashValue + pessimistic20.bonus + pessimistic20.terminal) * ratio);
+  document.getElementById('pessimistic30').textContent = formatMoney((pessimistic30.cashValue + pessimistic30.bonus + pessimistic30.terminal) * ratio);
+  document.getElementById('pessimistic100').textContent = formatMoney((pessimistic100.cashValue + pessimistic100.bonus + pessimistic100.terminal) * ratio);
+
+  // Optimistic scenario (+2% investment return)
+  document.getElementById('optimistic20').textContent = formatMoney((optimistic20.cashValue + optimistic20.bonus + optimistic20.terminal) * ratio);
+  document.getElementById('optimistic30').textContent = formatMoney((optimistic30.cashValue + optimistic30.bonus + optimistic30.terminal) * ratio);
+  document.getElementById('optimistic100').textContent = formatMoney((optimistic100.cashValue + optimistic100.bonus + optimistic100.terminal) * ratio);
+
+  // Update charts
+  updateCharts(interpolatedData, principal);
+}
+
+function updateCharts(data, principal) {
+  const growthCtx = document.getElementById('growthChart').getContext('2d');
+  const withdrawalCtx = document.getElementById('withdrawalChart').getContext('2d');
+
+  if (growthChart) growthChart.destroy();
+  if (withdrawalChart) withdrawalChart.destroy();
+
+  growthChart = new Chart(growthCtx, {
+    type: 'line',
+    data: {
+      labels: data.map(d => `第${d.year}年`),
+      datasets: [
+        {
+          label: '总账户价值',
+          data: data.map(d => d.cashValue + d.bonus + d.terminal),
+          borderColor: 'rgba(29,138,90,1)',
+          backgroundColor: 'rgba(29,138,90,0.1)',
+          borderWidth: 2,
+          fill: true,
+          tension: 0.4
+        },
+        {
+          label: '保证现金价值',
+          data: data.map(d => d.cashValue),
+          borderColor: 'rgba(201,168,76,1)',
+          backgroundColor: 'transparent',
+          borderWidth: 2,
+          borderDash: [5, 5],
+          fill: false
+        },
+        {
+          label: '保费本金',
+          data: data.map(d => principal),
+          borderColor: 'rgba(196,59,42,1)',
+          backgroundColor: 'transparent',
+          borderWidth: 2,
+          borderDash: [2, 2],
+          fill: false
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: { font: { family: "'DM Mono', monospace", size: 9 }, color: '#4A4640' }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(26,24,20,0.95)',
+          titleColor: '#C9A84C',
+          bodyColor: '#fff',
+          borderColor: 'rgba(201,168,76,0.3)',
+          borderWidth: 1,
+          padding: 12,
+          bodyFont: { family: "'DM Mono', monospace", size: 11 },
+          callbacks: {
+            label: function(context) {
+              return ` ${context.dataset.label}: ${formatMoney(context.parsed.y)}`;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          ticks: { font: { family: "'DM Mono', monospace", size: 9 }, color: '#8A847C' },
+          grid: { color: '#F5F2ED' },
+          title: {
+            display: true,
+            text: '美元',
+            font: { family: "'DM Mono', monospace", size: 10 },
+            color: '#8A847C'
+          }
+        },
+        x: {
+          ticks: { font: { family: "'DM Mono', monospace", size: 9 }, color: '#8A847C' },
+          grid: { color: '#F5F2ED' }
+        }
+      }
+    }
+  });
+
+  withdrawalChart = new Chart(withdrawalCtx, {
+    type: 'bar',
+    data: {
+      labels: data.filter((_, i) => i % 5 === 0).map(d => `第${d.year}年`),
+      datasets: [
+        {
+          label: '累积年金领取',
+          data: data.filter((_, i) => i % 5 === 0).map(d => d.annuity * d.year),
+          backgroundColor: 'rgba(42,90,138,0.7)',
+          borderColor: 'rgba(42,90,138,1)',
+          borderWidth: 2,
+          borderRadius: 4
+        },
+        {
+          label: '退保价值',
+          data: data.filter((_, i) => i % 5 === 0).map(d => d.cashValue + d.bonus + d.terminal),
+          backgroundColor: 'rgba(29,138,90,0.7)',
+          borderColor: 'rgba(29,138,90,1)',
+          borderWidth: 2,
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: { font: { family: "'DM Mono', monospace", size: 9 }, color: '#4A4640' }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(26,24,20,0.95)',
+          titleColor: '#C9A84C',
+          bodyColor: '#fff',
+          borderColor: 'rgba(201,168,76,0.3)',
+          borderWidth: 1,
+          padding: 12,
+          bodyFont: { family: "'DM Mono', monospace", size: 11 },
+          callbacks: {
+            label: function(context) {
+              return ` ${context.dataset.label}: ${formatMoney(context.parsed.y)}`;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          ticks: { font: { family: "'DM Mono', monospace", size: 9 }, color: '#8A847C' },
+          grid: { color: '#F5F2ED' },
+          title: {
+            display: true,
+            text: '美元',
+            font: { family: "'DM Mono', monospace", size: 10 },
+            color: '#8A847C'
+          }
+        },
+        x: {
+          ticks: { font: { family: "'DM Mono', monospace", size: 9 }, color: '#8A847C' },
+          grid: { color: '#F5F2ED' }
+        }
+      }
+    }
+  });
+}
+
+// Initialize on load
+document.addEventListener('DOMContentLoaded', function() {
+  calculate();
+});
+</script>
+</body>
+</html>

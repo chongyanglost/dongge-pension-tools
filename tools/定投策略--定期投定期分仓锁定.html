@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>定投策略计算器</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#F5F2ED;color:#1A1814;font-family:Inter,'Noto Sans SC',sans-serif;padding-bottom:30px;font-size:13px;}
+.header{background:#1A1814;padding:16px 20px;text-align:center;}
+.header h1{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:600;color:#E8D5A3;}
+.header p{color:rgba(255,255,255,0.35);font-size:10px;}
+
+.wrap{max-width:1100px;margin:0 auto;padding:10px 12px 0;}
+
+/* Top Bar — all parameters horizontal */
+.top-bar{background:white;border-radius:10px;border:0.5px solid rgba(0,0,0,0.07);padding:10px 14px;margin-bottom:8px;}
+.param-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;}
+.param-group{flex:1;min-width:100px;}
+.param-group label{display:flex;justify-content:space-between;font-size:9px;color:#6F6860;margin-bottom:1px;}
+.param-group label span{font-family:'DM Mono',monospace;font-weight:600;color:#1A1814;}
+.param-group input[type=range]{width:100%;accent-color:#C9A84C;height:3px;cursor:pointer;}
+.param-group input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:white;border:2px solid #C9A84C;cursor:pointer;}
+
+.split-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;}
+.split-h label{font-size:9px;font-weight:600;color:#1A1814;}
+.split-item-h{display:flex;align-items:center;gap:3px;}
+.split-item-h input[type=number]{width:32px;padding:1px 3px;border:0.5px solid rgba(0,0,0,0.12);border-radius:3px;font-size:9px;font-family:DM Mono,monospace;text-align:center;}
+.split-item-h span{font-size:8px;color:#6F6860;}
+.btn-add-h{background:#F5F2ED;border:0.5px dashed #C4B49A;border-radius:3px;font-size:9px;cursor:pointer;color:#6F6860;padding:1px 6px;}
+
+/* Summary */
+.summary-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px;}
+@media(max-width:600px){.summary-grid{grid-template-columns:repeat(4,1fr);}}
+.stat-card{background:white;border-radius:8px;border:0.5px solid rgba(0,0,0,0.07);padding:6px 8px;text-align:center;}
+.stat-card .sl{font-size:8px;color:#8A847C;font-family:'DM Mono',monospace;}
+.stat-card .sv{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:600;color:#1A1814;}
+.stat-card.gold{background:#FBF6EB;border-color:rgba(201,168,76,0.3);}
+.stat-card.gold .sv{color:#C9A84C;}
+
+/* Tabs */
+.tabs{display:flex;gap:2px;background:#F5F2ED;border-radius:6px;padding:2px;width:fit-content;margin-bottom:6px;}
+.tab-btn{padding:4px 12px;border:none;border-radius:5px;font-size:10px;cursor:pointer;background:none;color:#8A847C;}
+.tab-btn.active{background:white;color:#1A1814;box-shadow:0 1px 3px rgba(0,0,0,0.08);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* Charts */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+@media(max-width:600px){.chart-grid{grid-template-columns:1fr;}}
+.chart-card{background:white;border-radius:10px;border:0.5px solid rgba(0,0,0,0.07);padding:10px 10px 6px;}
+.chart-card h3{font-size:11px;font-weight:600;margin-bottom:4px;}
+.chart-box{height:180px;position:relative;}
+
+/* Timeline */
+.timeline{background:white;border-radius:10px;border:0.5px solid rgba(0,0,0,0.07);padding:10px 12px;margin-bottom:8px;}
+.timeline h3{font-size:11px;font-weight:600;margin-bottom:6px;}
+.tl-row{display:flex;align-items:center;gap:8px;margin-bottom:3px;font-size:10px;}
+.tl-age{font-family:'DM Mono',monospace;color:#8A847C;width:28px;}
+.tl-bar{flex:1;height:5px;background:#F5F2ED;border-radius:99px;overflow:hidden;}
+.tl-fill{height:100%;border-radius:99px;}
+.tl-val{font-family:'DM Mono',monospace;min-width:50px;text-align:right;font-weight:500;}
+
+.scroll-table{max-height:260px;overflow-y:auto;}
+.scroll-table table{width:100%;border-collapse:collapse;font-size:10px;}
+.scroll-table th{background:#2A5A8A;color:white;font-family:'DM Mono',monospace;font-size:8px;padding:4px 5px;text-align:right;position:sticky;top:0;}
+.scroll-table th:first-child{text-align:center;}
+.scroll-table td{padding:3px 5px;border-bottom:0.5px solid #F5F2ED;text-align:right;font-family:'DM Mono',monospace;font-size:9px;}
+.scroll-table td:first-child{text-align:center;}
+.scroll-table tr:nth-child(even){background:#FAF8F4;}
+.disclaimer{text-align:center;font-size:8px;color:#8A847C;margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="header"><h1>定投策略计算器</h1><p>参数可调 · 实时更新 · 多次分仓</p></div>
+<div class="wrap">
+
+<!-- Top: All params horizontal -->
+<div class="top-bar">
+<div class="param-row">
+<div class="param-group"><label>月投</label><input type="number" id="monthly" value="500" onchange="go()" style="width:100%;padding:2px 4px;border:0.5px solid rgba(0,0,0,0.12);border-radius:3px;font-size:11px;font-family:DM Mono,monospace;text-align:center;outline:none;"></div>
+<div class="param-group"><label>起(岁)</label><input type="number" id="startAge" value="10" onchange="go()" style="width:100%;padding:2px 4px;border:0.5px solid rgba(0,0,0,0.12);border-radius:3px;font-size:11px;font-family:DM Mono,monospace;text-align:center;outline:none;"></div>
+<div class="param-group"><label>止(岁)</label><input type="number" id="endAge" value="20" onchange="go()" style="width:100%;padding:2px 4px;border:0.5px solid rgba(0,0,0,0.12);border-radius:3px;font-size:11px;font-family:DM Mono,monospace;text-align:center;outline:none;"></div>
+<div class="param-group"><label>基金%</label><input type="number" id="fundRate" value="8" step="0.5" onchange="go()" style="width:100%;padding:2px 4px;border:0.5px solid rgba(0,0,0,0.12);border-radius:3px;font-size:11px;font-family:DM Mono,monospace;text-align:center;outline:none;"></div>
+<div class="param-group"><label>债券%</label><input type="number" id="bondRate" value="4" step="0.5" onchange="go()" style="width:100%;padding:2px 4px;border:0.5px solid rgba(0,0,0,0.12);border-radius:3px;font-size:11px;font-family:DM Mono,monospace;text-align:center;outline:none;"></div>
+<div class="param-group"><label>提领%</label><input type="number" id="wdRate" value="4" step="0.5" onchange="go()" style="width:100%;padding:2px 4px;border:0.5px solid rgba(0,0,0,0.12);border-radius:3px;font-size:11px;font-family:DM Mono,monospace;text-align:center;outline:none;"></div>
+</div>
+<div class="split-h">
+<label>📦 分仓</label><div id="splitList" style="display:flex;gap:4px;flex-wrap:wrap;"></div>
+<button class="btn-add-h" onclick="addSp()">+ 添加</button>
+</div>
+</div>
+
+<!-- Summary -->
+<div class="summary-grid" id="sb">
+<div class="stat-card gold"><div class="sl">总投入</div><div class="sv" id="s1">—</div></div>
+<div class="stat-card"><div class="sl">首提</div><div class="sv" id="s2">—</div></div>
+<div class="stat-card"><div class="sl">首年领</div><div class="sv" id="s3">—</div></div>
+<div class="stat-card"><div class="sl">累计领</div><div class="sv" id="s4">—</div></div>
+<div class="stat-card gold"><div class="sl">60岁</div><div class="sv" id="s5">—</div></div>
+<div class="stat-card"><div class="sl">80岁</div><div class="sv" id="s6">—</div></div>
+<div class="stat-card gold"><div class="sl">100岁</div><div class="sv" id="s7">—</div></div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+<button class="tab-btn active" onclick="st('tcChart',this)">📊 图表</button>
+<button class="tab-btn" onclick="st('tcTl',this)">📈 节点</button>
+<button class="tab-btn" onclick="st('tcTbl',this)">📋 数据</button>
+</div>
+
+<div class="tab-content active" id="tcChart">
+<div class="chart-grid">
+<div class="chart-card"><h3>总资产</h3><div class="chart-box"><canvas id="cT"></canvas></div></div>
+<div class="chart-card"><h3>基金 vs 债券</h3><div class="chart-box"><canvas id="cS"></canvas></div></div>
+</div>
+<div class="chart-grid">
+<div class="chart-card"><h3>年提领</h3><div class="chart-box"><canvas id="cW"></canvas></div></div>
+<div class="chart-card"><h3>基金账户</h3><div class="chart-box"><canvas id="cF"></canvas></div></div>
+</div>
+</div>
+
+<div class="tab-content" id="tcTl">
+<div class="timeline"><h3>关键节点</h3><div id="tl"></div></div>
+</div>
+
+<div class="tab-content" id="tcTbl">
+<div class="chart-card scroll-table" style="padding:0;"><table id="dt"><tr><th>年龄</th><th>基金</th><th>债券</th><th>年领</th><th>累计领</th><th>总资产</th></tr></table></div>
+</div>
+<div class="disclaimer">* 数据基于参数假设，实际收益率存在波动。不构成投资建议。</div>
+</div>
+
+<script>
+let ch={}, da=[], sp=[{a:40,r:50},{a:60,r:50}];
+
+function rn(){
+ const el=document.getElementById('splitList');el.innerHTML='';
+ sp.forEach((s,i)=>{
+  const d=document.createElement('span');d.className='split-item-h';
+  d.innerHTML=`<input type=number value=${s.a} min=20 max=99 onchange="sp[${i}].a=+this.value;go()"><span>岁</span>
+   <input type=number value=${s.r} min=5 max=95 onchange="sp[${i}].r=+this.value;go()"><span>%</span>
+   ${sp.length>1?`<button onclick="sp.splice(${i},1);rn();go()" style="border:none;background:none;cursor:pointer;color:#C43B2A;font-size:10px;line-height:1;">×</button>`:''}`;
+  el.appendChild(d);
+ });
+}
+
+function addSp(){const l=sp[sp.length-1];sp.push({a:Math.min(l.a+15,95),r:50});rn();go();}
+
+function u(){
+ ['monthly','startAge','endAge','fundRate','bondRate','wdRate'].forEach(id=>{
+  const el=document.getElementById('v'+id.charAt(0).toUpperCase()+id.slice(1));
+  if(el) el.textContent=document.getElementById(id).value;
+ });
+ go();
+}
+
+function go(){
+ const mp=+document.getElementById('monthly').value,sa=+document.getElementById('startAge').value,
+  ea=+document.getElementById('endAge').value,fr=+document.getElementById('fundRate').value/100,
+  br=+document.getElementById('bondRate').value/100,wr=+document.getElementById('wdRate').value/100;
+
+
+
+ let fd=0,bd=0,ss=sp.map(s=>({a:s.a,r:s.r/100})).sort((a,b)=>a.a-b.a);
+ let ap=ss.map(()=>false);da=[];
+ for(let a=0;a<=100;a++){
+  if(a>=sa&&a<ea){for(let m=0;m<12;m++)fd=fd*(1+fr/12)+mp;}
+  else if(a>0)fd*=(1+fr);
+  ss.forEach((s,i)=>{if(a==s.a&&!ap[i]){let t=fd*s.r;fd-=t;bd+=t;ap[i]=true;}});
+  bd*=(1+br);let w=0;
+  if(ss.length>0&&a>=ss[0].a){w=bd*wr;bd-=w;}
+  da.push({a,f:Math.round(fd),b:Math.round(bd),w,wt:Math.round(fd+bd)});
+ }
+ let cw=0;da.forEach(x=>{cw+=x.w;x.cw=cw;});
+ rsh();rcht();rtl();rtbl();
+}
+
+function rsh(){
+ const sa=+document.getElementById('startAge').value;
+ const inv=+document.getElementById('monthly').value*(+document.getElementById('endAge').value-sa)*12;
+ document.getElementById('s1').textContent=(inv/10000).toFixed(1)+'万';
+ const fwa=sp.length?Math.min(...sp.map(s=>s.a)):0;
+ document.getElementById('s2').textContent=fwa+'岁';
+ document.getElementById('s3').textContent=(da[fwa]?.w/10000||0).toFixed(2)+'万';
+ document.getElementById('s4').textContent=(da[100]?.cw/10000||0).toFixed(1)+'万';
+ document.getElementById('s5').textContent=(da[60]?.wt/10000||0).toFixed(1)+'万';
+ document.getElementById('s6').textContent=(da[80]?.wt/10000||0).toFixed(1)+'万';
+ document.getElementById('s7').textContent=(da[100]?.wt/10000||0).toFixed(1)+'万';
+}
+
+function rcht(){
+ const s=+document.getElementById('startAge').value,l=da.slice(s).map(x=>x.a+'岁');
+ const t=da.slice(s).map(x=>x.wt),f=da.slice(s).map(x=>x.f),b=da.slice(s).map(x=>x.b),w=da.slice(s).map(x=>x.w);
+ function o(r){return{
+  responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:!r},
+   tooltip:{backgroundColor:'rgba(26,24,20,0.95)',titleColor:'#C9A84C',bodyColor:'#fff',bodyFont:{size:9},padding:6,
+   callbacks:{label:ctx=>' '+(ctx.dataset.label||'')+': '+(ctx.parsed.y/10000).toFixed(1)+'万'}}},
+  scales:{y:{ticks:{font:{size:7,family:'DM Mono'},color:'#8A847C',callback:v=>v/10000+'万'},grid:{color:'#F5F2ED'}},
+         x:{ticks:{font:{size:6},color:'#8A847C',maxTicksLimit:12},grid:{display:false}}}};}
+ if(ch.t)ch.t.destroy();ch.t=new Chart(document.getElementById('cT'),{type:'line',data:{labels:l,datasets:[{label:'总资产',data:t,borderColor:'#1D8A5A',backgroundColor:'rgba(29,138,90,0.08)',fill:true,borderWidth:2,tension:0.3,pointRadius:0}]},options:o(true)});
+ if(ch.s)ch.s.destroy();ch.s=new Chart(document.getElementById('cS'),{type:'line',data:{labels:l,datasets:[{label:'基金',data:f,borderColor:'#C9A84C',borderWidth:2,tension:0.3,pointRadius:0,fill:false},{label:'债券',data:b,borderColor:'#2A5A8A',borderWidth:2,tension:0.3,pointRadius:0,fill:false}]},options:{...o(),plugins:{legend:{position:'bottom',labels:{font:{size:7},boxWidth:6}},tooltip:{backgroundColor:'rgba(26,24,20,0.95)',bodyFont:{size:9},callbacks:{label:ctx=>' '+(ctx.dataset.label||'')+': '+(ctx.parsed.y/10000).toFixed(1)+'万'}}}}});
+ if(ch.w)ch.w.destroy();ch.w=new Chart(document.getElementById('cW'),{type:'bar',data:{labels:l.filter((_,i)=>w[i]>0),datasets:[{label:'年提领',data:w.filter(v=>v>0),backgroundColor:'rgba(212,107,32,0.7)',borderRadius:2}]},options:{...o(),plugins:{legend:{display:false},tooltip:{backgroundColor:'rgba(26,24,20,0.95)',bodyFont:{size:9},callbacks:{label:ctx=>' 提领: '+(ctx.parsed.y/10000).toFixed(2)+'万'}}}}});
+ if(ch.f)ch.f.destroy();ch.f=new Chart(document.getElementById('cF'),{type:'line',data:{labels:l,datasets:[{label:'基金',data:f,borderColor:'#D46B20',backgroundColor:'rgba(212,107,32,0.08)',fill:true,borderWidth:2,stepped:'before',pointRadius:0}]},options:o()});
+}
+
+function rtl(){
+ const mx=da[100]?.wt||1;let h='';
+ [20,30,40,50,60,70,80,90,100].forEach(a=>{
+  const x=da[a];if(!x)return;
+  h+=`<div class="tl-row"><div class="tl-age">${a}岁</div><div class="tl-bar"><div class="tl-fill" style="width:${(x.wt/mx*100).toFixed(0)}%;background:linear-gradient(90deg,#1D8A5A,#C9A84C)"></div></div><div class="tl-val">${(x.wt/10000).toFixed(1)}万</div><div style="font-size:8px;color:#8A847C;font-family:DM Mono,monospace;min-width:40px;text-align:right;">${x.w>0?'↓'+(x.w/10000).toFixed(2)+'万':''}</div></div>`;
+ });
+ document.getElementById('tl').innerHTML=h;
+}
+
+function rtbl(){
+ const t=document.getElementById('dt');t.innerHTML='<tr><th>年龄</th><th>基金</th><th>债券</th><th>年领</th><th>累计领</th><th>总资产</th></tr>';
+ da.slice(+document.getElementById('startAge').value).forEach(x=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${x.a}</td><td>${(x.f/10000).toFixed(1)}万</td><td>${(x.b/10000).toFixed(1)}万</td><td>${x.w>0?(x.w/10000).toFixed(2)+'万':'-'}</td><td style="color:#8A847C;">${(x.cw/10000).toFixed(1)}万</td><td style="font-weight:600;">${(x.wt/10000).toFixed(1)}万</td>`;
+  t.appendChild(tr);
+ });
+}
+
+function st(id,btn){
+ document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+rn();go();
+</script>
+</body>
+</html>

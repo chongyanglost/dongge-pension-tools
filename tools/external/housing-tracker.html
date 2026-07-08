@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五大城市房地产市场追踪</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.1.0/dist/chartjs-plugin-annotation.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    /* Core */
+    --bg: #f4f2ee;
+    --surface: #ffffff;
+    --surface-hover: #faf9f7;
+    --text: #1a1a2e;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --border: #e8e6e1;
+    --border-light: #f0eee9;
+
+    /* Accent */
+    --accent: #1e3a5f;
+    --accent-light: #e8edf3;
+    --accent-mid: #3b6f9e;
+
+    /* Status */
+    --green: #0d7a4a;
+    --green-light: #e6f4ed;
+    --red: #c43a42;
+    --red-light: #fceeef;
+    --orange: #c49030;
+    --orange-light: #fef5e6;
+
+    /* Typography */
+    --font-sans: 'DM Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'DM Mono', 'SF Mono', monospace;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+
+    /* Geometry */
+    --radius: 10px;
+    --radius-sm: 6px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.05), 0 2px 6px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.06);
+
+    --transition: 0.2s cubic-bezier(0.3, 0, 0.4, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 1440px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .header h1 {
+    font-size: 1.65rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+  .header h1 span {
+    font-weight: 300;
+    color: var(--text-muted);
+  }
+  .header .subtitle {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    font-weight: 400;
+  }
+  .last-update {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    background: var(--surface);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border);
+  }
+
+  /* City Tabs */
+  .city-tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 28px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 4px;
+    border: 0.5px solid var(--border);
+    overflow-x: auto;
+  }
+  .city-tab {
+    padding: 9px 22px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    white-space: nowrap;
+    font-family: var(--font-sans);
+  }
+  .city-tab:hover { background: var(--accent-light); color: var(--accent); }
+  .city-tab.active {
+    background: var(--accent);
+    color: white;
+    font-weight: 500;
+  }
+
+  /* Signal Summary */
+  .signal-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .signal-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    border: 0.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow var(--transition);
+  }
+  .signal-card:hover { box-shadow: var(--shadow-md); }
+  .signal-card .label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+  }
+  .signal-card .value {
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    line-height: 1.2;
+  }
+  .signal-card .value.up { color: var(--green); }
+  .signal-card .value.down { color: var(--red); }
+  .signal-card .value.neutral { color: var(--orange); }
+  .signal-card .change {
+    font-size: 0.78rem;
+    margin-top: 3px;
+    font-weight: 500;
+  }
+
+  /* Section Title */
+  .section-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    margin-top: 4px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.01em;
+  }
+  .section-title .badge {
+    font-size: 0.65rem;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    background: var(--accent-light);
+    color: var(--accent);
+    letter-spacing: 0.3px;
+  }
+
+  /* Chart Grid */
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .chart-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    border: 0.5px solid var(--border);
+    transition: box-shadow var(--transition);
+  }
+  .chart-card:hover { box-shadow: var(--shadow-md); }
+  .chart-card h3 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+    color: var(--text);
+  }
+  .chart-card .chart-desc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+  }
+  .chart-card .chart-wrapper {
+    position: relative;
+    height: 260px;
+  }
+  .chart-card .chart-wrapper canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Policy Section */
+  .policy-section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    border: 0.5px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .policy-section h3 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: var(--accent);
+  }
+  .policy-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .policy-table th {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1.5px solid var(--border);
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--font-mono);
+  }
+  .policy-table td {
+    padding: 10px 12px;
+    border-bottom: 0.5px solid var(--border-light);
+    vertical-align: top;
+  }
+  .policy-table tr:last-child td { border-bottom: none; }
+  .policy-table tr:hover td { background: var(--surface-hover); }
+  .policy-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+  }
+  .tag-central { background: var(--accent-light); color: var(--accent); }
+  .tag-local { background: var(--green-light); color: var(--green); }
+
+  /* Views Toggle */
+  .toggle-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .toggle-btn {
+    padding: 6px 16px;
+    border: 0.5px solid var(--border);
+    background: transparent;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    font-family: var(--font-mono);
+  }
+  .toggle-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .toggle-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  /* Data Footer */
+  .data-footer {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 0.5px solid var(--border);
+    text-align: center;
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 640px) {
+    .chart-grid { grid-template-columns: 1fr; }
+    .signal-summary { grid-template-columns: repeat(2, 1fr); }
+    .header h1 { font-size: 1.25rem; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h1>房地产市场<span>追踪</span></h1>
+      <div class="subtitle">五大城市 · 多维度右侧拐点监测</div>
+    </div>
+    <div class="last-update">数据更新：<span id="updateDate">加载中...</span></div>
+  </div>
+
+  <!-- City Tabs -->
+  <div class="city-tabs" id="cityTabs">
+    <button class="city-tab active" data-city="hongkong">香港</button>
+    <button class="city-tab" data-city="shenzhen">深圳</button>
+    <button class="city-tab" data-city="shanghai">上海</button>
+    <button class="city-tab" data-city="beijing">北京</button>
+    <button class="city-tab" data-city="hangzhou">杭州</button>
+  </div>
+
+  <!-- Signal Summary -->
+  <div class="signal-summary" id="signalSummary">
+    <!-- JS renders here -->
+  </div>
+
+  <!-- Section 1: Leading Indicators -->
+  <div class="section-title">
+    先行指标
+    <span class="badge">周频</span>
+  </div>
+  <div class="chart-grid" id="leadingCharts">
+    <!-- JS renders here -->
+  </div>
+
+  <!-- Section 2: Lagging Indicators -->
+  <div class="section-title">
+    滞后确认指标
+    <span class="badge">月频</span>
+  </div>
+  <div class="chart-grid" id="laggingCharts">
+    <!-- JS renders here -->
+  </div>
+
+  <!-- Section 3: Macro + Bank -->
+  <div class="section-title">
+    宏观 · 银行 · 土地
+  </div>
+  <div class="chart-grid" id="macroCharts">
+    <!-- JS renders here -->
+  </div>
+
+  <!-- Section 4: Policy Timeline -->
+  <div class="section-title">
+    政策时间线
+    <span class="badge">中央 + 地方</span>
+  </div>
+  <div class="policy-section" id="policySection">
+    <!-- JS renders here -->
+  </div>
+
+  <!-- Footer -->
+  <div class="data-footer">
+    数据来源：各城市住建局、央行金融数据、贝壳/链家、行业媒体汇总 | 每周更新<br>
+    本仪表盘为投资参考用途，不构成投资建议
+  </div>
+</div>
+
+<script src="charts.js"></script>
+<script src="data/shenzhen.js"></script>
+<script src="data/shanghai.js"></script>
+<script src="data/beijing.js"></script>
+<script src="data/hangzhou.js"></script>
+<script src="data/hongkong.js"></script>
+</body>
+</html>

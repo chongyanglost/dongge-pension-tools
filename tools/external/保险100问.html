@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>保险基础知识100问</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --page-cream:#F7F3ED;
+  --page-edge:#E8E0D4;
+  --text-main:#3A3530;
+  --text-muted:#7A7368;
+  --accent:#B8976A;
+  --accent-light:#D4C4A8;
+  --accent-pale:#EDE6D8;
+  --cover-bg:#2C3A42;
+  --cover-gold:#D4C4A8;
+  --spine:#222E35;
+}
+body{background:var(--page-edge);font-family:'Noto Serif SC',serif;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;}
+.book-container{position:relative;width:100%;max-width:820px;height:580px;perspective:1800px;}
+.book-container::before{content:'';position:absolute;left:50%;top:0;width:24px;height:100%;background:var(--spine);transform:translateX(-50%);border-radius:3px;z-index:10;box-shadow:2px 0 12px rgba(0,0,0,0.2);}
+.book-page{position:absolute;width:50%;height:100%;top:0;background:var(--page-cream);padding:36px 30px;overflow:hidden;transition:box-shadow 0.4s;}
+.book-page.left{left:0;border-radius:4px 0 0 4px;padding-right:24px;box-shadow:inset -8px 0 20px rgba(0,0,0,0.06);}
+.book-page.right{left:50%;border-radius:0 4px 4px 0;padding-left:24px;box-shadow:inset 8px 0 20px rgba(0,0,0,0.06);}
+.book-page .page-body{height:100%;display:flex;flex-direction:column;opacity:0;transition:opacity 0.4s;}
+.book-page .page-body.active{opacity:1;}
+.page-scroll{flex:1;overflow-y:auto;padding-right:4px;}
+.page-scroll::-webkit-scrollbar{width:3px;}
+.page-scroll::-webkit-scrollbar-thumb{background:var(--accent-light);border-radius:2px;}
+.page-scroll::-webkit-scrollbar-track{background:transparent;}
+.page-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--text-muted);text-align:center;margin-top:8px;padding-top:6px;border-top:0.5px solid var(--accent-light);}
+.section-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--accent);letter-spacing:2px;margin-bottom:8px;text-transform:uppercase;}
+.qa-item{margin-bottom:12px;padding-bottom:10px;border-bottom:0.5px solid var(--accent-pale);}
+.qa-item:last-child{border-bottom:none;}
+.q-num{font-family:'DM Mono',monospace;font-size:9px;color:var(--accent);font-weight:500;margin-bottom:1px;}
+.q-text{font-size:12.5px;font-weight:600;color:var(--text-main);line-height:1.5;margin-bottom:3px;}
+.a-text{font-size:11.5px;color:var(--text-muted);line-height:1.6;}
+.cover-page{position:absolute;width:50%;height:100%;top:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:20;transition:all 0.6s;}
+.cover-page.left{left:0;background:var(--cover-bg);border-radius:4px 0 0 4px;padding:40px 36px;}
+.cover-page.right{left:50%;background:var(--cover-bg);border-radius:0 4px 4px 0;padding:40px 36px;}
+.cover-page.hidden{opacity:0;pointer-events:none;}
+.cover-badge{font-family:'DM Mono',monospace;font-size:9px;color:var(--cover-gold);letter-spacing:4px;margin-bottom:16px;opacity:0.6;}
+.cover-title{font-size:22px;font-weight:700;color:var(--cover-gold);line-height:1.3;margin-bottom:6px;}
+.cover-sub{font-size:13px;color:rgba(212,196,168,0.5);margin-bottom:20px;}
+.cover-line{width:36px;height:1.5px;background:var(--accent);margin:0 auto 20px;}
+.cover-desc{font-size:11px;color:rgba(212,196,168,0.4);line-height:1.8;max-width:260px;}
+.cover-btn{margin-top:24px;padding:8px 24px;background:var(--accent);color:var(--cover-bg);border:none;border-radius:6px;font-size:12px;font-family:'Noto Serif SC',serif;cursor:pointer;transition:background 0.2s;}
+.cover-btn:hover{background:var(--cover-gold);}
+.nav-bar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:rgba(44,58,66,0.88);backdrop-filter:blur(8px);padding:8px 18px;border-radius:30px;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,0.25);}
+.nav-btn{width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,0.1);color:var(--cover-gold);font-size:15px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;}
+.nav-btn:hover{background:var(--accent);color:var(--cover-bg);}
+.nav-btn:disabled{opacity:0.3;cursor:default;}
+.nav-info{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent-light);min-width:90px;text-align:center;}
+.progress-wrap{width:70px;height:3px;background:rgba(255,255,255,0.12);border-radius:99px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:99px;transition:width 0.3s;}
+@media(max-width:700px){.book-container{height:480px;}.book-page{padding:20px 16px;}.cover-title{font-size:17px;}.q-text{font-size:11.5px;}.a-text{font-size:10.5px;}.nav-bar{gap:8px;padding:6px 12px;}.nav-info{font-size:10px;min-width:60px;}}
+</style>
+</head>
+<body>
+<div class="book-container" id="book">
+<div class="cover-page left" id="coverLeft"><div class="cover-badge">INSURANCE BASICS</div><div class="cover-line"></div></div>
+<div class="cover-page right" id="coverRight">
+<div class="cover-title">保险基础知识<br>100 问</div>
+<div class="cover-sub">快速扫盲版</div>
+<div class="cover-line"></div>
+<div class="cover-desc">医疗险·重疾险·意外险·定期寿险<br>年金险·增额寿·避坑指南·配置方案</div>
+<button class="cover-btn" onclick="openBook()">翻开这本书</button>
+</div>
+<div class="book-page left" id="pageLeft"><div class="page-body" id="bodyLeft"><div class="page-scroll" id="scrollLeft"></div><div class="page-num" id="numLeft"></div></div></div>
+<div class="book-page right" id="pageRight"><div class="page-body" id="bodyRight"><div class="page-scroll" id="scrollRight"></div><div class="page-num" id="numRight"></div></div></div>
+</div>
+<div class="nav-bar">
+<button class="nav-btn" id="prevBtn" onclick="prevPage()">‹</button>
+<span class="nav-info" id="navInfo"></span>
+<div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+<button class="nav-btn" id="nextBtn" onclick="nextPage()">›</button>
+</div>
+<script>
+const QAS = [{"num": 1, "q": "保险是什么？", "a": "保险是你和保险公司签的合同——你每年交保费，如果发生合同约定的风险（生病/意外/身故），保险公司赔你一笔钱。**本质是风险转移，不是投资。**", "section": "一、基础概念（1~10）"}, {"num": 2, "q": "保险和理财有什么区别？", "a": "理财追求收益，保险追求保障。带理财功能的保险（年金险/增额寿）有储蓄作用，但核心还是保障。不要指望靠保险发财。", "section": "一、基础概念（1~10）"}, {"num": 3, "q": "什么是保费？什么是保额？", "a": "保费是你每年交的钱，保额是出事时保险公司赔你的钱。比如每年交5000保费，保额50万。", "section": "一、基础概念（1~10）"}, {"num": 4, "q": "什么是投保人、被保人、受益人？", "a": "投保人=交钱的人；被保人=保险保的那个人；受益人=出事时拿钱的人。三个人可以不是同一个人。", "section": "一、基础概念（1~10）"}, {"num": 5, "q": "什么是等待期？", "a": "保险合同生效后的一段时间（通常90天或180天），期间生病不赔。防止有人带病投保。", "section": "一、基础概念（1~10）"}, {"num": 6, "q": "什么是免赔额？", "a": "你自己要掏的那部分。比如医疗险免赔额1万——医疗费5万，医保报了2万，剩下的3万里，你出1万，保险公司赔2万。", "section": "一、基础概念（1~10）"}, {"num": 7, "q": "什么是犹豫期？", "a": "买保险后10~15天内可以反悔，退保不扣钱。过了犹豫期退保只能退现金价值。", "section": "一、基础概念（1~10）"}, {"num": 8, "q": "什么是现金价值？", "a": "退保时能拿回来的钱。前几年现金价值很低，退保会亏。尤其是年金险/增额寿，前5年退保可能亏50%以上。", "section": "一、基础概念（1~10）"}, {"num": 9, "q": "保险和社保冲突吗？", "a": "不冲突，互为补充。社保是基础（保基本），商业保险是补充（保大病/保收入）。社保报销之外的自费部分，商业医疗险可以覆盖。", "section": "一、基础概念（1~10）"}, {"num": 10, "q": "一年期保险和长期保险哪个好？", "a": "一年期便宜但每年涨价、可能停售；长期险锁定费率、不担心续保。长期保障（重疾/定寿）建议买长期险，短期保障（医疗/意外）买一年期。", "section": "一、基础概念（1~10）"}, {"num": 11, "q": "保险主要分哪几类？", "a": "①医疗险（报销医疗费）；②重疾险（确诊赔一笔钱）；③意外险（意外身故/伤残赔钱）；④定期寿险（身故赔钱给家人）；⑤年金险（活着时每年领钱）；⑥增额终身寿（保额增长+灵活提取）。", "section": "二、保险的种类（11~25）"}, {"num": 12, "q": "医疗险是什么？", "a": "报销型——生病住院花了多少钱，按比例报销。百万医疗险：保费几百块，保额几百万，覆盖大额医疗支出。", "section": "二、保险的种类（11~25）"}, {"num": 13, "q": "重疾险是什么？", "a": "给付型——确诊合同约定的重大疾病，一次性赔一笔钱（比如50万）。这笔钱随便你用（治病/还贷/生活），不是报销。", "section": "二、保险的种类（11~25）"}, {"num": 14, "q": "意外险是什么？", "a": "保意外事件（车祸/摔伤/溺水等），不保生病。包含意外身故/伤残赔付+意外医疗报销。保费低、杠杆高，一两百块保一年。", "section": "二、保险的种类（11~25）"}, {"num": 15, "q": "定期寿险是什么？", "a": "在约定的年限内（如保到60岁），如果被保人身故，赔一笔钱给家人。**家庭支柱最需要买**——万一倒下了，房贷/孩子学费/父母养老有人接上。", "section": "二、保险的种类（11~25）"}, {"num": 16, "q": "年金险是什么？", "a": "你一次性或分期交钱给保险公司，到约定时间（比如60岁）每年领钱，活多久领多久。解决的是&quot;长寿风险&quot;——人还在，钱花完了。", "section": "二、保险的种类（11~25）"}, {"num": 17, "q": "增额终身寿是什么？", "a": "保额会逐年增长，现金价值也会增长。可以部分提取，灵活性比年金险高。适合做长期储蓄+传承。", "section": "二、保险的种类（11~25）"}, {"num": 18, "q": "医疗险和重疾险有什么区别？", "a": "医疗险报销医疗费（花了多少报多少），重疾险确诊后一次性赔一笔钱（不限用途）。两者不是二选一，是互补——医疗险解决治疗费，重疾险解决收入中断。", "section": "二、保险的种类（11~25）"}, {"num": 19, "q": "意外险和寿险有什么区别？", "a": "意外险只赔意外导致的身故/伤残，寿险赔任何原因的身故（包括生病/自然死亡）。所以寿险覆盖更全，意外险不能替代寿险。", "section": "二、保险的种类（11~25）"}, {"num": 20, "q": "分红险是什么？", "a": "保险公司把经营利润的一部分分给你。分红是不确定的——可能高可能低甚至为0。不要为了&quot;预计分红&quot;去买分红险。", "section": "二、保险的种类（11~25）"}, {"num": 21, "q": "万能险是什么？", "a": "保费扣除费用后进入投资账户，有保底收益和浮动收益。复杂、费用高、透明度低。不建议普通人买。", "section": "二、保险的种类（11~25）"}, {"num": 22, "q": "投连险是什么？", "a": "没有保底收益、自负盈亏的保险，类似&quot;保险外壳的基金&quot;。风险最高，不建议。", "section": "二、保险的种类（11~25）"}, {"num": 23, "q": "返还型保险是什么？", "a": "如果没出事，到期把保费还给你。听起来很划算，但保费比消费型贵3~5倍，多交的钱拿去投资可能赚更多。**不推荐。**", "section": "二、保险的种类（11~25）"}, {"num": 24, "q": "消费型保险和返还型保险选哪个？", "a": "选消费型。消费型：保费低、杠杆高；返还型：保费高、杠杆低。两者的差价自己拿去投资，收益比返还的保费多。", "section": "二、保险的种类（11~25）"}, {"num": 25, "q": "一年期重疾险和长期重疾险选哪个？", "a": "有条件就选长期重疾险。一年期便宜但每年涨价、可能停售、可能因为体检异常而买不了。长期重疾险锁定费率，更安心。", "section": "二、保险的种类（11~25）"}, {"num": 26, "q": "买保险的预算多少合适？", "a": "家庭年保费的5%~15%。年收入30万，保费预算1.5万~4.5万/年。先保证保障充足，再考虑储蓄型保险。", "section": "三、怎么买保险（26~35）"}, {"num": 27, "q": "先给谁买？", "a": "**先给家庭经济支柱买**——谁赚钱多先给谁买。不是先给孩子买。孩子出事还有大人赚钱，大人出事孩子连保费都没人交了。", "section": "三、怎么买保险（26~35）"}, {"num": 28, "q": "保额买多少合适？", "a": "重疾险：年收入的3~5倍（覆盖康复期收入损失）。定期寿险：房贷+车贷+5年家庭开支（保证家人生活不受影响）。医疗险：100万起（医疗费真的不便宜）。", "section": "三、怎么买保险（26~35）"}, {"num": 29, "q": "保到多少岁？", "a": "重疾险选保到70岁或终身，定期寿险保到60岁（退休后家庭责任减少）。医疗险能买长期的就买长期的。", "section": "三、怎么买保险（26~35）"}, {"num": 30, "q": "在哪买保险？", "a": "保险公司官网/APP、互联网平台（支付宝好医保/微信微保/慧择等）、保险经纪人、银行渠道。互联网平台性价比最高。", "section": "三、怎么买保险（26~35）"}, {"num": 31, "q": "线上买保险靠谱吗？", "a": "靠谱，但需要你更用心专研。实操层面，理赔时服务可能不太到位。", "section": "三、怎么买保险（26~35）"}, {"num": 32, "q": "通过代理人买和网上买有什么区别？", "a": "各有优劣。", "section": "三、怎么买保险（26~35）"}, {"num": 33, "q": "什么是健康告知？", "a": "买保险前，保险公司问你有没有某些疾病或体检异常。**如实回答**最重要——隐瞒可能导致以后拒赔。", "section": "三、怎么买保险（26~35）"}, {"num": 34, "q": "健康告知问到的病都要告诉吗？", "a": "问到的才答，没问到的不用主动说。现在是&quot;有限告知&quot;，保险公司问什么答什么。", "section": "三、怎么买保险（26~35）"}, {"num": 35, "q": "体检有异常还能买保险吗？", "a": "可以，看异常的程度。甲状腺结节、乳腺结节等常见问题，可能除外承保（这个部位不赔）或加费承保。建议找经纪人同时投多家保险公司，选最有利的承保条件。", "section": "三、怎么买保险（26~35）"}, {"num": 36, "q": "百万医疗险是什么？", "a": "几百块保费、几百万保额。报销住院医疗费，通常有1万免赔额。社保报销后超过1万的部分，100%报销。", "section": "四、医疗险（36~45）"}, {"num": 37, "q": "百万医疗险为什么这么便宜？", "a": "因为有1万免赔额——大部分小额医疗费（几千块）不赔，只赔大额支出。同时产品竞争激烈，互联网渠道成本低。", "section": "四、医疗险（36~45）"}, {"num": 38, "q": "中端医疗险是什么？", "a": "可以去公立医院特需部/国际部，免赔额可选0元，体验更好。保费一两千到三五千。", "section": "四、医疗险（36~45）"}, {"num": 39, "q": "高端医疗险是什么？", "a": "可以去私立医院/海外就医，直付（不用自己垫钱）。保费每年一万到几万。适合对医疗品质要求高的人。", "section": "四、医疗险（36~45）"}, {"num": 40, "q": "买了医疗险还要买重疾险吗？", "a": "要。医疗险报销医疗费（给医院的），重疾险赔一笔钱（给你花的）。得大病后收入中断、康复费用、家人照护——这些医疗险不赔。", "section": "四、医疗险（36~45）"}, {"num": 41, "q": "百万医疗险能保证续保吗？", "a": "现在有保证续保20年的产品，是最优选择。1年期的产品可能停售、理赔后可能不让你续。", "section": "四、医疗险（36~45）"}, {"num": 42, "q": "医疗险的免赔额怎么算？", "a": "社保报销后的自费部分，超过免赔额的部分才赔。比如总医疗费10万，社保报5万，剩下5万里减去1万免赔额，赔4万。", "section": "四、医疗险（36~45）"}, {"num": 43, "q": "有了医保还要买医疗险吗？", "a": "要。医保有报销上限（通常二三十万）、有目录限制（进口药/自费药不报）。一场大病几十万很常见，医保覆盖有限。", "section": "四、医疗险（36~45）"}, {"num": 44, "q": "什么是特药险？", "a": "专门报销抗癌特药的保险。很多百万医疗险自带特药保障，买的时候注意看条款。", "section": "四、医疗险（36~45）"}, {"num": 45, "q": "医疗险买了多久生效？", "a": "通常有30天等待期，30天后生病住院才赔。意外导致的没有等待期。", "section": "四、医疗险（36~45）"}, {"num": 46, "q": "重疾险保哪些病？", "a": "银保监会统一规定的28种重疾（占理赔95%以上），加上保险公司自己加的。核心看有没有覆盖高发病种。", "section": "五、重疾险（46~55）"}, {"num": 47, "q": "重疾险确诊就赔吗？", "a": "分三种情况。①确诊即赔（癌症）；②做了特定手术才赔（心脏搭桥）；③达到特定状态才赔（脑中风后遗症）。", "section": "五、重疾险（46~55）"}, {"num": 48, "q": "重疾险买多少保额够？", "a": "建议至少年收入的3~5倍。年收入20万→重疾险保额60~100万。因为得了大病后通常2~5年无法正常工作。", "section": "五、重疾险（46~55）"}, {"num": 49, "q": "重疾险保到70岁还是终身？", "a": "预算有限保到70岁，预算充足保终身。70岁前是家庭责任期，最需要保障；70岁后虽然患病概率更高，但家庭负担已减少。", "section": "五、重疾险（46~55）"}, {"num": 50, "q": "轻症和中症是什么？", "a": "轻度/中度版本的重大疾病。比如癌症是重疾，原位癌是轻症（赔钱少一些，但保费不用再交了）。有轻症/中症保障的产品更好。", "section": "五、重疾险（46~55）"}, {"num": 51, "q": "重疾险多次赔付有必要吗？", "a": "有条件可以选。得了一次重疾后身体更弱，再次得病的概率增加。多次赔付的产品更贵，但保障更全。", "section": "五、重疾险（46~55）"}, {"num": 52, "q": "身故赔保额和身故赔保费的区别？", "a": "赔保额——如果没得重疾就身故了，赔50万。赔保费——只退还已交的保费。**选赔保额**的。（多花一点钱，多一重保障）", "section": "五、重疾险（46~55）"}, {"num": 53, "q": "重疾险买多少年交？", "a": "越长越好。20年或30年交——每年压力小，而且有保费豁免（得轻症后后面保费不用交了）。", "section": "五、重疾险（46~55）"}, {"num": 54, "q": "得过病还能买重疾险吗？", "a": "看情况。甲状腺癌术后、乳腺结节等，有些产品可以除外承保。乙肝携带者、高血压等，可能加费承保。", "section": "五、重疾险（46~55）"}, {"num": 55, "q": "父母50岁+还能买重疾险吗？", "a": "不建议。50岁以上买重疾险，保费倒挂（交的保费接近保额）。建议给父母买防癌险+百万医疗险，更划算。", "section": "五、重疾险（46~55）"}, {"num": 56, "q": "定期寿险是给谁买的？", "a": "给**家庭经济支柱**买的——家里赚钱的那个人。孩子和老人不需要定期寿险。", "section": "六、定期寿险（56~65）"}, {"num": 57, "q": "定期寿险保多少？", "a": "房贷+车贷+5~10年家庭开支+孩子教育费。简单公式：年收入 × 10倍。年收入30万→保额300万。 十年收入损失，用保险补上。", "section": "六、定期寿险（56~65）"}, {"num": 58, "q": "保到多少岁？", "a": "保到60岁或65岁——退休后孩子长大了、房贷还完了、家庭责任减轻了。", "section": "六、定期寿险（56~65）"}, {"num": 59, "q": "定期寿险和意外险有什么区别？", "a": "定期寿险赔任何原因的身故（包括生病、猝死），意外险只赔意外导致的身故。**定期寿险才是真正的家庭保障。**", "section": "六、定期寿险（56~65）"}, {"num": 60, "q": "定期寿险保险公司会拒赔吗？", "a": "投保时两年内自杀不赔，其他情况（疾病、意外、猝死）都赔。定期寿险是所有保险里理赔纠纷最少的险种。", "section": "六、定期寿险（56~65）"}, {"num": 61, "q": "夫妻互保是什么？", "a": "夫妻互相买寿险，一方身故，另一方的保费不用交了（保费豁免）。比各自买贵一点点，但多了一重保障。", "section": "六、定期寿险（56~65）"}, {"num": 62, "q": "定期寿险和终身寿险选哪个？", "a": "定期寿险——保障期间短（如到60岁），保费低、杠杆高。普通家庭买定期寿险就够了。终身寿险——总归要赔，保费贵，主要功能是传承。", "section": "六、定期寿险（56~65）"}, {"num": 63, "q": "买定期寿险要体检吗？", "a": "保额不高（&lt;100万）一般不需要体检，符合健康告知就能买。保额高（&gt;200万）可能要求体检。", "section": "六、定期寿险（56~65）"}, {"num": 64, "q": "定期寿险买了后还能加保吗？", "a": "有些产品支持加保（结婚、生子、买房后需要增加保额）。买的时候可以注意一下产品是否支持。", "section": "六、定期寿险（56~65）"}, {"num": 65, "q": "定期寿险的受益人能指定吗？", "a": "可以，而且建议指定。不指定受益人按法定继承顺序分配，可能产生纠纷。指定受益人，钱直接到账户，不用等继承手续。", "section": "六、定期寿险（56~65）"}, {"num": 66, "q": "意外险保什么？", "a": "意外身故（赔保额）、意外伤残（按伤残等级赔）、意外医疗（报销治疗费）。", "section": "七、意外险（66~70）"}, {"num": 67, "q": "意外险的职业限制是什么？", "a": "保险公司按职业风险分1~6类。白领（1~2类）随便买，建筑工人（5~6类）很多产品不保。换工作了要通知保险公司。", "section": "七、意外险（66~70）"}, {"num": 68, "q": "猝死算意外吗？", "a": "猝死是疾病导致的，不算意外（一般意外险不赔）。但现在很多意外险额外加了猝死保障，买的时候注意看条款。", "section": "七、意外险（66~70）"}, {"num": 69, "q": "意外险的伤残赔付怎么算？", "a": "按伤残等级1~10级赔付。1级最严重（如双目失明）赔100%，10级最轻（如单一手指缺失）赔10%。", "section": "七、意外险（66~70）"}, {"num": 70, "q": "意外险买一年期还是长期？", "a": "一年期。意外险不因年龄增长而涨价，每年交一两百块保一年，到期换更好的产品。", "section": "七、意外险（66~70）"}, {"num": 71, "q": "返还型保险为什么不推荐？", "a": "同样保额，返还型保费是消费型的3~5倍。比如30岁男性保50万重疾险，消费型约4000元/年，返还型约12000元/年。多交的8000元/年，保险公司拿去投资，30年后把本金还给你（没利息）。你自己拿这8000元去定投指数基金，收益远高于返还的保费。**返还型是用你的钱投资到期还本，还让你多交了20年费。不推荐。**", "section": "八、避坑指南（71~85）"}, {"num": 72, "q": "捆绑型保险是什么坑？", "a": "把重疾险+意外险+医疗险捆成一个&quot;大礼包&quot;，看起来一个保单保所有。实际每项保障单独买都更便宜。比如拆开买总价7200元/年，捆绑套餐可能要12000元/年，贵了67%。而且灵活性差——想换其中一项就得动整个合同。**每项保障单独买，更便宜更灵活。**", "section": "八、避坑指南（71~85）"}, {"num": 73, "q": "开门红产品值得买吗？", "a": "不值得。保险公司每年1~3月推的储蓄型保险，宣传收益听上去高（4.5%~5%），实际IRR（内部收益率）往往只有1.5%~2.5%。因为宣传用的是&quot;单利&quot;或&quot;含不确定分红的演示&quot;，不是真实复利。**任何时候买都一样，不用抢。**", "section": "八、避坑指南（71~85）"}, {"num": 74, "q": "分红险是什么？", "a": "你多交保费，保险公司拿去做投资，盈利了分一部分给你。但分红**不确定**——可能为0。很多分红险的实际分红远低于演示数据。**为不确定的分红多交保费，不值。**", "section": "八、避坑指南（71~85）"}, {"num": 75, "q": "万能险是什么？", "a": "保费扣除初始费/管理费/风险保费后，剩余进入投资账户。结构复杂、费用不透明，普通人很难算清实际收益。实际收益率往往不如货币基金。**不推荐。**", "section": "八、避坑指南（71~85）"}, {"num": 76, "q": "大公司的保险比小公司好？", "a": "在中国，所有保险公司都受国家金融监督管理总局严格监管。赔不赔看的是**合同条款**，不是公司大小。小公司的产品可能条款更好、费率更低。**选保险选条款，不选公司品牌。**", "section": "八、避坑指南（71~85）"}, {"num": 77, "q": "保险公司倒闭了怎么办？", "a": "中国的保险公司不允许倒闭——如果经营不善，监管会安排另一家公司接管合同，持有人寿保单权益不受影响。有保险保障基金兜底。", "section": "八、避坑指南（71~85）"}, {"num": 78, "q": "理赔难不难？", "a": "只要投保时如实健康告知、出险符合合同条款、资料齐全，理赔不难。2024年行业平均理赔率超过98%。如果被拒赔，通常是因为：①未如实告知；②不在保障范围内；③在等待期内出险。", "section": "八、避坑指南（71~85）"}, {"num": 79, "q": "网上买的保险，理赔找谁？", "a": "直接找保险公司打客服电话，或通过互联网平台协助理赔。线上线下理赔流程一样。", "section": "八、避坑指南（71~85）"}, {"num": 80, "q": "&quot;有病治病，没病返本&quot;划算吗？", "a": "不划算。多交的保费拿去定投指数基金，收益远超返还的钱。保险归保险，投资归投资——不要混在一起。", "section": "八、避坑指南（71~85）"}, {"num": 81, "q": "小孩需要买寿险吗？", "a": "不需要。寿险是给家庭支柱买的，孩子不赚钱。给孩子买重疾险+医疗险+意外险就够了。", "section": "八、避坑指南（71~85）"}, {"num": 82, "q": "老人买什么保险？", "a": "50岁以上：百万医疗险（或防癌医疗险）+意外险。重疾险不划算，因为保费倒挂——交的保费可能超过保额。", "section": "八、避坑指南（71~85）"}, {"num": 83, "q": "保费倒挂是什么？", "a": "交的保费总额接近甚至超过保额。比如55岁老人买重疾险，保额10万，分10年交每年1.2万，总交费12万超过保额。**50岁以上不要买重疾险，买防癌医疗险+百万医疗险。**", "section": "八、避坑指南（71~85）"}, {"num": 84, "q": "买了保险后体检发现异常要告诉保险公司吗？", "a": "不需要。健康告知只针对投保时的问题，买完保险后新发现的异常不需要告知。", "section": "八、避坑指南（71~85）"}, {"num": 85, "q": "买了保险第二年交不起保费怎么办？", "a": "有几种选择：①减额交清——用已有现金价值降低保额，之后不用再交费；②中止——2年内可以申请恢复；③退保——但前几年现金价值很低，损失大。买保险前预算要量力而行。", "section": "八、避坑指南（71~85）"}, {"num": 86, "q": "单身青年怎么买保险？", "a": "医疗险（几百块/年）+ 意外险（一两百/年）+ 重疾险（可选，预算有限可以先不买）。预算有限先保证医疗和意外。", "section": "九、保险配置方案（86~95）"}, {"num": 87, "q": "已婚家庭怎么买？", "a": "医疗险 + 意外险 + 重疾险（夫妻各一份）+ 定期寿险（家庭支柱买，保额覆盖房贷）。预算：年收入5%~10%。", "section": "九、保险配置方案（86~95）"}, {"num": 88, "q": "三口之家怎么分配预算？", "a": "大人（夫妻）占70%~80%，孩子占20%~30%。先大人的保障买够，再考虑孩子的。", "section": "九、保险配置方案（86~95）"}, {"num": 89, "q": "孩子买什么保险？", "a": "医疗险 + 重疾险（保额50万+，保到30岁即可）+ 意外险。不需要寿险。", "section": "九、保险配置方案（86~95）"}, {"num": 90, "q": "父母60岁了还能买什么？", "a": "防癌医疗险（保癌症，比百万医疗险宽筍）+ 意外险。如果身体好，百万医疗险也可以。不建议买重疾险。", "section": "九、保险配置方案（86~95）"}, {"num": 91, "q": "年收入10万怎么买保险？", "a": "医疗险（300~500/年）+ 定期寿险（100万保额，约1000/年）+ 意外险（200/年）+ 重疾险（保到70岁，3000~5000/年）。总预算约5000~8000/年。", "section": "九、保险配置方案（86~95）"}, {"num": 92, "q": "年收入50万怎么买保险？", "a": "医疗险（高端或中端）+ 定期寿险（300万+）+ 重疾险（保终身，100万+）+ 意外险。总预算约2~4万/年。", "section": "九、保险配置方案（86~95）"}, {"num": 93, "q": "年收入100万+怎么买保险？", "a": "在上述基础上增加终身寿险（传承功能）+ 高端医疗险（私立医院）+ 保险金信托设计（法税规划）。", "section": "九、保险配置方案（86~95）"}, {"num": 94, "q": "买了保险后收入增加要加保吗？", "a": "要。定期寿险和重疾险的保额应该和收入匹配。收入从30万涨到50万，保额也要相应增加。", "section": "九、保险配置方案（86~95）"}, {"num": 95, "q": "买了多家保险公司的保险，理赔冲突吗？", "a": "医疗险不冲突但总额不超过实际花费（报销型）。重疾险/寿险可以叠加赔付——买了3家各50万重疾险，确诊赔150万。", "section": "九、保险配置方案（86~95）"}, {"num": 96, "q": "误区：身体好不用买保险", "a": "身体好才更容易通过健康告知，买到好产品。等身体出问题再买，要么买不到、要么贵。", "section": "十、常见误区（96~100）"}, {"num": 97, "q": "误区：有社保就够了", "a": "社保报销上限有限、目录有限、自费药不报。一场大病自费部分可能十几万，商业医疗险是必要补充。", "section": "十、常见误区（96~100）"}, {"num": 98, "q": "误区：给孩子买最贵的保险", "a": "孩子最大的保障是父母能赚钱。先把大人的保障买够再考虑孩子的。", "section": "十、常见误区（96~100）"}, {"num": 99, "q": "误区：保险越贵越好", "a": "保险的好坏取决于条款（保什么、不保什么），不是价格。贵的可能是返还型或捆绑型，性价比反而低。", "section": "十、常见误区（96~100）"}, {"num": 100, "q": "误区：买了保险就一定能赔", "a": "投保时如实健康告知、出险符合合同定义、理赔资料齐全，才能赔。任何一个环节出问题都可能被拒赔。", "section": "十、常见误区（96~100）"}];
+const ITEMS_PER_SPREAD = 6;
+const totalSpreads = Math.ceil(QAS.length / ITEMS_PER_SPREAD);
+let currentSpread = 0;
+let bookOpened = false;
+
+function renderSpread(spread){
+  const start = spread * ITEMS_PER_SPREAD;
+  const end = Math.min(start + ITEMS_PER_SPREAD, QAS.length);
+  const leftItems = QAS.slice(start, Math.min(start + 3, end));
+  const rightItems = QAS.slice(start + 3, end);
+  
+  const leftHtml = leftItems.map(item => `<div class="qa-item"><div class="q-num">Q${item.num}</div><div class="q-text">${item.q}</div><div class="a-text">${item.a}</div></div>`).join('');
+  const rightHtml = rightItems.map(item => `<div class="qa-item"><div class="q-num">Q${item.num}</div><div class="q-text">${item.q}</div><div class="a-text">${item.a}</div></div>`).join('');
+  const sectionTag = leftItems.length > 0 ? `<div class="section-label">${leftItems[0].section.split('（')[0]}</div>` : '';
+  
+  document.getElementById('scrollLeft').innerHTML = sectionTag + leftHtml;
+  document.getElementById('scrollRight').innerHTML = rightHtml.length > 0 ? rightHtml : '<div style="color:var(--text-muted);font-size:12px;text-align:center;padding:40px 0;">—— 本页留白 ——</div>';
+  
+  const isLast = spread >= totalSpreads - 1;
+  const pageNum = spread * 2 + 1;
+  document.getElementById('numLeft').textContent = !bookOpened ? '' : pageNum.toString();
+  document.getElementById('numRight').textContent = !bookOpened ? '' : (!isLast ? (pageNum+1).toString() : '— ' + QAS.length + ' —');
+  
+  document.getElementById('bodyLeft').classList.add('active');
+  document.getElementById('bodyRight').classList.add('active');
+  document.getElementById('scrollLeft').scrollTop = 0;
+  document.getElementById('scrollRight').scrollTop = 0;
+  
+  document.getElementById('navInfo').textContent = bookOpened ? `${spread+1}/${totalSpreads}` : '封面';
+  document.getElementById('prevBtn').disabled = spread === 0;
+  document.getElementById('nextBtn').disabled = isLast;
+  document.getElementById('progressFill').style.width = ((spread+1)/totalSpreads*100)+'%';
+}
+
+function openBook(){
+  bookOpened = true;
+  document.getElementById('coverLeft').classList.add('hidden');
+  document.getElementById('coverRight').classList.add('hidden');
+  renderSpread(0);
+}
+
+function nextPage(){
+  if(!bookOpened||currentSpread>=totalSpreads-1)return;
+  currentSpread++;
+  renderSpread(currentSpread);
+}
+
+function prevPage(){
+  if(!bookOpened||currentSpread<=0)return;
+  currentSpread--;
+  renderSpread(currentSpread);
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='ArrowDown'){nextPage();e.preventDefault();}
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){prevPage();e.preventDefault();}
+});
+</script>
+</body>
+</html>

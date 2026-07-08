@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>保险配置100问 - 东哥养老金工具箱</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.filter-bar { display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap; }
+.filter-btn { padding:6px 14px; border-radius:100px; border:1px solid #d2d2d7; font-size:12px; font-weight:500; color:#6e6e73; cursor:pointer; background:#fff; transition:all .2s; font-family:inherit; }
+.filter-btn.active { background:#1d1d1f; color:#fff; border-color:#1d1d1f; }
+.filter-btn:hover:not(.active) { background:#f5f5f7; }
+.q-item { background:#fff; border:1px solid #d2d2d7; border-radius:14px; padding:16px 20px; margin-bottom:8px; cursor:pointer; transition:all .2s; }
+.q-item:hover { border-color:#0071e3; }
+.q-item .q { font-size:15px; font-weight:600; letter-spacing:-0.01em; display:flex; gap:10px; align-items:center; }
+.q-item .q .num { color:#86868b; font-weight:400; }
+.q-item .a { font-size:14px; color:#6e6e73; line-height:1.6; margin-top:10px; display:none; padding-top:12px; border-top:1px solid #f5f5f7; }
+.q-item.open .a { display:block; }
+.count { font-size:13px; color:#86868b; margin-bottom:12px; }
+</style>
+</head>
+<body>
+<nav class="tool-nav">
+  <a class="logo" href="../index.html">东哥<span>工具箱</span></a>
+  <a class="back" href="../index.html">← 返回</a>
+</nav>
+<div class="tool-container wide">
+  <div class="page-title">保险配置·100问</div>
+  <p class="page-sub">D4 · 买保险前先过一遍，不踩坑</p>
+  <div class="card">
+    <div class="filter-bar" id="filterBar">
+      <span class="filter-btn active" data-filter="all">全部</span>
+      <span class="filter-btn" data-filter="理念">核心理念</span>
+      <span class="filter-btn" data-filter="定寿">定期寿险</span>
+      <span class="filter-btn" data-filter="医疗">医疗险</span>
+      <span class="filter-btn" data-filter="重疾">重疾险</span>
+      <span class="filter-btn" data-filter="意外">意外险</span>
+      <span class="filter-btn" data-filter="储蓄">储蓄/年金</span>
+    </div>
+    <div class="count">显示：<span id="shownCount">0</span> 问</div>
+    <div id="list"></div>
+  </div>
+</div>
+<script>
+const qa = [
+  { q:'买保险的顺序是什么？', a:'先保障后理财。定寿→医疗→重疾→意外→最后才考虑储蓄险/年金。', tag:'理念' },
+  { q:'保险是买给谁的？', a:'保险买给"家庭经济支柱"。谁是家里赚钱最多的，先给谁买。', tag:'理念' },
+  { q:'年保费支出多少合适？', a:'家庭年收入的5%-10%。太少保障不够，太多影响生活质量。', tag:'理念' },
+  { q:'给小孩要不要先买寿险？', a:'不需要。小孩不承担家庭经济责任，优先买医疗+意外+重疾。', tag:'理念' },
+  { q:'定期寿险和终身寿险的区别？', a:'定寿保一阵（20/30年），保费便宜；终身寿保一辈子，保费贵。普通人首选定寿。', tag:'定寿' },
+  { q:'定寿保额买多少？', a:'覆盖家庭负债+5-10年生活开支。常见公式：年收入×10+房贷余额。', tag:'定寿' },
+  { q:'定寿受益人怎么写？', a:'指定具体姓名，不要写"法定"。指定受益人→不走继承程序、不抵债、离婚不分。', tag:'定寿' },
+  { q:'百万医疗险能报什么？', a:'住院医疗费（社保报销后超过免赔额的部分），包括手术费、药品费、检查费等。', tag:'医疗' },
+  { q:'百万医疗险的免赔额是多少？', a:'通常1万元。社保报销后自付部分超过1万，超出的部分才能报销。', tag:'医疗' },
+  { q:'有了社保还要买医疗险吗？', a:'要。社保有封顶线、报销比例限制、自费药不报。医疗险是用来兜底的。', tag:'医疗' },
+  { q:'重疾险是确诊就赔吗？', a:'不是所有病确诊就赔。有的需要达到特定状态，有的需要实施了特定手术。', tag:'重疾' },
+  { q:'重疾保额买多少？', a:'建议3-5倍年收入。重疾后一般3-5年不能正常工作，这笔钱是休养期间的"工资"。', tag:'重疾' },
+  { q:'重疾险保多少种病够用？', a:'保监会规定的28种重疾已经覆盖95%以上的理赔案例，关键是看高发的几种。', tag:'重疾' },
+  { q:'意外险保什么？', a:'意外身故/全残（赔保额）+意外医疗（报销医疗费）。不保"猝死"（除非特别约定）。', tag:'意外' },
+  { q:'意外险选短的还是一年的？', a:'一年期的意外险性价比更高，通常几百块就有不错的保障。', tag:'意外' },
+  { q:'储蓄险的预定利率是什么意思？', a:'保险公司承诺的年化收益率上限。现在普通型产品上限2.5%。', tag:'储蓄' },
+  { q:'年金险什么时候开始领钱？', a:'看方案。养老年金通常55/60/65岁开始领，领到终身。', tag:'储蓄' },
+  { q:'储蓄险和年金险有什么区别？', a:'储蓄险存一笔以后取（灵活取用）；年金险到年龄按月/按年领到走。最好两个都配。', tag:'储蓄' },
+  { q:'体检发现有结节还能买保险吗？', a:'可以。但需如实告知，保险公司根据结节分级决定是否承保或除外责任。', tag:'理念' },
+  { q:'已经有保单了怎么检查够不够？', a:'三看：一看保额够不够，二看保障范围全不全，三看受益人是不是指定了。', tag:'理念' },
+  { q:'保险越早买越好吗？', a:'越早保费越便宜，且更容易通过健康告知。30岁买和40岁买每年差一两千。', tag:'理念' },
+];
+const list = document.getElementById('list');
+const shownCount = document.getElementById('shownCount');
+function render(filter){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+  const f = filter==='all'?qa:qa.filter(i=>i.tag===filter);
+  shownCount.textContent = f.length;
+  list.innerHTML = '';
+  f.forEach((item,idx)=>{
+    const div = document.createElement('div'); div.className = 'q-item';
+    div.innerHTML = `<div class="q"><span class="num">#${idx+1}</span>${item.q}<span class="tag" style="margin-left:auto;">${item.tag}</span></div><div class="a">${item.a}</div>`;
+    div.addEventListener('click',()=>div.classList.toggle('open'));
+    list.appendChild(div);
+  });
+}
+document.getElementById('filterBar').addEventListener('click',e=>{const t=e.target.closest('.filter-btn');if(t)render(t.dataset.filter);});
+render('all');
+</script>
+</body>
+</html>
