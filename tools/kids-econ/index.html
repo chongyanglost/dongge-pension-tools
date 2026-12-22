@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会讲故事的经济学 · 互动绘本馆</title>
+<meta name="description" content="《会讲故事的经济学》20 册亲子共读改编版：每册 8 关互动动画绘本，会动的漫画、闯关小游戏、星星徽章和预录配音。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F3EFE5'/%3E%3Cpath d='M14 18h16c4 0 6 2 6 6v24c0-3-2-5-6-5H14z' fill='%23C96442'/%3E%3Cpath d='M50 18H34c-4 0-6 2-6 6v24c0-3 2-5 6-5h16z' fill='%231F1D1A'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   会讲故事的经济学 · 互动绘本馆
+   视觉：Claude Flair —— 暖纸底、宋体大标题、陶土红点缀、细线分隔
+   ============================================================ */
+:root{
+  --paper:#F3EFE5; --paper-2:#FAF8F2; --card:#FCFAF5;
+  --ink:#1F1D1A; --ink-2:#565048; --ink-3:#8B8375;
+  --line:#D9D0BF; --line-2:#E7E0D2;
+  --accent:#C2603D; --accent-d:#A44C2E; --accent-soft:#F0DCCF;
+  --gold:#A9832F;
+  --l1:#C2603D; --l2:#A8792E; --l3:#6E7F4E; --l4:#4C6C85; --l5:#7A5A80;
+  --serif:"Tiempos Headline","Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  --sans:"Styrene B","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --num:Georgia,"Times New Roman",serif;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:84px}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+body.lock{overflow:hidden}
+img{max-width:100%; display:block}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; cursor:pointer; background:none; border:none; padding:0}
+::selection{background:#EBC7B4; color:var(--ink)}
+
+/* 纸张颗粒 */
+.grain{position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.55; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{width:100%; max-width:1180px; margin:0 auto; padding:0 32px; position:relative; z-index:1}
+
+/* ---------- 顶栏 ---------- */
+.nav{position:sticky; top:0; z-index:50; background:rgba(243,239,229,.88); backdrop-filter:blur(12px) saturate(1.2); -webkit-backdrop-filter:blur(12px) saturate(1.2); border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex; align-items:center; gap:28px; height:66px}
+.brand{display:flex; align-items:baseline; gap:10px; white-space:nowrap}
+.brand b{font-family:var(--serif); font-weight:700; font-size:19px; letter-spacing:.02em}
+.brand span{font-size:12px; color:var(--ink-3); letter-spacing:.14em}
+.nav-links{display:flex; gap:26px; margin-left:auto; font-size:14px; color:var(--ink-2)}
+.nav-links a{position:relative; padding:4px 0; transition:color .2s}
+.nav-links a::after{content:""; position:absolute; left:0; right:0; bottom:-2px; height:1.5px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{font-size:13.5px; font-weight:600; padding:9px 18px; border-radius:999px; background:var(--ink); color:#F7F2E6; transition:transform .2s, background .2s; white-space:nowrap}
+.nav-cta:hover{background:var(--accent-d); transform:translateY(-1px)}
+
+/* ---------- 通用按钮 ---------- */
+.btn{display:inline-flex; align-items:center; gap:10px; font-size:15px; font-weight:600; padding:14px 26px; border-radius:999px; transition:transform .2s, background .2s, color .2s, border-color .2s; white-space:nowrap}
+.btn svg{transition:transform .25s}
+.btn:hover svg{transform:translateX(4px)}
+.btn-ink{background:var(--ink); color:#F7F2E6}
+.btn-ink:hover{background:var(--accent-d); transform:translateY(-1px)}
+.btn-line{border:1.5px solid var(--ink); color:var(--ink); padding:12.5px 24px}
+.btn-line:hover{background:var(--ink); color:#F7F2E6; transform:translateY(-1px)}
+.link{display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:600; color:var(--accent-d); border-bottom:1.5px solid rgba(194,96,61,.35); padding-bottom:3px; transition:border-color .2s, gap .2s}
+.link:hover{border-color:var(--accent-d); gap:12px}
+
+/* ---------- 封面 ---------- */
+.hero{padding:74px 0 66px}
+.hero .wrap{display:grid; grid-template-columns:minmax(0, 1.06fr) minmax(0, .94fr); gap:56px; align-items:center}
+.eyebrow{display:inline-flex; align-items:center; gap:12px; font-size:12.5px; letter-spacing:.16em; color:var(--ink-3); margin-bottom:26px}
+.eyebrow::before{content:""; width:34px; height:1px; background:var(--ink-3)}
+h1{font-family:var(--serif); font-weight:700; font-size:clamp(34px, 3.95vw, 58px); line-height:1.2; letter-spacing:.01em; margin:0 0 26px}
+h1 .hl{position:relative; color:var(--accent); white-space:nowrap}
+h1 .hl::after{content:""; position:absolute; left:-2%; right:-2%; bottom:4px; height:.28em; background:var(--accent-soft); z-index:-1; border-radius:3px; transform:rotate(-.6deg)}
+.lede{font-size:17px; line-height:1.95; color:var(--ink-2); max-width:540px; margin:0 0 34px}
+.cta-row{display:flex; align-items:center; gap:26px; flex-wrap:wrap}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:46px; border-top:1px solid var(--line); padding-top:22px}
+.stats div{padding-left:16px; border-left:1px solid var(--line-2)}
+.stats div:first-child{padding-left:0; border-left:none}
+.stats b{display:block; font-family:var(--num); font-weight:400; font-size:34px; line-height:1.1; letter-spacing:-.01em}
+.stats span{display:block; font-size:12.5px; color:var(--ink-3); margin-top:6px; letter-spacing:.04em}
+
+/* 书脊 */
+.shelf-art{position:relative}
+.spines{display:flex; align-items:flex-end; gap:6px; height:318px; padding:0 4px; border-bottom:1.5px solid var(--ink)}
+.spine{flex:1; min-width:0; position:relative; border:1.5px solid var(--ink); border-bottom:none; border-radius:7px 7px 0 0; display:flex; justify-content:center; align-items:flex-start; padding-top:12px; transition:transform .28s cubic-bezier(.2,.8,.2,1), filter .28s; cursor:pointer; box-shadow:inset -4px 0 0 rgba(31,29,26,.16)}
+.spine span{writing-mode:vertical-rl; text-orientation:upright; font-family:var(--serif); font-weight:700; font-size:11.5px; letter-spacing:.14em; color:#FBF6EC; white-space:nowrap; overflow:hidden; max-height:calc(100% - 46px)}
+.spine b{position:absolute; left:0; right:0; bottom:9px; text-align:center; font-family:var(--num); font-weight:400; font-size:11px; color:#FBF6EC; opacity:.8}
+.spine::after{content:attr(data-t); position:absolute; bottom:calc(100% + 12px); left:50%; transform:translate(-50%, 6px); background:var(--ink); color:#F7F2E6; font:600 12.5px/1.4 var(--sans); padding:7px 12px; border-radius:9px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:5}
+.spine:hover, .spine:focus-visible{transform:translateY(-9px); filter:brightness(1.07); outline:none}
+.spine:hover::after, .spine:focus-visible::after{opacity:1; transform:translate(-50%, 0)}
+.art-cap{display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin-top:16px; font-size:12.5px; color:var(--ink-3)}
+.legend{display:flex; gap:14px; flex-wrap:wrap}
+.legend i{display:inline-flex; align-items:center; gap:6px; font-style:normal}
+.legend em{width:8px; height:8px; border-radius:2px; display:inline-block}
+
+/* ---------- 区块标题 ---------- */
+section{position:relative}
+.sec{padding:10px 0 8px}
+.sec-head{display:flex; align-items:baseline; gap:18px; border-top:1px solid var(--line); padding-top:24px; margin-top:66px}
+.sec-no{font-family:var(--num); font-size:13.5px; color:var(--accent); letter-spacing:.12em}
+.sec-title{font-family:var(--serif); font-weight:700; font-size:clamp(25px, 2.7vw, 36px); margin:0; letter-spacing:.01em}
+.sec-lede{font-size:15.5px; line-height:1.9; color:var(--ink-2); max-width:680px; margin:16px 0 34px}
+
+/* ---------- 01 简介 ---------- */
+.intro-grid{display:grid; grid-template-columns:.92fr 1.08fr; gap:56px; align-items:start}
+.pull{font-family:var(--serif); font-weight:700; font-size:clamp(24px, 2.3vw, 31px); line-height:1.55; margin:0; letter-spacing:.01em}
+.pull em{font-style:normal; color:var(--accent)}
+.intro-body p{margin:0 0 18px; font-size:15.5px; line-height:1.95; color:var(--ink-2)}
+.intro-body p b{color:var(--ink); font-weight:600}
+.feats{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:52px; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.feat{padding:28px 24px 30px; border-left:1px solid var(--line-2)}
+.feat:first-child{border-left:none; padding-left:0}
+.feat .fi{width:34px; height:34px; margin-bottom:18px; color:var(--accent)}
+.feat h4{font-family:var(--serif); font-size:19px; font-weight:700; margin:0 0 8px}
+.feat p{font-size:14px; line-height:1.8; color:var(--ink-2); margin:0}
+
+/* ---------- 02 五级 ---------- */
+.lv-list{border-top:1px solid var(--line)}
+.lv-row{display:grid; grid-template-columns:236px 1fr; gap:32px; padding:26px 0; border-bottom:1px solid var(--line); align-items:center}
+.lv-name{display:flex; align-items:baseline; gap:12px}
+.lv-name em{width:10px; height:10px; border-radius:3px; flex:none; transform:translateY(-2px)}
+.lv-name b{font-family:var(--serif); font-size:22px; font-weight:700; white-space:nowrap}
+.lv-name span{display:block; font-size:12.5px; color:var(--ink-3); letter-spacing:.08em; margin-top:2px}
+.lv-books{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+.lv-book{display:block; text-align:left; padding:13px 15px 14px; border:1px solid var(--line); border-radius:12px; background:rgba(252,250,245,.55); transition:border-color .2s, background .2s, transform .2s}
+.lv-book:hover{border-color:var(--ink); background:var(--card); transform:translateY(-2px)}
+.lv-book i{display:block; font-style:normal; font-family:var(--num); font-size:11.5px; color:var(--ink-3); letter-spacing:.08em; margin-bottom:4px}
+.lv-book b{display:block; font-family:var(--serif); font-size:15.5px; font-weight:700; line-height:1.4}
+.lv-book span{display:block; font-size:12.5px; color:var(--ink-3); margin-top:4px}
+
+/* ---------- 03 书架 ---------- */
+.tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:26px}
+.tab{font-size:13.5px; padding:8px 16px; border-radius:999px; border:1px solid var(--line); color:var(--ink-2); transition:all .2s; background:transparent}
+.tab:hover{border-color:var(--ink); color:var(--ink)}
+.tab.on{background:var(--ink); border-color:var(--ink); color:#F7F2E6}
+.tab i{font-style:normal; font-family:var(--num); opacity:.6; margin-left:5px; font-size:12px}
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.vcard{position:relative; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px 22px 16px; cursor:pointer; transition:transform .28s cubic-bezier(.2,.8,.2,1), border-color .28s, box-shadow .28s, opacity .3s}
+.vcard:hover{transform:translateY(-5px); border-color:rgba(31,29,26,.6); box-shadow:0 22px 34px -24px rgba(31,29,26,.45)}
+.vcard:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.vc-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px}
+.vc-no{font-family:var(--num); font-size:30px; line-height:1; color:var(--accent); letter-spacing:-.02em}
+.vc-lv{display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--ink-3); letter-spacing:.03em}
+.vc-lv em{width:8px; height:8px; border-radius:2px; display:inline-block}
+.vc-title{font-family:var(--serif); font-weight:700; font-size:23px; line-height:1.35; margin:0 0 12px; letter-spacing:.01em}
+.vc-secret{display:flex; align-items:baseline; gap:9px; margin-bottom:14px}
+.vc-secret span{font-size:11px; letter-spacing:.16em; color:var(--ink-3)}
+.vc-secret b{font-size:15px; font-weight:700; color:var(--ink); border-bottom:1.5px dashed var(--accent); padding-bottom:1px}
+.vc-tag{font-size:14px; line-height:1.85; color:var(--ink-2); margin:0 0 18px; flex:1}
+.vc-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--line-2); padding-top:13px; font-size:12px; color:var(--ink-3)}
+.vc-who{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.vc-open{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--ink); white-space:nowrap; flex:none}
+.vc-open svg{transition:transform .25s}
+.vcard:hover .vc-open{color:var(--accent-d)}
+.vcard:hover .vc-open svg{transform:translateX(4px)}
+.vcard.hide{display:none}
+
+/* ---------- 04 每册里有什么 ---------- */
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line)}
+.step{padding:22px 22px 24px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); background:rgba(252,250,245,.35)}
+.step i{display:block; font-style:normal; font-family:var(--num); font-size:12.5px; color:var(--accent); letter-spacing:.1em; margin-bottom:10px}
+.step b{display:block; font-family:var(--serif); font-size:18px; font-weight:700; margin-bottom:6px}
+.step p{font-size:13.5px; line-height:1.8; color:var(--ink-2); margin:0}
+.facts{display:grid; grid-template-columns:repeat(2,1fr); gap:0 48px; margin-top:44px}
+.fact{display:grid; grid-template-columns:112px 1fr; gap:16px; padding:20px 0; border-top:1px solid var(--line-2)}
+.fact b{font-family:var(--serif); font-size:16px; font-weight:700}
+.fact p{margin:0; font-size:14px; line-height:1.85; color:var(--ink-2)}
+
+/* ---------- 05 怎么玩 ---------- */
+.how{display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:8px}
+.how-item{padding-top:20px; border-top:1.5px solid var(--ink)}
+.how-item i{display:block; font-style:normal; font-family:var(--num); font-size:14px; color:var(--accent); letter-spacing:.1em; margin-bottom:14px}
+.how-item b{display:block; font-family:var(--serif); font-size:23px; font-weight:700; margin-bottom:10px}
+.how-item p{margin:0; font-size:14.5px; line-height:1.9; color:var(--ink-2)}
+
+/* ---------- 说明 ---------- */
+.note{margin:64px 0 0; padding:20px 24px; border-left:2px solid var(--accent); background:rgba(252,250,245,.6); border-radius:0 10px 10px 0}
+.note b{font-weight:600}
+.note p{margin:0; font-size:13.5px; line-height:1.9; color:var(--ink-2)}
+
+/* ---------- 页脚 ---------- */
+.foot{margin-top:78px; background:var(--ink); color:#EDE5D6; position:relative; z-index:1}
+.foot .wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:48px; padding-top:58px; padding-bottom:44px; align-items:start}
+.foot-brand b{display:block; font-family:var(--serif); font-size:24px; font-weight:700; letter-spacing:.02em; margin-bottom:14px}
+.foot-brand p{margin:0 0 12px; font-size:14px; line-height:1.9; color:rgba(237,229,214,.68); max-width:440px}
+.foot-tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:20px}
+.foot-tags span{font-size:12px; padding:5px 12px; border:1px solid rgba(237,229,214,.22); border-radius:999px; color:rgba(237,229,214,.8)}
+.contact{display:flex; gap:22px; align-items:center; padding-left:34px; border-left:1px solid rgba(237,229,214,.18)}
+.qr{width:132px; height:135px; background:#fff; border-radius:10px; padding:7px; flex:none}
+.qr img{width:100%; height:100%; object-fit:contain}
+.contact .k{font-size:11.5px; letter-spacing:.22em; color:#C4A46A; margin-bottom:8px}
+.contact .nm{font-family:var(--serif); font-size:24px; font-weight:700; color:#FBF6EC; line-height:1.2; margin-bottom:6px}
+.contact .ph{font-family:var(--num); font-size:16px; color:#D6C8AC; letter-spacing:.02em}
+.contact .sm{font-size:12px; color:rgba(237,229,214,.5); margin-top:8px}
+.foot-bar{border-top:1px solid rgba(237,229,214,.14)}
+.foot-bar .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:18px; padding-bottom:22px; font-size:12px; color:rgba(237,229,214,.5)}
+
+/* ---------- 弹窗 ---------- */
+.modal{position:fixed; inset:0; z-index:100; background:rgba(24,21,18,.62); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; padding:26px; animation:fadeIn .22s ease both}
+.modal[hidden]{display:none}
+.modal-box{width:min(1200px, 100%); height:min(880px, 100%); background:var(--paper); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 40px 90px -24px rgba(0,0,0,.6); animation:popIn .28s cubic-bezier(.2,.8,.2,1) both}
+.modal-bar{display:flex; align-items:center; gap:14px; padding:12px 16px 12px 22px; border-bottom:1px solid var(--line); background:var(--paper-2)}
+.modal-bar .mt{font-family:var(--serif); font-weight:700; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.modal-bar .ms{font-size:12px; color:var(--ink-3); white-space:nowrap}
+.modal-bar .sp{flex:1}
+.mb-open{font-size:13px; font-weight:600; color:var(--ink-2); border-bottom:1px solid var(--line); padding-bottom:2px; white-space:nowrap; transition:color .2s, border-color .2s}
+.mb-open:hover{color:var(--accent-d); border-color:var(--accent-d)}
+.mb-close{font-size:13px; font-weight:600; padding:7px 15px; border-radius:999px; background:var(--ink); color:#F7F2E6; white-space:nowrap; transition:background .2s}
+.mb-close:hover{background:var(--accent-d)}
+.modal iframe{flex:1; width:100%; border:0; background:#FFF9EE}
+@keyframes fadeIn{from{opacity:0} to{opacity:1}}
+@keyframes popIn{from{opacity:0; transform:translateY(14px) scale(.985)} to{opacity:1; transform:none}}
+
+/* ---------- 入场动画 ---------- */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1; transform:none}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1040px){
+  .hero .wrap{grid-template-columns:1fr; gap:44px}
+  .shelf-art{max-width:640px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .feat:nth-child(3){border-left:none; padding-left:0}
+  .feat:nth-child(n+3){border-top:1px solid var(--line-2)}
+  .lv-row{grid-template-columns:1fr; gap:14px}
+  .intro-grid{grid-template-columns:1fr; gap:26px}
+}
+@media (max-width: 820px){
+  .nav-links{display:none}
+  .nav .wrap{gap:12px}
+  .lv-books{grid-template-columns:repeat(2,1fr)}
+  .facts{grid-template-columns:1fr}
+  .how{grid-template-columns:1fr; gap:22px}
+  .foot .wrap{grid-template-columns:1fr; gap:34px}
+  .contact{padding-left:0; border-left:none; padding-top:26px; border-top:1px solid rgba(237,229,214,.18)}
+}
+@media (max-width: 620px){
+  .wrap{padding:0 20px}
+  .hero{padding:44px 0 40px}
+  .brand span{display:none}
+  .stats{grid-template-columns:repeat(2,1fr); gap:18px 0}
+  .stats div:nth-child(3){padding-left:0; border-left:none}
+  .spines{height:210px; gap:3px}
+  .spine{padding-top:8px; border-radius:5px 5px 0 0}
+  .spine span{display:none}
+  .spine b{font-size:9.5px; bottom:6px}
+  .spine::after{display:none}
+  .grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .feats{grid-template-columns:1fr}
+  .feat{border-left:none; padding-left:0; padding-right:0}
+  .feat:nth-child(n+2){border-top:1px solid var(--line-2)}
+  .vc-tag{min-height:0}
+  .sec-head{margin-top:48px}
+  .modal{padding:0}
+  .modal-box{width:100%; height:100%; border-radius:0}
+  .modal-bar{padding:10px 12px 10px 14px; gap:10px}
+  .modal-bar .ms{display:none}
+  .mb-open{font-size:12px}
+  .fact{grid-template-columns:1fr; gap:4px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+  .reveal{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ===================== 顶栏 ===================== -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="回到顶部"><b>会讲故事的经济学</b><span>互动绘本馆</span></a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#intro">这是什么</a>
+      <a href="#levels">五级目录</a>
+      <a href="#shelf">20 册书架</a>
+      <a href="#inside">每册里有什么</a>
+      <a href="#how">怎么玩</a>
+    </nav>
+    <a class="nav-cta" href="#" data-open="1">开始第 1 册</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===================== 封面 ===================== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">羊东《会讲故事的经济学》· 新华出版社</div>
+        <h1>把经济学，讲成<br>孩子<span class="hl">听得懂</span>的故事。</h1>
+        <p class="lede">二十册绘本，二十个发生在桃花岛、柑橘村和普洱村的小故事。每一册都是一个可以点、可以玩、可以听的互动网页——八关闯下来，孩子自己就能说出那一册的“通关秘籍”。</p>
+        <div class="cta-row">
+          <a class="btn btn-ink" href="#" data-open="1">从第 1 册开始读
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="link" href="#shelf">看全部 20 册
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v11M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="stats">
+          <div><b>20</b><span>册故事</span></div>
+          <div><b>160</b><span>个闯关</span></div>
+          <div><b>400</b><span>条预录配音</span></div>
+          <div><b>120</b><span>枚徽章</span></div>
+        </div>
+      </div>
+      <div class="shelf-art">
+        <div class="spines" id="spines" aria-label="二十册书脊，点击任意一册打开"></div>
+        <div class="art-cap">
+          <span>二十册书脊 · 按一按，翻开那一册</span>
+          <span class="legend" id="legend"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 01 简介 ===================== -->
+  <section class="sec" id="intro">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-no">01</span><h2 class="sec-title">这是什么</h2></div>
+      <div class="intro-grid reveal" style="margin-top:34px">
+        <p class="pull">一套让孩子<em>玩着就懂了</em>的经济学绘本：每册一个故事、八道关，把“分工、成本、品牌、保险、博弈”这些大词，变成桃花岛上的小事。</p>
+        <div class="intro-body">
+          <p><b>《会讲故事的经济学》</b>是羊东写给 4–10 岁孩子的经济学启蒙绘本。全套二十册，从“象朵朵剥橙子太慢”讲到“虎小哈的自助餐怎么备菜”，一册讲透一个概念：<b>分工合作、流程改造、沉没成本、品牌、流动资金、保险、连锁、博弈、创新、统计学……</b></p>
+          <p>这里把每一册都做成了一个<b>互动网页</b>：先看一段会动的漫画，再找出场景里的怪事、把烦恼和好办法配成对、看三期数字的变化，翻开这一册的“通关秘籍”，最后帮故事里的角色拿几个主意、做三道小考，领一张写着孩子名字的通关证书。</p>
+          <p>不用装 App，也不用注册。<b>点开就能玩</b>，声音点一下才响，进度自动记在这台设备上。</p>
+        </div>
+      </div>
+      <div class="feats reveal">
+        <div class="feat">
+          <svg class="fi" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="28" height="22" rx="4"/><path d="M4 15h28M10 22h8"/><circle cx="25" cy="22" r="2.6"/></svg>
+          <h4>会动的漫画</h4>
+          <p>每册开场 12 幕分镜故事，角色、表情、小特效都是手绘 SVG，翻页像看动画片。</p>
+        </div>
+        <div class="feat">
+          <svg class="fi" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="13"/><circle cx="18" cy="18" r="6.5"/><circle cx="18" cy="18" r="1.6" fill="currentColor"/><path d="M18 2v5M18 29v5M2 18h5M29 18h5"/></svg>
+          <h4>闯关小游戏</h4>
+          <p>找 5 件怪事、5 对配对、三期数字对比、三选一拿主意、三道小考——每一关都要动手动脑。</p>
+        </div>
+        <div class="feat">
+          <svg class="fi" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4l4.2 8.6 9.5 1.4-6.9 6.7 1.6 9.4L18 25.6l-8.4 4.5 1.6-9.4-6.9-6.7 9.5-1.4z"/></svg>
+          <h4>星星与徽章</h4>
+          <p>每册 20 颗星、6 枚徽章，攒齐了在证书上盖一枚“通关印章”，还有一本秘籍收藏册。</p>
+        </div>
+        <div class="feat">
+          <svg class="fi" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15v6h6l9 7V8l-9 7z"/><path d="M25 13a7 7 0 010 10M29 9a12 12 0 010 18"/></svg>
+          <h4>专业预录配音</h4>
+          <p>每册 20 条预录 mp3，旁白和每个角色都有专属声音，孩子不识字也能自己听故事。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 五级目录 ===================== -->
+  <section class="sec" id="levels">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-no">02</span><h2 class="sec-title">五级目录</h2></div>
+      <p class="sec-lede reveal">按主题分成五级，每级四册，一级一级往上走：从“怎么把一件事做好”，到“怎么和人做生意”，再到“怎么管钱、管风险、管一家越做越大的生意”。</p>
+      <div class="lv-list reveal" id="lvList"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 书架 ===================== -->
+  <section class="sec" id="shelf">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-no">03</span><h2 class="sec-title">二十册书架</h2></div>
+      <p class="sec-lede reveal">点任意一张卡片，就在这一页里翻开那一册；想投到大屏上给孩子看，点右上角“新窗口打开”即可。</p>
+      <div class="tabs reveal" id="tabs" role="tablist" aria-label="按级别筛选"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 每册里有什么 ===================== -->
+  <section class="sec" id="inside">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-no">04</span><h2 class="sec-title">每一册里有什么</h2></div>
+      <p class="sec-lede reveal">二十册都是同一套“八关”结构，孩子熟悉了第一册，后面的每一册都能自己往下闯。</p>
+      <div class="steps reveal">
+        <div class="step"><i>01</i><b>序幕 · 会动的漫画</b><p>12 幕分镜，跟着角色把故事读一遍，每翻一幕都有配音。</p></div>
+        <div class="step"><i>02</i><b>难题 · 找怪事</b><p>在场景里找出 5 件不对劲的事，点错会轻轻抖一下。</p></div>
+        <div class="step"><i>03</i><b>妙计 · 配一对</b><p>先点一张“烦恼卡”，再点对应的“好办法卡”，配成 5 对。</p></div>
+        <div class="step"><i>04</i><b>变化 · 看数字</b><p>三个时期的数字一个个跳出来，再对照“以前 / 后来”两张卡。</p></div>
+        <div class="step"><i>05</i><b>秘籍 · 翻牌</b><p>点一下翻开这一册的“通关秘籍”，还有一句好记的口诀。</p></div>
+        <div class="step"><i>06</i><b>实践 · 拿主意</b><p>三件难事、每次三个选项，帮故事里的角色选出对的办法。</p></div>
+        <div class="step"><i>07</i><b>小考 · 三道题</b><p>三道小题，选错会给一句提示，答对星星亮起来。</p></div>
+        <div class="step"><i>08</i><b>领奖 · 通关证书</b><p>写上名字，收下 6 枚徽章、20 颗星、印章和一个回家小任务。</p></div>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><b>配音</b><p>每册 20 条预录 mp3：旁白用柔和的女声，猴跳跳是活泼男声，象朵朵、熊猫阿珊、兔妈妈各有各的语气，新角色单独定声音。点一下才出声，不会自己乱响。</p></div>
+        <div class="fact"><b>存档</b><p>星星、徽章和名字都存在浏览器本地，关掉再打开还在；证书页有“清空进度，重新开始”，换个孩子玩也不用怕。</p></div>
+        <div class="fact"><b>适配</b><p>手机、平板、电脑都能玩：竖屏时自动收起招牌、缩小按钮，横屏时把书页铺满；一台设备可以一直玩到第 20 册。</p></div>
+        <div class="fact"><b>内容</b><p>改编自羊东《会讲故事的经济学》（新华出版社，2024）。原书内页未公开，每一册的台词与分镜是依据书名、目录和公开资料改编的亲子共读版。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 怎么玩 ===================== -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-no">05</span><h2 class="sec-title">怎么玩</h2></div>
+      <p class="sec-lede reveal">建议 4–10 岁，亲子共读；一册大约 10 分钟，孩子熟了以后可以自己闯。</p>
+      <div class="how reveal">
+        <div class="how-item"><i>STEP 01</i><b>选一册</b><p>从第一级《果果屋开张啦》开始，也可以挑孩子最好奇的那一本：自行车、辣酱、大酒店、自助餐……</p></div>
+        <div class="how-item"><i>STEP 02</i><b>跟着玩</b><p>一关一关点下去：听故事、找怪事、配对、看数字、翻秘籍、拿主意、做小考。每过一关都有星星和鼓励。</p></div>
+        <div class="how-item"><i>STEP 03</i><b>收星星</b><p>八关闯完，证书上会写上孩子的名字，盖上这一册的印章；再回到这里，挑下一册接着读。</p></div>
+      </div>
+      <div class="note reveal">
+        <p><b>关于改编：</b>《会讲故事的经济学》原书共二十册，本馆每一册的标题与“通关秘籍”均对应原书目录；由于原书内页未公开，台词、分镜与游戏为公开资料改编版，方便孩子先玩起来、再对照纸质书读。仅供家庭学习使用，请勿商用。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 页脚 ===================== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand">
+      <b>会讲故事的经济学 · 互动绘本馆</b>
+      <p>二十册绘本，一百六十关。把经济学讲成桃花岛上的小故事，让孩子在点一点、玩一玩里，自己说出那一册的道理。</p>
+      <div class="foot-tags"><span>4–10 岁</span><span>亲子共读</span><span>20 册 · 160 关</span><span>手机 / 平板 / 电脑</span><span>离线可玩</span></div>
+    </div>
+    <div class="contact">
+      <div class="qr"><img src="assets/wechat_qr.jpg" alt="东哥微信二维码"></div>
+      <div>
+        <div class="k">扫码加微信</div>
+        <div class="nm">张晓东</div>
+        <div class="ph">136 0054 2015</div>
+        <div class="sm">想给孩子做一套自己的绘本，欢迎来聊</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <div class="wrap">
+      <span><a href="../../index.html" style="color:#F0D9A8;text-decoration:none;border-bottom:1px solid rgba(240,217,168,.45);padding-bottom:1px">← 返回东哥工具箱</a>　·　改编自羊东《会讲故事的经济学》（新华出版社，2024）· 仅供家庭学习使用</span>
+      <span>共 20 册 · 160 关 · 400 条配音 · 120 枚徽章</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== 弹窗 ===================== -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box">
+    <div class="modal-bar">
+      <span class="mt" id="mTitle">第 1 册 · 果果屋开张啦</span>
+      <span class="ms" id="mSub">通关秘籍 · 分工合作</span>
+      <span class="sp"></span>
+      <a class="mb-open" id="mOpen" href="#" target="_blank" rel="noopener">新窗口打开 ↗</a>
+      <button class="mb-close" id="mClose" type="button">关闭 ✕</button>
+    </div>
+    <iframe id="mFrame" title="互动绘本" allow="autoplay"></iframe>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   数据：20 册
+   ============================================================ */
+const LV = ['', '分工与协作', '商贸与竞争', '品牌与营销', '金融与风险', '创新与规模'];
+const LVC = ['', '#C2603D', '#A8792E', '#6E7F4E', '#4C6C85', '#7A5A80'];
+const VOLS = [
+  { n:1,  d:'guoguowu',    t:'果果屋开张啦',        s:'分工合作',   l:1, w:'象朵朵、猴跳跳',            g:'象朵朵剥橙子太慢，跳跳烤鱼手忙脚乱。分好工、一起做，六分钟端出两份早餐。' },
+  { n:2,  d:'kuaicandian', t:'快餐店的秘密',        s:'流程改造',   l:1, w:'虎小哈、猪古立、狐狸西西',    g:'泼水节过后，一份菜要等好久。把能提前做的事先做好，两分钟就能出一份。' },
+  { n:3,  d:'jishi',       t:'熊猫阿珊开集市',      s:'平台模式',   l:1, w:'熊猫阿珊、猴跳跳、狐狸西西',  g:'集市乱哄哄，卖的人急、买的人挤。阿珊搭起平台、定下规矩，两边都方便。' },
+  { n:4,  d:'jishi4',      t:'集市里的新成员',      s:'增值服务',   l:1, w:'熊猫阿珊、兔妈妈、小兔',      g:'集市越来越热闹，孩子走散、摊主吃不上饭。添上贴心的服务，大家都安心。' },
+  { n:5,  d:'jishi5',      t:'小熊学卖鱼',          s:'沉没成本',   l:2, w:'小熊迪仔、小鹿辛蒂、长臂猿大叔', g:'一车鱼卖不动，熊爸爸舍不得。迪仔想到“免费尝一尝”——别被花掉的钱拖住脚。' },
+  { n:6,  d:'jishi6',      t:'航船里的大买卖',      s:'批发贸易',   l:2, w:'水牛力哥',                    g:'村里的甜橙卖不完，盐和花布却买不到。力哥的领航号一次进一大批，两边都方便。' },
+  { n:7,  d:'jishi7',      t:'自行车大战',          s:'市场竞争',   l:2, w:'猴跳跳、狐狸西西、水牛力哥',  g:'力哥运来新玩意儿，跳跳和西西都装车来卖。比价格、比服务，各走各的路。' },
+  { n:8,  d:'jishi8',      t:'大家都爱看报纸',      s:'免费模式',   l:2, w:'猴跳跳、象朵朵、兔妈妈',      g:'村里的消息总传错。跳跳印报纸免费送，看的人多了，广告来付钱。' },
+  { n:9,  d:'jishi9',      t:'丽花阿婆的秘方',      s:'品牌建立',   l:3, w:'象朵朵、猴跳跳、狐狸西西',    g:'阿婆的辣酱人人夸。起个名字、贴个标记，好味道从此被记住。' },
+  { n:10, d:'jishi10',     t:'守护甜心橙',          s:'品牌维护',   l:3, w:'猴跳跳、象朵朵、水牛力哥',    g:'甜心橙出了名，有人想以次充好。宁可少卖，也要守住好味道。' },
+  { n:11, d:'jishi11',     t:'长臂猿巧卖新家具',    s:'场景营销',   l:3, w:'长臂猿大山、象朵朵、兔妈妈',  g:'手工家具做得慢、卖不动。大山把零件拼成样板间，客人一看就想搬回家。' },
+  { n:12, d:'jishi12',     t:'山羊医生的警告',      s:'病毒式传播', l:3, w:'狐狸西西、象朵朵、山羊医生',  g:'感冒一传十、十传百。西西把这句话印在朋友券上，好味道也传遍全岛。' },
+  { n:13, d:'jishi13',     t:'让钱动起来的银行',    s:'流动资金',   l:4, w:'水牛力哥、象朵朵、猫头鹰先生', g:'力哥的钱全压在货里，工钱都结不出。让钱流动起来，生意才转得开。' },
+  { n:14, d:'jishi14',     t:'小象噜噜成了消防员',  s:'风险防控',   l:4, w:'小象噜噜、熊猫阿珊、象朵朵',  g:'阿婆厨房冒了烟。把柴火搬远、备好灭火器、常常演练，把危险挡在前面。' },
+  { n:15, d:'jishi15',     t:'两村一岛水电站',      s:'分布与集中', l:4, w:'河狸工程师、熊猫阿珊、水牛力哥', g:'三家各建小水车，电还是不够。集中建一座大电站，再把电送到家家户户。' },
+  { n:16, d:'jishi16',     t:'搁浅的金牛号',        s:'保险学',     l:4, w:'水牛力哥、海龟爷爷、熊猫阿珊', g:'金牛号撞上暗礁，一个人扛不住。大家各出一点，谁出事大家帮。' },
+  { n:17, d:'jishi17',     t:'桃花岛开了大酒店',    s:'连锁经营',   l:5, w:'虎小哈、熊猫阿珊、兔妈妈',    g:'大酒店住不下，客人排长队。照着样子开分店，招牌一样、规矩一样。' },
+  { n:18, d:'jishi18',     t:'老对手的新商机',      s:'博弈论',     l:5, w:'猴跳跳、狐狸西西、刺猬先生',  g:'跳跳和西西互相压价，两败俱伤。先想想对方怎么选，合作才能双赢。' },
+  { n:19, d:'jishi19',     t:'向日葵的启示',        s:'学会创新',   l:5, w:'猴跳跳、蜜蜂蜜嗡、兔妈妈',    g:'向日葵追着太阳转，跳跳做出会追光的灯。多观察、敢尝试，失败就改一改。' },
+  { n:20, d:'jishi20',     t:'周末的自助餐',        s:'统计学',     l:5, w:'虎小哈、猪古立、熊猫阿珊',    g:'周末不够、周中剩菜。记一记、数一数、找规律，按数字备菜刚刚好。' }
+];
+const pad = n => (n < 10 ? '0' + n : '' + n);
+const hrefOf = v => v.d + '/index.html';
+
+/* ============================================================
+   渲染：书脊
+   ============================================================ */
+(function(){
+  const box = document.getElementById('spines');
+  box.innerHTML = VOLS.map((v, i) => {
+    const h = 62 + ((v.n * 37) % 34);           // 62% – 96% 不等高
+    return `<button class="spine" type="button" data-n="${v.n}" style="height:${h}%;background:${LVC[v.l]}" data-t="第 ${v.n} 册 · ${v.t}（${v.s}）" aria-label="打开第 ${v.n} 册 ${v.t}">
+      <span>${v.t}</span><b>${pad(v.n)}</b></button>`;
+  }).join('');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.spine');
+    if(b) openModal(+b.dataset.n);
+  });
+  document.getElementById('legend').innerHTML = LV.slice(1).map((name, i) =>
+    `<i><em style="background:${LVC[i + 1]}"></em>${name}</i>`).join('');
+})();
+
+/* ============================================================
+   渲染：五级目录
+   ============================================================ */
+(function(){
+  const box = document.getElementById('lvList');
+  box.innerHTML = LV.slice(1).map((name, i) => {
+    const lv = i + 1, books = VOLS.filter(v => v.l === lv);
+    return `<div class="lv-row">
+      <div class="lv-name" style="flex-direction:column;gap:0">
+        <div style="display:flex;align-items:baseline;gap:12px"><em style="background:${LVC[lv]};transform:none"></em><b>第${'一二三四五'[i]}级 · ${name}</b></div>
+        <span style="padding-left:22px">第 ${books[0].n}–${books[books.length - 1].n} 册</span>
+      </div>
+      <div class="lv-books">
+        ${books.map(v => `<button class="lv-book" type="button" data-n="${v.n}">
+          <i>NO.${pad(v.n)}</i><b>${v.t}</b><span>秘籍 · ${v.s}</span></button>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.lv-book');
+    if(b) openModal(+b.dataset.n);
+  });
+})();
+
+/* ============================================================
+   渲染：书架卡片 + 筛选
+   ============================================================ */
+(function(){
+  const grid = document.getElementById('grid'), tabs = document.getElementById('tabs');
+  const arrow = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  grid.innerHTML = VOLS.map(v => `
+    <article class="vcard" tabindex="0" role="button" data-n="${v.n}" data-lv="${v.l}" aria-label="打开第 ${v.n} 册 ${v.t}">
+      <div class="vc-top">
+        <span class="vc-no">${pad(v.n)}</span>
+        <span class="vc-lv"><em style="background:${LVC[v.l]}"></em>第${'一二三四五'[v.l - 1]}级 · ${LV[v.l]}</span>
+      </div>
+      <h3 class="vc-title">${v.t}</h3>
+      <div class="vc-secret"><span>通关秘籍</span><b>${v.s}</b></div>
+      <p class="vc-tag">${v.g}</p>
+      <div class="vc-foot"><span class="vc-who">主角：${v.w}</span><span class="vc-open">打开这一册 ${arrow}</span></div>
+    </article>`).join('');
+
+  const counts = { all: VOLS.length };
+  LV.slice(1).forEach((_, i) => { counts[i + 1] = VOLS.filter(v => v.l === i + 1).length; });
+  const tabDefs = [{ k:'all', label:'全部' }, ...LV.slice(1).map((name, i) => ({ k:i + 1, label:'第' + '一二三四五'[i] + '级 · ' + name }))];
+  tabs.innerHTML = tabDefs.map(t => `<button class="tab${t.k === 'all' ? ' on' : ''}" type="button" role="tab" data-k="${t.k}">${t.label}<i>${counts[t.k]}</i></button>`).join('');
+
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('.tab'); if(!b) return;
+    tabs.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === b));
+    const k = b.dataset.k;
+    grid.querySelectorAll('.vcard').forEach(c => c.classList.toggle('hide', !(k === 'all' || c.dataset.lv === k)));
+  });
+
+  grid.addEventListener('click', e => {
+    const c = e.target.closest('.vcard');
+    if(c) openModal(+c.dataset.n);
+  });
+  grid.addEventListener('keydown', e => {
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    const c = e.target.closest('.vcard');
+    if(c){ e.preventDefault(); openModal(+c.dataset.n); }
+  });
+})();
+
+/* ============================================================
+   弹窗：在页内翻开一册
+   ============================================================ */
+const modal = document.getElementById('modal'), frame = document.getElementById('mFrame');
+const mTitle = document.getElementById('mTitle'), mSub = document.getElementById('mSub'), mOpen = document.getElementById('mOpen');
+let lastFocus = null;
+
+function openModal(n){
+  const v = VOLS.find(x => x.n === n); if(!v) return;
+  lastFocus = document.activeElement;
+  mTitle.textContent = `第 ${v.n} 册 · ${v.t}`;
+  mSub.textContent = `通关秘籍 · ${v.s}`;
+  mOpen.href = hrefOf(v);
+  frame.src = hrefOf(v);
+  modal.hidden = false;
+  document.body.classList.add('lock');
+  document.getElementById('mClose').focus();
+}
+function closeModal(){
+  if(modal.hidden) return;
+  modal.hidden = true;
+  frame.src = 'about:blank';
+  document.body.classList.remove('lock');
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+document.getElementById('mClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); openModal(+a.dataset.open);
+}));
+
+/* ============================================================
+   入场动画
+   ============================================================ */
+(function(){
+  const items = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ items.forEach(el => el.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin:'0px 0px -8% 0px', threshold:.08 });
+  items.forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

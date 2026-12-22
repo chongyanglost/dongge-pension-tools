@@ -261,8 +261,70 @@
     ::-webkit-scrollbar-thumb { background: #c7c7cc; border-radius: 3px; }
 
     /* ========================================
+       Kids · 会讲故事的经济学 互动板块
+    ======================================== */
+    .kids-banner {
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: 1.22fr .78fr; gap: 28px; align-items: center;
+      background: #F3EFE5; border: 1px solid #E3D7C0; border-radius: var(--radius-lg);
+      padding: 34px 36px; margin-bottom: 18px;
+    }
+    .kb-eyebrow {
+      font-size: 12px; font-weight: 600; letter-spacing: .08em;
+      color: #A44C2E; margin-bottom: 10px;
+    }
+    .kb-title {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, "Times New Roman", serif;
+      font-size: 32px; font-weight: 700; color: #1F1D1A;
+      letter-spacing: .01em; line-height: 1.2; margin-bottom: 12px;
+    }
+    .kb-desc {
+      font-size: 14px; line-height: 1.8; color: #565048;
+      max-width: 560px; margin-bottom: 18px;
+    }
+    .kb-stats { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 22px; }
+    .kb-stats div { display: flex; align-items: baseline; gap: 5px; }
+    .kb-stats b {
+      font-family: "Songti SC", "STSong", Georgia, serif;
+      font-size: 24px; font-weight: 700; color: #1F1D1A; line-height: 1;
+    }
+    .kb-stats span { font-size: 12px; color: #8B8375; }
+    .kb-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .kb-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 22px; border-radius: 999px;
+      background: #1F1D1A; color: #F7F2E6;
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .kb-btn:hover { background: #C2603D; transform: translateY(-1px); }
+    .kb-link {
+      font-size: 13px; color: #A44C2E; font-weight: 500; text-decoration: none;
+      border-bottom: 1px solid rgba(164,76,46,.35); padding-bottom: 2px;
+      transition: border-color .2s ease;
+    }
+    .kb-link:hover { border-color: #A44C2E; }
+    .kb-shelf {
+      display: flex; align-items: flex-end; justify-content: center; gap: 10px;
+      padding-bottom: 12px; border-bottom: 3px solid #D9D0BF;
+    }
+    .kb-grp { display: flex; align-items: flex-end; gap: 3px; }
+    .kb-sp {
+      width: 9px; border-radius: 2px 2px 1px 1px;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 6px; box-shadow: inset -1px 0 0 rgba(0,0,0,.12);
+    }
+    .kb-sp i { font-style: normal; font-size: 8px; font-weight: 700; color: rgba(255,255,255,.85); line-height: 1; }
+
+    /* ========================================
        Responsive
     ======================================== */
+    @media (max-width: 860px) {
+      .kids-banner { grid-template-columns: 1fr; gap: 20px; padding: 26px 22px; }
+      .kb-shelf { display: none; }
+      .kb-title { font-size: 26px; }
+      .kb-desc { margin-bottom: 16px; }
+    }
     @media (max-width: 640px) {
       .hero { padding: 100px 20px 40px; }
       .hero h1 { font-size: 32px; }
@@ -270,6 +332,8 @@
       .tools-grid { grid-template-columns: 1fr; }
       .container { padding: 0 16px 60px; }
       .controls { padding: 0 16px 24px; }
+      .kb-stats { gap: 8px 18px; margin-bottom: 18px; }
+      .kb-stats b { font-size: 21px; }
     }
   </style>
 </head>
@@ -354,6 +418,40 @@
     // Actually all categories already listed above, we're good
   }
 
+  /* ---- 孩子财商 · 会讲故事的经济学 互动板块 ---- */
+  function kidsBanner() {
+    const colors = ['', '#C2603D', '#A8792E', '#6E7F4E', '#4C6C85', '#7A5A80'];
+    let shelf = '';
+    for (let lv = 1; lv <= 5; lv++) {
+      shelf += '<div class="kb-grp">';
+      for (let k = 0; k < 4; k++) {
+        const n = (lv - 1) * 4 + k + 1;
+        const h = 122 + ((n * 37) % 5) * 10;
+        shelf += `<div class="kb-sp" style="height:${h}px;background:${colors[lv]}"><i>${n}</i></div>`;
+      }
+      shelf += '</div>';
+    }
+    return `
+      <div class="kids-banner">
+        <div class="kb-copy">
+          <div class="kb-eyebrow">孩子财商 · 4–10 岁亲子共读 · 羊东《会讲故事的经济学》改编</div>
+          <div class="kb-title">会讲故事的经济学</div>
+          <div class="kb-desc">二十册绘本，二十个发生在桃花岛、柑橘村和普洱村的小故事。每册 8 关：会动的漫画、找怪事、配妙计、翻秘籍、小考领证书——孩子自己就能说出那一册的「通关秘籍」。</div>
+          <div class="kb-stats">
+            <div><b>20</b><span>册故事</span></div>
+            <div><b>160</b><span>个闯关</span></div>
+            <div><b>400</b><span>条预录配音</span></div>
+            <div><b>120</b><span>枚徽章</span></div>
+          </div>
+          <div class="kb-cta">
+            <a class="kb-btn" href="tools/kids-econ/index.html">进入互动绘本馆 →</a>
+            <a class="kb-link" href="tools/kids-econ/guoguowu/index.html">从第 1 册开始读</a>
+          </div>
+        </div>
+        <div class="kb-shelf" aria-hidden="true">${shelf}</div>
+      </div>`;
+  }
+
   /* ---- Render ---- */
   function render() {
     const cats = TOOLS_DATA.categories;
@@ -385,6 +483,9 @@
       html += `<h2>${cat.name}</h2>`;
       html += `<div class="cat-desc">${cat.description}</div>`;
       html += `</div>`;
+      if (cat.id === 'kids' && !searchQuery) {
+        html += kidsBanner();
+      }
       html += `<div class="tools-grid">`;
 
       filtered.forEach((tool, idx) => {
