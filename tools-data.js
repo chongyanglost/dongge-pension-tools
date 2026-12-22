@@ -5,39 +5,11 @@
  */
 const TOOLS_DATA = {
   siteTitle: "东哥 · 养老金工具箱",
-  siteSubtitle: "规划 · 投资 · 保险 · 孩子财商",
+  siteSubtitle: "规划 · 投资 · 保险 · 被动收入",
   heroTitle: "养老金规划工具箱",
   heroDesc: "把你跟养老规划相关的计算器、分析工具、参考资料全部汇聚一处，随手取用。",
 
   categories: [
-    {
-      id: "kids",
-      name: "🧒 孩子财商",
-      description: "《会讲故事的经济学》20 册互动绘本 · 4–10 岁亲子共读",
-      tools: [
-        { name: "会讲故事的经济学 · 互动绘本馆", path: "tools/kids-econ/index.html", desc: "20 册财商绘本总入口 · 160 关 · 400 条配音 · 点书脊翻开任意一册", online: true },
-        { name: "第 1 册 · 果果屋开张啦", path: "tools/kids-econ/guoguowu/index.html", desc: "通关秘籍 · 分工合作 ｜ 象朵朵剥橙子太慢，跳跳烤鱼手忙脚乱。分好工、一起做，六分钟端出两份早餐。", online: true },
-        { name: "第 2 册 · 快餐店的秘密", path: "tools/kids-econ/kuaicandian/index.html", desc: "通关秘籍 · 流程改造 ｜ 泼水节过后，一份菜要等好久。把能提前做的事先做好，两分钟就能出一份。", online: true },
-        { name: "第 3 册 · 熊猫阿珊开集市", path: "tools/kids-econ/jishi/index.html", desc: "通关秘籍 · 平台模式 ｜ 集市乱哄哄，卖的人急、买的人挤。阿珊搭起平台、定下规矩，两边都方便。", online: true },
-        { name: "第 4 册 · 集市里的新成员", path: "tools/kids-econ/jishi4/index.html", desc: "通关秘籍 · 增值服务 ｜ 集市越来越热闹，孩子走散、摊主吃不上饭。添上贴心的服务，大家都安心。", online: true },
-        { name: "第 5 册 · 小熊学卖鱼", path: "tools/kids-econ/jishi5/index.html", desc: "通关秘籍 · 沉没成本 ｜ 一车鱼卖不动，熊爸爸舍不得。迪仔想到“免费尝一尝”——别被花掉的钱拖住脚。", online: true },
-        { name: "第 6 册 · 航船里的大买卖", path: "tools/kids-econ/jishi6/index.html", desc: "通关秘籍 · 批发贸易 ｜ 村里的甜橙卖不完，盐和花布却买不到。力哥的领航号一次进一大批，两边都方便。", online: true },
-        { name: "第 7 册 · 自行车大战", path: "tools/kids-econ/jishi7/index.html", desc: "通关秘籍 · 市场竞争 ｜ 力哥运来新玩意儿，跳跳和西西都装车来卖。比价格、比服务，各走各的路。", online: true },
-        { name: "第 8 册 · 大家都爱看报纸", path: "tools/kids-econ/jishi8/index.html", desc: "通关秘籍 · 免费模式 ｜ 村里的消息总传错。跳跳印报纸免费送，看的人多了，广告来付钱。", online: true },
-        { name: "第 9 册 · 丽花阿婆的秘方", path: "tools/kids-econ/jishi9/index.html", desc: "通关秘籍 · 品牌建立 ｜ 阿婆的辣酱人人夸。起个名字、贴个标记，好味道从此被记住。", online: true },
-        { name: "第 10 册 · 守护甜心橙", path: "tools/kids-econ/jishi10/index.html", desc: "通关秘籍 · 品牌维护 ｜ 甜心橙出了名，有人想以次充好。宁可少卖，也要守住好味道。", online: true },
-        { name: "第 11 册 · 长臂猿巧卖新家具", path: "tools/kids-econ/jishi11/index.html", desc: "通关秘籍 · 场景营销 ｜ 手工家具做得慢、卖不动。大山把零件拼成样板间，客人一看就想搬回家。", online: true },
-        { name: "第 12 册 · 山羊医生的警告", path: "tools/kids-econ/jishi12/index.html", desc: "通关秘籍 · 病毒式传播 ｜ 感冒一传十、十传百。西西把这句话印在朋友券上，好味道也传遍全岛。", online: true },
-        { name: "第 13 册 · 让钱动起来的银行", path: "tools/kids-econ/jishi13/index.html", desc: "通关秘籍 · 流动资金 ｜ 力哥的钱全压在货里，工钱都结不出。让钱流动起来，生意才转得开。", online: true },
-        { name: "第 14 册 · 小象噜噜成了消防员", path: "tools/kids-econ/jishi14/index.html", desc: "通关秘籍 · 风险防控 ｜ 阿婆厨房冒了烟。把柴火搬远、备好灭火器、常常演练，把危险挡在前面。", online: true },
-        { name: "第 15 册 · 两村一岛水电站", path: "tools/kids-econ/jishi15/index.html", desc: "通关秘籍 · 分布与集中 ｜ 三家各建小水车，电还是不够。集中建一座大电站，再把电送到家家户户。", online: true },
-        { name: "第 16 册 · 搁浅的金牛号", path: "tools/kids-econ/jishi16/index.html", desc: "通关秘籍 · 保险学 ｜ 金牛号撞上暗礁，一个人扛不住。大家各出一点，谁出事大家帮。", online: true },
-        { name: "第 17 册 · 桃花岛开了大酒店", path: "tools/kids-econ/jishi17/index.html", desc: "通关秘籍 · 连锁经营 ｜ 大酒店住不下，客人排长队。照着样子开分店，招牌一样、规矩一样。", online: true },
-        { name: "第 18 册 · 老对手的新商机", path: "tools/kids-econ/jishi18/index.html", desc: "通关秘籍 · 博弈论 ｜ 跳跳和西西互相压价，两败俱伤。先想想对方怎么选，合作才能双赢。", online: true },
-        { name: "第 19 册 · 向日葵的启示", path: "tools/kids-econ/jishi19/index.html", desc: "通关秘籍 · 学会创新 ｜ 向日葵追着太阳转，跳跳做出会追光的灯。多观察、敢尝试，失败就改一改。", online: true },
-        { name: "第 20 册 · 周末的自助餐", path: "tools/kids-econ/jishi20/index.html", desc: "通关秘籍 · 统计学 ｜ 周末不够、周中剩菜。记一记、数一数、找规律，按数字备菜刚刚好。", online: true },
-      ]
-    },
     {
       id: "pension",
       name: "📊 养老规划",
